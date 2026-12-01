@@ -16,8 +16,8 @@ const linkClass = "link-underline inline-block text-charcoal hover:text-purple";
 
 /**
  * Kate's email, phone, and website from Site Settings, as tappable links.
- * Used in the footer ("Get in touch") and on the Contact page. A field left
- * empty or still a [placeholder] shows as plain text.
+ * Used in the footer ("Get in touch") and on the Contact page. A field still
+ * a [placeholder] shows as plain text; an empty phone is left out.
  */
 export function ContactLinks() {
   const { contact } = useSite().site;
@@ -34,15 +34,17 @@ export function ContactLinks() {
           contact.email
         )}
       </li>
-      <li {...edit(contact, "phone")}>
-        {ready(contact.phone) ? (
-          <a href={telHref(contact.phone)} className={linkClass}>
-            {contact.phone}
-          </a>
-        ) : (
-          contact.phone
-        )}
-      </li>
+      {contact.phone && (
+        <li {...edit(contact, "phone")}>
+          {ready(contact.phone) ? (
+            <a href={telHref(contact.phone)} className={linkClass}>
+              {contact.phone}
+            </a>
+          ) : (
+            contact.phone
+          )}
+        </li>
+      )}
       <li {...edit(contact, "website")}>
         {ready(contact.website) ? (
           <a href={contact.website} className={linkClass}>

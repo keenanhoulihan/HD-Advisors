@@ -7,7 +7,7 @@
     "photo": "/uploads/images/kate_1.webp",
     "photoAlt": "Kate Hibbs Davis, Founder & Principal of High Definition Advisors.",
     "hdCallout": {
-      "isDraft": true,
+      "isDraft": false,
       "label": "Why “HD”?",
       "body": "It started with my initials, Kate HD. It stuck because it describes the work: bringing every part of your organization into sharp, high-definition focus."
     },

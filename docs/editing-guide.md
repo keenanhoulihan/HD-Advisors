@@ -50,10 +50,10 @@ Open **Consulting Offerings**. Each offering has a title, a description, and an 
 
 ## Endorsements and clients
 
-The Endorsements page stays hidden until you're ready.
+The Endorsements page stays hidden until you're ready. While it's hidden, its address shows "page not found", so it can't be previewed.
 
 1. From the menu (top left), add each endorsement under **Endorsements** (quote, name, title, organization, optional photo) and each client under **Clients** (name, optional logo and website). Only add people and organizations who have said yes.
-2. When you're ready to show it, open **Site Settings** and turn on **Show the Endorsements page in the menu**.
+2. When you're ready to show it, open **Site Settings** and turn on **Show the Endorsements page in the menu**. If its menu name is blank, fill that in too (**Site Settings > Menu link names > Endorsements**).
 
 ## What's where
 

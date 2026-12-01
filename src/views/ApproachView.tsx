@@ -62,9 +62,11 @@ export function ApproachView({ data }: { data: { approach: typeof approachJson &
                   <h3 className="mt-2 text-h3 text-charcoal" {...edit(phase, "title")}>
                     {phase.title}
                   </h3>
-                  <p className="eyebrow mt-3 text-purple" {...edit(phase, "timeframe")}>
-                    {phase.timeframe}
-                  </p>
+                  {phase.timeframe && (
+                    <p className="eyebrow mt-3 text-purple" {...edit(phase, "timeframe")}>
+                      {phase.timeframe}
+                    </p>
+                  )}
                   <p className="mt-4 text-slate" {...edit(phase, "body")}>
                     {phase.body}
                   </p>
@@ -75,7 +77,11 @@ export function ApproachView({ data }: { data: { approach: typeof approachJson &
         </div>
       </Section>
 
-      <MottoStatement motto={pageMottos.approach[1]} bg="offwhite" blendTo="aqua-light" />
+      <MottoStatement
+        motto={pageMottos.approach[1]}
+        bg="offwhite"
+        blendTo={audiences.length > 0 ? "aqua-light" : "lavender-tint"}
+      />
 
       {audiences.length > 0 && (
       <Section bg="aqua-light" blendTo="lavender-tint">

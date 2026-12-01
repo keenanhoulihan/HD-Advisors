@@ -7,9 +7,9 @@ import { edit, list } from "@/lib/tina-live";
 import { ResolutionLine } from "./ResolutionLine";
 
 /**
- * "What I've Done": a vertical timeline, earliest first. Each entry is a real
+ * "What I've Done": a vertical timeline, newest first. Each entry is a real
  * button (aria-expanded) that opens its detail in place. Like the phased
- * roadmap, the line stack calms with each step, and the most recent entry is
+ * roadmap, the line stack calms toward the present, and the most recent entry is
  * the one aqua accent.
  */
 export function ResumeTimeline({ content }: { content: (typeof resume)["timeline"] }) {
@@ -65,7 +65,7 @@ export function ResumeTimeline({ content }: { content: (typeof resume)["timeline
 
               <div id={panelId} hidden={!expanded} className="pb-6">
                 <div className="max-w-xl bg-lavender-tint p-6">
-                  <ResolutionLine variant="partial" compact resolve={(i + 1) / entries.length} tone={latest ? "aqua" : "purple"} />
+                  <ResolutionLine variant="partial" compact resolve={(entries.length - i) / entries.length} tone={latest ? "aqua" : "purple"} />
                   <p className="mt-5 text-sm text-slate" {...edit(entry, "location")}>
                     {entry.location}
                   </p>
