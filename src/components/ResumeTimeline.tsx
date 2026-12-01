@@ -15,7 +15,7 @@ import { ResolutionLine } from "./ResolutionLine";
 export function ResumeTimeline({ content }: { content: (typeof resume)["timeline"] }) {
   const baseId = useId();
   const entries = list(content.entries);
-  const [open, setOpen] = useState<number | null>(entries.length - 1);
+  const [open, setOpen] = useState<number | null>(0);
 
   return (
     <div>
@@ -26,7 +26,7 @@ export function ResumeTimeline({ content }: { content: (typeof resume)["timeline
       <ol className="relative mt-8 border-l-[1.5px] border-lavender pl-6 sm:pl-10">
         {entries.map((entry, i) => {
           const expanded = open === i;
-          const latest = i === entries.length - 1;
+          const latest = i === 0; // Kate lists newest first (Dec 2026)
           const panelId = `${baseId}-entry-${i}`;
           return (
             <li key={i} className="relative pb-2 last:pb-0">

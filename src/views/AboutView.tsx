@@ -16,7 +16,10 @@ import { edit, list, liveQueries, useLive } from "@/lib/tina-live";
 
 export function AboutView({ data }: { data: { about: typeof aboutJson } }) {
   const { about } = useLive(liveQueries.about, data, "pages/about");
-  const { intro, founder, competenciesIntro, resume, workedAt, philosophyIntro } = about;
+  const { intro, founder, competenciesIntro, resume, philosophyIntro } = about;
+  // Kate can empty "Where she's worked" in Tina; the block hides when it has nothing to show.
+  const workedAt: { label?: string | null; organizations?: (string | null)[] | null } = about.workedAt;
+  const workedOrgs = list(workedAt.organizations);
 
   return (
     <>
@@ -92,13 +95,14 @@ export function AboutView({ data }: { data: { about: typeof aboutJson } }) {
           </RevealGroup>
 
           {/* Same background as the tabs area: transparent cells, inner rules only. */}
-          <RevealGroup className="mt-20">
+          {workedOrgs.length > 0 && (
+            <RevealGroup className="mt-20">
             <RevealItem as="h3" className="eyebrow text-center text-purple" {...edit(workedAt, "label")}>
               {workedAt.label}
             </RevealItem>
             <DrawRule className="mx-auto mt-5 text-purple" />
             <RevealItem as="ul" className="mt-10 grid overflow-hidden sm:grid-cols-2 lg:grid-cols-3">
-              {list(workedAt.organizations).map((name, i) => (
+              {workedOrgs.map((name, i) => (
                 <li
                   key={i}
                   className="-mt-px -ml-px flex min-h-28 items-center justify-center border-t border-l border-lavender px-6 py-8 text-center text-xl leading-snug font-semibold text-charcoal"
@@ -108,7 +112,8 @@ export function AboutView({ data }: { data: { about: typeof aboutJson } }) {
                 </li>
               ))}
             </RevealItem>
-          </RevealGroup>
+            </RevealGroup>
+          )}
         </div>
       </Section>
 
