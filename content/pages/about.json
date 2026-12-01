@@ -151,45 +151,23 @@
       "intro": "Select a role to read more. The tags show which of the four lenses each role put to work.",
       "entries": [
         {
-          "organization": "IMPACT | Affiliate of the DART Network",
-          "location": "Charlottesville, VA",
+          "organization": "Griffin Museum of Science and Industry",
+          "location": "Chicago",
           "isBoard": false,
-          "description": "Grassroots organizing of an interfaith coalition across Charlottesville and Central Virginia.",
+          "description": "Led a high-volume frontline development team, oversaw principal donor strategy for executive leadership, and grew national brand engagement.",
           "lenses": [
             "External Affairs",
-            "Administration",
-            "Revenue",
-            "Programs"
-          ]
-        },
-        {
-          "organization": "NCRC | National Community Reinvestment Coalition",
-          "location": "Washington, DC",
-          "isBoard": false,
-          "description": "Spearheaded bank accountability campaigns around Community Reinvestment Act, fair banking, affordable housing and immigrant lending. ",
-          "lenses": [
-            "Programs",
-            "Revenue"
-          ]
-        },
-        {
-          "organization": "LCV | League of Conservation Voters",
-          "location": "Washington, DC",
-          "isBoard": false,
-          "description": "Fundraising across political and nonpartisan entities to elect climate champions and advance environmental policies.",
-          "lenses": [
-            "Revenue",
-            "External Affairs"
-          ]
-        },
-        {
-          "organization": "Capitol Hill Chorale",
-          "location": "Washington, DC",
-          "isBoard": true,
-          "description": "Led the board and its fundraising during a critical moment of transition in the Chorale's history. ",
-          "lenses": [
             "Revenue",
             "Administration"
+          ]
+        },
+        {
+          "organization": "All Saints Episcopal Church",
+          "location": "Chicago",
+          "isBoard": true,
+          "description": "Steering a $2M capital campaign of a historic church in Chicago.",
+          "lenses": [
+            "Revenue"
           ]
         },
         {
@@ -214,38 +192,52 @@
           ]
         },
         {
-          "organization": "Griffin Museum of Science and Industry",
-          "location": "Chicago",
-          "isBoard": false,
-          "description": "Led a high-volume frontline development team, oversaw principal donor strategy for executive leadership, and grew national brand engagement.",
+          "organization": "Capitol Hill Chorale",
+          "location": "Washington, DC",
+          "isBoard": true,
+          "description": "Led the board and its fundraising during a critical moment of transition in the Chorale's history. ",
           "lenses": [
-            "External Affairs",
             "Revenue",
             "Administration"
           ]
         },
         {
-          "organization": "All Saints Episcopal Church",
-          "location": "Chicago",
-          "isBoard": true,
-          "description": "Steering a $2M capital campaign of a historic church in Chicago.",
+          "organization": "LCV | League of Conservation Voters",
+          "location": "Washington, DC",
+          "isBoard": false,
+          "description": "Fundraising across political and nonpartisan entities to elect climate champions and advance environmental policies.",
           "lenses": [
+            "Revenue",
+            "External Affairs"
+          ]
+        },
+        {
+          "organization": "NCRC | National Community Reinvestment Coalition",
+          "location": "Washington, DC",
+          "isBoard": false,
+          "description": "Spearheaded bank accountability campaigns around Community Reinvestment Act, fair banking, affordable housing and immigrant lending. ",
+          "lenses": [
+            "Programs",
             "Revenue"
+          ]
+        },
+        {
+          "organization": "IMPACT | Affiliate of the DART Network",
+          "location": "Charlottesville, VA",
+          "isBoard": false,
+          "description": "Grassroots organizing of an interfaith coalition across Charlottesville and Central Virginia.",
+          "lenses": [
+            "External Affairs",
+            "Administration",
+            "Revenue",
+            "Programs"
           ]
         }
       ]
     }
   },
   "workedAt": {
-    "label": "Where she's worked",
-    "organizations": [
-      "Griffin Museum of Science and Industry",
-      "Corporación Manos Visibles | Fulbright Specialist Program, Colombia",
-      "Smithsonian Tropical Research Institute",
-      "IMPACT | An Affiliate of the DART Network",
-      "NCRC | National Community Reinvestment Coalition",
-      "League of Conservation Voters"
-    ]
+    "label": ""
   },
   "philosophyIntro": {
     "label": "Philosophy",
