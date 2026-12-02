@@ -29,7 +29,7 @@ export function AboutView({ data }: { data: { about: typeof aboutJson } }) {
         <div className="page-wrap">
           <RevealGroup className="flex flex-col items-start gap-8 sm:flex-row sm:items-center sm:gap-10">
             <RevealItem className="shrink-0" {...edit(founder, "photo")}>
-              <KateHeadshot size="large" src={founder.photo} alt={founder.photoAlt} />
+              <KateHeadshot size="large" src={founder.photo} alt={founder.photoAlt} position="center 20%" />
             </RevealItem>
             <SectionHeader label={founder.role} title={founder.name} source={founder} fields={{ label: "role", title: "name" }} />
           </RevealGroup>
