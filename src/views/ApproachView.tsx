@@ -25,7 +25,7 @@ export function ApproachView({ data }: { data: { approach: typeof approachJson &
     <>
       <PageHeader {...approachIntro} source={approachIntro} blendTo="stone" />
 
-      <Section bg="stone" blendTo="offwhite">
+      <Section bg="stone" blendTo="fluid">
         <div className="page-wrap">
           <SectionHeader label={lensesIntro.label} title={lensesIntro.title} source={lensesIntro} />
 
@@ -39,9 +39,9 @@ export function ApproachView({ data }: { data: { approach: typeof approachJson &
         </div>
       </Section>
 
-      <MottoStatement motto={pageMottos.approach[0]} bg="offwhite" blendTo="lavender-tint" />
+      <MottoStatement motto={pageMottos.approach[0]} bg="fluid" blendTo="lavender-tint" />
 
-      <Section bg="lavender-tint" blendTo="offwhite">
+      <Section bg="lavender-tint" blendTo="fluid">
         <div className="page-wrap">
           <SectionHeader {...roadmapIntro} source={roadmapIntro} />
           <RevealGroup as="ol" stagger={CARD_STAGGER} className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -79,7 +79,7 @@ export function ApproachView({ data }: { data: { approach: typeof approachJson &
 
       <MottoStatement
         motto={pageMottos.approach[1]}
-        bg="offwhite"
+        bg="fluid"
         blendTo={audiences.length > 0 ? "aqua-light" : "lavender-tint"}
       />
 

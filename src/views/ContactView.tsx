@@ -16,7 +16,7 @@ export function ContactView({ data }: { data: { contact: typeof contactJson } })
     <>
       <PageHeader {...contactIntro} source={contactIntro} blendTo="stone" />
 
-      <Section bg="stone" blendTo="offwhite">
+      <Section bg="stone" blendTo="fluid">
         <div className="page-wrap grid gap-16 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-24">
           <ContactForm copy={contact} />
 

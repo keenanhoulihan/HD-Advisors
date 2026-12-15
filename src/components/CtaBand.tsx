@@ -1,9 +1,8 @@
 "use client";
 
 import { ButtonLink } from "./ButtonLink";
-import { Monogram } from "./Monogram";
+import { LogoLine } from "./LogoLine";
 import { RevealGroup, RevealItem } from "./Reveal";
-import { ResolutionLine } from "./ResolutionLine";
 import { Section } from "./Section";
 import { SectionHeader } from "./SectionHeader";
 import { useSite } from "./SiteLive";
@@ -17,12 +16,9 @@ import { edit } from "@/lib/tina-live";
 export function CtaBand() {
   const { cta } = useSite().site;
   return (
-    <Section bg="lavender-tint" blendTo="offwhite" padding="pt-16 sm:pt-20">
-      <ResolutionLine variant="partial" resolve={0.85} />
+    <Section bg="lavender-tint" blendTo="fluid" padding="pt-16 sm:pt-20" className="overflow-x-clip">
+      <LogoLine className="mx-auto w-52 sm:w-72" />
       <RevealGroup className="page-wrap pt-14 pb-20 text-center sm:pt-16 sm:pb-24">
-        <RevealItem>
-          <Monogram className="mx-auto mb-10 h-10 w-auto text-purple" />
-        </RevealItem>
         <SectionHeader
           align="center"
           label={cta.label}

@@ -31,7 +31,7 @@ export function OfferingsView({ data }: { data: { offerings: typeof offeringsJso
         blendTo="lavender-tint"
       />
 
-      <Section bg="lavender-tint" blendTo="offwhite">
+      <Section bg="lavender-tint" blendTo="fluid">
         <div className="page-wrap">
           <SectionHeader label={available.label} title={available.title} source={available} />
           <RevealGroup as="ol" stagger={CARD_STAGGER} className="mt-14 grid gap-4 md:grid-cols-2">
@@ -56,7 +56,7 @@ export function OfferingsView({ data }: { data: { offerings: typeof offeringsJso
 
       <MottoStatement
         motto={pageMottos.offerings[0]}
-        bg="offwhite"
+        bg="fluid"
         blendTo={comingSoonOfferings.length > 0 ? "stone" : "lavender-tint"}
       />
 

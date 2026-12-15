@@ -1,9 +1,10 @@
 "use client";
 
 import { animate, motion, useMotionValue, useTransform, type MotionValue } from "framer-motion";
-import { useEffect, useState } from "react";
-import { HERO_LOGO, LINE_STROKE, RIGHT, rightLinePath } from "@/lib/hero-logo";
-import { HERO } from "@/lib/motion";
+import { useEffect, useRef, useState } from "react";
+import { useAmbient } from "@/lib/ambient";
+import { HERO_LOGO, LINE_STROKE, RIGHT, rightLinePath, ripplePath } from "@/lib/hero-logo";
+import { AMBIENT, HERO } from "@/lib/motion";
 
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 const smoothstep = (t: number) => {
@@ -39,11 +40,13 @@ const distance = (value: number, index: number) =>
 /** 0 → 1 as a tail closes the last MERGE units to the center line: it hands over to the single line. */
 const merged = (value: number, index: number) => smoothstep(1 - distance(value, index) / MERGE);
 
+type LineProps = { offset: number; index: number; t: MotionValue<number> };
+
 /** The part of a line from the D to the point, converging (clipped to leave the gap at the D). */
-function Head({ offset, index, t }: { offset: number; index: number; t: MotionValue<number> }) {
+function Head({ offset, index, t, start }: LineProps & { start?: number }) {
   const d = useTransform(t, (value: number) => {
     const { local } = progress(value, index);
-    return rightLinePath(offset, (u) => smoothstep(local * (1 + SWEEP) - (1 - u) * SWEEP));
+    return rightLinePath(offset, (u) => smoothstep(local * (1 + SWEEP) - (1 - u) * SWEEP), start);
   });
   return <motion.path d={d} />;
 }
@@ -54,7 +57,7 @@ function Head({ offset, index, t }: { offset: number; index: number; t: MotionVa
  * the center line as the line arrives; there it is the same stroke as the
  * single line, so it fades out as the single line takes over.
  */
-function Tail({ offset, index, t }: { offset: number; index: number; t: MotionValue<number> }) {
+function Tail({ offset, index, t }: LineProps) {
   const { point } = RIGHT;
   const d = useTransform(t, (value: number) => {
     const y = point.y + (offset - point.y) * (1 - progress(value, index).tip);
@@ -67,14 +70,62 @@ function Tail({ offset, index, t }: { offset: number; index: number; t: MotionVa
 /** The single line fades in exactly as the line nearest the center fades out onto it. */
 const NEAREST = Math.floor(MID);
 
+/** The right-hand lines at clock `t`. `clip` keeps the gap at the D; tails and the single line run past it. */
+export function ConvergingLines({ t, clip, start }: { t: MotionValue<number>; clip: { clipPath?: string; mask?: string }; start?: number }) {
+  const singleOpacity = useTransform(t, (value: number) => merged(value, NEAREST));
+  return (
+    <g className="hero-anim" fill="none" {...LINE_STROKE}>
+      <g {...clip}>
+        {RIGHT.offsets.map((offset, i) => (
+          <Head key={offset} offset={offset} index={i} t={t} start={start} />
+        ))}
+      </g>
+      {RIGHT.offsets.map((offset, i) => (
+        <Tail key={offset} offset={offset} index={i} t={t} />
+      ))}
+      <motion.path d={`M${RIGHT.point.x} ${RIGHT.point.y}H${RIGHT.end}`} style={{ opacity: singleOpacity }} />
+    </g>
+  );
+}
+
+/** Plays the convergence once when `play` turns true. `done` hands over to the static copy, identical to the last frame. */
+export function useConvergence(play: boolean) {
+  const [done, setDone] = useState(false);
+  const t = useMotionValue(0);
+  useEffect(() => {
+    if (!play || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const lines = animate(t, 1, { delay: HERO.delay, duration: HERO.duration, ease: "linear" });
+    let active = true;
+    lines.then(() => active && setDone(true));
+    return () => {
+      active = false;
+      lines.stop();
+    };
+  }, [t, play]);
+  return { t, done };
+}
+
+/** Left lines end here, hidden behind the clip or mask at the H. */
+const LEFT_END = 240;
+
+/** Moves the ripple in every `data-ripple` line of a logo drawing, only as far left as the screen shows. */
+export function flowLeftLines(seconds: number, element: Element) {
+  const matrix = (element as SVGSVGElement).getScreenCTM();
+  if (!matrix) return;
+  const from = Math.max(HERO_LOGO.left, Math.floor(-matrix.e / matrix.a) - 14);
+  element.querySelectorAll("[data-ripple]").forEach((path, i) => {
+    path.setAttribute("d", ripplePath(i, from, LEFT_END, seconds * AMBIENT.ripple));
+  });
+}
+
 /**
  * Home hero logo. At the start all 22 right-hand lines run, spread and
  * parallel, to the right edge, like the left side. On load they pull into one
  * point (outer lines last) and their tails settle onto the center line and
- * merge into the single straight line. `art` is the static artwork from
- * HeroLogoArt, rendered on the server. The animated lines only show when
- * JavaScript runs and motion is allowed (`hero-anim`, see globals.css);
- * otherwise the finished copy in `art` shows.
+ * merge into the single straight line. The left lines keep flowing slowly
+ * toward the HD. `art` is the static artwork from HeroLogoArt, rendered on the
+ * server. The animated lines only show when JavaScript runs and motion is
+ * allowed (`hero-anim`, see globals.css); otherwise the finished copy shows.
  */
 export function HeroLogo({
   art,
@@ -85,24 +136,13 @@ export function HeroLogo({
   className?: string;
   style?: React.CSSProperties;
 }) {
-  // Once it finishes, hand over to the static copy, so the last frame is exactly the static logo.
-  const [done, setDone] = useState(false);
-  const t = useMotionValue(0);
-  const singleOpacity = useTransform(t, (value: number) => merged(value, NEAREST));
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lines = animate(t, 1, { delay: HERO.delay, duration: HERO.duration, ease: "linear" });
-    let active = true;
-    lines.then(() => active && setDone(true));
-    return () => {
-      active = false;
-      lines.stop();
-    };
-  }, [t]);
+  const ref = useRef<SVGSVGElement>(null);
+  const { t, done } = useConvergence(true);
+  useAmbient(ref, flowLeftLines);
 
   return (
     <svg
+      ref={ref}
       viewBox={HERO_LOGO.viewBox}
       style={style}
       fill="currentColor"
@@ -112,18 +152,7 @@ export function HeroLogo({
       focusable="false"
     >
       {art}
-      <g className="hero-anim" fill="none" {...LINE_STROKE}>
-        <g clipPath="url(#hero-clip-right)">
-          {RIGHT.offsets.map((offset, i) => (
-            <Head key={offset} offset={offset} index={i} t={t} />
-          ))}
-        </g>
-        {/* Outside the clip: the logo's clip outline stops short of the right edge. */}
-        {RIGHT.offsets.map((offset, i) => (
-          <Tail key={offset} offset={offset} index={i} t={t} />
-        ))}
-        <motion.path d={`M${RIGHT.point.x} ${RIGHT.point.y}H${RIGHT.end}`} style={{ opacity: singleOpacity }} />
-      </g>
+      <ConvergingLines t={t} clip={{ clipPath: "url(#hero-clip-right)" }} />
     </svg>
   );
 }

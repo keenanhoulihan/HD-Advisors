@@ -1,6 +1,6 @@
 import { edit } from "@/lib/tina-live";
 import { DrawRule, RevealGroup, RevealItem } from "./Reveal";
-import { ResolutionLine } from "./ResolutionLine";
+import { LogoLine } from "./LogoLine";
 import { Section, type SectionBg } from "./Section";
 
 type PageHeaderProps = {
@@ -17,7 +17,7 @@ type PageHeaderProps = {
 
 export function PageHeader({ label, title, intro, titleAside, blendTo, source }: PageHeaderProps) {
   return (
-    <Section bg="offwhite" blendTo={blendTo} padding="pt-16 sm:pt-24">
+    <Section bg="fluid" blendTo={blendTo} padding="pt-12 pb-20 sm:pt-20 sm:pb-24" className="overflow-x-clip">
       <div className="page-wrap">
         <RevealGroup className="max-w-4xl">
           <RevealItem as="p" className="eyebrow text-purple" {...edit(source, "label")}>
@@ -39,12 +39,13 @@ export function PageHeader({ label, title, intro, titleAside, blendTo, source }:
             )}
           </RevealItem>
           <DrawRule className="mt-8 text-purple" />
-          <RevealItem as="p" className="mt-8 max-w-2xl text-slate" {...edit(source, "intro")}>
+          <RevealItem as="p" className="mt-8 max-w-2xl text-charcoal" {...edit(source, "intro")}>
             {intro}
           </RevealItem>
         </RevealGroup>
       </div>
-      <ResolutionLine variant="partial" resolve={0.45} className="mt-14 sm:mt-20" />
+      {/* The HD sits right of center with its lines running off both edges. */}
+      <LogoLine className="relative left-[42%] mt-14 w-44 -translate-x-1/2 sm:w-60 md:left-[60%] lg:left-[70%] lg:mt-12 lg:w-80" />
     </Section>
   );
 }

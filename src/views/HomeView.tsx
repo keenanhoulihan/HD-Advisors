@@ -30,13 +30,10 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
     <>
       <HomeHero blendTo="lavender-tint" logoArt={heroLogoArt}>
         <div className="page-wrap text-center">
-          <RevealItem as="p" className="eyebrow text-purple">
-            {site.name}
-          </RevealItem>
-          <RevealItem as="h1" className="mx-auto mt-5 max-w-6xl text-display text-charcoal" {...edit(mottos, "primary")}>
+          <RevealItem as="h1" className="mx-auto max-w-6xl text-display text-charcoal" {...edit(mottos, "primary")}>
             {mottos.primary}
           </RevealItem>
-          <RevealItem as="p" className="mx-auto mt-6 max-w-2xl text-slate" {...edit(site, "positioning")}>
+          <RevealItem as="p" className="mx-auto mt-6 max-w-2xl text-balance text-charcoal" {...edit(site, "positioning")}>
             {site.positioning}
           </RevealItem>
           <RevealItem className="mt-8" {...edit(home, "heroButton")}>
@@ -91,7 +88,7 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
         </RevealGroup>
       </Section>
 
-      <Section bg="stone" blendTo="offwhite">
+      <Section bg="stone" blendTo="fluid">
         <div className="page-wrap">
           <SectionHeader {...challengesIntro} source={challengesIntro} />
           <RevealGroup as="ol" className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -110,7 +107,7 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
         </div>
       </Section>
 
-      <MottoStatement motto={pageMottos.home[0]} bg="offwhite" blendTo="stone" />
+      <MottoStatement motto={pageMottos.home[0]} bg="fluid" blendTo="stone" />
 
       <Section bg="stone" blendTo="aqua-light">
         <div className="page-wrap">
@@ -126,7 +123,7 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
         </div>
       </Section>
 
-      <Section bg="aqua-light" blendTo="offwhite" padding="pt-16 pb-20 sm:pt-20 sm:pb-28">
+      <Section bg="aqua-light" blendTo="fluid" padding="pt-16 pb-20 sm:pt-20 sm:pb-28">
         <ResolutionLine variant="partial" />
         <div className="page-wrap mt-16 sm:mt-20">
           <RevealGroup className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
@@ -158,7 +155,7 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
         </div>
       </Section>
 
-      <MottoStatement motto={pageMottos.home[1]} bg="offwhite" blendTo="lavender-tint" />
+      <MottoStatement motto={pageMottos.home[1]} bg="fluid" blendTo="lavender-tint" />
 
       <CtaBand />
     </>

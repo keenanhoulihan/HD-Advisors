@@ -15,7 +15,7 @@ export function EspanolView() {
   const page = site.espanolPage;
 
   return (
-    <Section bg="offwhite" blendTo="lavender-tint" padding="py-24 sm:py-32">
+    <Section bg="fluid" padding="py-24 sm:py-32">
       <div lang="es" className="page-wrap max-w-3xl">
         <p className="eyebrow text-purple" {...edit(site.nav, "espanol")}>
           {site.nav.espanol}
@@ -25,7 +25,7 @@ export function EspanolView() {
         </h1>
         {/* Still coming into focus: an unresolved line stack. */}
         <ResolutionLine variant="partial" compact resolve={0.2} className="mt-10 max-w-md" />
-        <p className="mt-8 text-slate" {...edit(page, "body")}>
+        <p className="mt-8 text-charcoal" {...edit(page, "body")}>
           {page.body}
         </p>
         <div className="mt-10" {...edit(page, "button")}>

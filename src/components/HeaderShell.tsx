@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * Sticky header frame. Transparent at the top of the page; once scrolled it
- * gets a soft, slightly transparent offwhite background and the logo scales
+ * gets a soft, see-through offwhite background and the logo scales
  * down a little (children read `group-data-[scrolled=true]:`).
  */
 export function HeaderShell({ children }: { children: React.ReactNode }) {
@@ -23,7 +23,7 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
       data-scrolled={scrolled}
       className={cn(
         "group sticky top-0 z-40 border-b transition-[background-color,border-color] duration-300 ease-out",
-        scrolled ? "border-lavender-light bg-offwhite/85 backdrop-blur-sm" : "border-transparent bg-transparent",
+        scrolled ? "border-lavender/50 bg-offwhite/65 backdrop-blur-md" : "border-transparent bg-transparent",
       )}
     >
       {children}

@@ -59,7 +59,7 @@ export function AboutView({ data }: { data: { about: typeof aboutJson } }) {
         </div>
       </Section>
 
-      <Section bg="aqua-light" blendTo="offwhite">
+      <Section bg="aqua-light" blendTo="fluid">
         <div className="page-wrap">
           <SectionHeader {...competenciesIntro} source={competenciesIntro} />
           <RevealGroup stagger={CARD_STAGGER} className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
@@ -82,10 +82,10 @@ export function AboutView({ data }: { data: { about: typeof aboutJson } }) {
         </div>
       </Section>
 
-      <MottoStatement motto={pageMottos.about[0]} bg="offwhite" blendTo="lavender-tint" />
+      <MottoStatement motto={pageMottos.about[0]} bg="fluid" blendTo="lavender-tint" />
 
       {/* Extra bottom padding keeps the blend below "Where she's worked", so it reads as part of this area. */}
-      <Section bg="lavender-tint" blendTo="offwhite" padding="pt-20 pb-36 sm:pt-28 sm:pb-44">
+      <Section bg="lavender-tint" blendTo="fluid" padding="pt-20 pb-36 sm:pt-28 sm:pb-44">
         <div className="page-wrap">
           <SectionHeader label={resume.label} title={resume.title} intro={resume.intro} source={resume} />
           <RevealGroup className="mt-14">
@@ -117,7 +117,7 @@ export function AboutView({ data }: { data: { about: typeof aboutJson } }) {
         </div>
       </Section>
 
-      <MottoStatement motto={pageMottos.about[1]} bg="offwhite" blendTo="stone" />
+      <MottoStatement motto={pageMottos.about[1]} bg="fluid" blendTo="stone" />
 
       <Section bg="stone" blendTo="lavender-tint">
         <div className="page-wrap">

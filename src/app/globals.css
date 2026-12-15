@@ -12,6 +12,32 @@
   --offwhite: #fbf9f6;
   --lavender-tint: #f1edf6;
   --stone: #f3efe8;
+
+  /* The moving background (FluidBackground): pastels mixed from the brand purple. */
+  --fluid-base: #f8f5fc;
+  --fluid-lilac: #dccff5;
+  --fluid-deep: #c5b1ec;
+  --fluid-sky: #d5dcf9;
+  --fluid-blush: #f4e0f1;
+
+  /* Section colors as veils over it, so the purple keeps moving underneath. */
+  --veil-fluid: rgb(251 249 246 / 0);
+  --veil-lavender-tint: rgb(246 243 251 / 0.62);
+  --veil-lavender-light: rgb(230 224 240 / 0.6);
+  --veil-stone: rgb(250 247 242 / 0.8);
+  --veil-aqua-light: rgb(226 240 235 / 0.82);
+
+  /* Section blend height: the default bottom padding (pb-20, sm:pb-28). */
+  --blend: 5rem;
+
+  /* Home hero logo box: large, but the headline still fits on a laptop screen. The HD is ~37% of it. */
+  --hero-logo-width: min(130vw, 72rem, 122svh);
+}
+
+@media (width >= 40rem) {
+  :root {
+    --blend: 7rem;
+  }
 }
 
 /* Only brand colors exist as utilities, so off-palette classes fail loudly. */
@@ -91,6 +117,16 @@
   @media (width >= 40rem) {
     padding-inline: 2.5rem;
   }
+}
+
+/* Fixed behind everything. The gradient shows until the canvas draws, or without WebGL. */
+.fluid-background {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(120deg, var(--fluid-base), var(--fluid-lilac) 45%, var(--fluid-blush) 70%, var(--fluid-sky));
 }
 
 @layer base {

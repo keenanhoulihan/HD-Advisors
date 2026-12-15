@@ -12,7 +12,7 @@ export function SiteFooter({ logo }: { logo: React.ReactNode }) {
   const links = [{ href: "/", label: site.nav.home, field: "home" }, ...navItems(siteData)];
 
   return (
-    <footer className="bg-offwhite">
+    <footer>
       <div className="page-wrap flex justify-center pt-16 text-purple sm:pt-20">{logo}</div>
 
       <div className="page-wrap grid gap-12 py-14 sm:grid-cols-2 sm:py-16 lg:grid-cols-[2fr_1fr_1fr]">
@@ -20,7 +20,7 @@ export function SiteFooter({ logo }: { logo: React.ReactNode }) {
           <p className="text-h3 text-charcoal" {...edit(mottos, "primary")}>
             {mottos.primary}
           </p>
-          <p className="mt-3 text-slate" {...edit(mottos, "secondary")}>
+          <p className="mt-3 text-charcoal" {...edit(mottos, "secondary")}>
             {mottos.secondary}
           </p>
         </div>
@@ -57,7 +57,7 @@ export function SiteFooter({ logo }: { logo: React.ReactNode }) {
       </div>
 
       <div className="page-wrap">
-        <p className="border-t border-lavender-light py-6 text-sm text-slate">
+        <p className="border-t border-lavender py-6 text-sm text-charcoal">
           &copy; {site.name}. <span {...edit(mottos, "scaling")}>{mottos.scaling}</span>
         </p>
       </div>

@@ -57,8 +57,8 @@ function masterCurve(p: StackParams, u: number) {
   return 0.72 * Math.sin(k * u + p.seed) + 0.28 * Math.sin(k * 2.17 * u + 1.3 + p.seed);
 }
 
-/** Sample points for every line in the stack. */
-export function buildStackPoints(p: StackParams): Point[][] {
+/** Sample points for every line in the stack. `shift` moves the ripple to the right. */
+export function buildStackPoints(p: StackParams, shift = 0): Point[][] {
   const mid = (p.lines - 1) / 2;
   const cy = p.height / 2;
   const spacing = p.lines > 1 ? p.spread / (p.lines - 1) : 0;
@@ -74,7 +74,7 @@ export function buildStackPoints(p: StackParams): Point[][] {
 
     const yAt = (x: number) => {
       const bulge = bulgeAmp * Math.exp(-(((x - bulgeAt) / bulgeWidth) ** 2));
-      const ripple = p.amplitude * amp * masterCurve(p, x - lag) + bulge;
+      const ripple = p.amplitude * amp * masterCurve(p, x - lag - shift) + bulge;
       return cy + offset * spreadAt(p, x) + rippleAt(p, x) * ripple;
     };
 

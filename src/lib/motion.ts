@@ -65,3 +65,13 @@ export const pageFade = {
   animate: { opacity: 1 },
   transition: { duration: DURATION.fast, ease: EASE_OUT },
 } as const;
+
+/** Ambient motion: slow, continuous, and only while on screen (see src/lib/ambient.ts). */
+export const AMBIENT = {
+  /** Ripple travel along the logo lines, in logo units per second. */
+  ripple: 26,
+  /** Seconds for the ripple to reach full speed, so it never starts with a jerk. */
+  rampUp: 2.5,
+  /** Seconds for the purple background to breathe in and out once. */
+  breath: 16,
+} as const;

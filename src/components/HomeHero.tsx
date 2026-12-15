@@ -28,21 +28,19 @@ export function HomeHero({
   logoArt: React.ReactNode;
   children: React.ReactNode;
 }) {
-  const background = sectionBackground("offwhite", blendTo);
-
   return (
     <section
-      className={`w-full overflow-x-clip pt-12 pb-20 sm:pt-16 sm:pb-28 ${background.className}`}
-      style={background.style}
+      className="w-full overflow-x-clip pt-4 pb-20 sm:pt-2 sm:pb-28"
+      style={sectionBackground("fluid", blendTo)}
     >
       {/*
-        The logo box keeps the HD and wordmark at their size, centered on the screen. The drawing is
+        The logo box (--hero-logo-width) is centered on the screen and wider than it on phones. The drawing is
         HERO_LOGO.bleed boxes wide around it, so the lines run off both edges; the band clips them.
       */}
       <div
-        className="relative mx-auto w-full text-purple"
+        className="relative left-1/2 -translate-x-1/2 text-purple"
         style={{
-          maxWidth: `${HERO_LOGO.maxWidthRem}rem`,
+          width: "var(--hero-logo-width)",
           aspectRatio: `${HERO_LOGO.box.width} / ${HERO_LOGO.box.height}`,
         }}
       >
@@ -52,7 +50,7 @@ export function HomeHero({
           style={{ left: `${(-(HERO_LOGO.bleed - 1) / 2) * 100}%`, width: `${HERO_LOGO.bleed * 100}%` }}
         />
       </div>
-      <motion.div initial="hidden" animate="visible" variants={heroText} className="mt-10 sm:mt-12">
+      <motion.div initial="hidden" animate="visible" variants={heroText} className="mt-6 sm:mt-4">
         {children}
       </motion.div>
     </section>

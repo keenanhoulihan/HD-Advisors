@@ -1,5 +1,6 @@
 import { cn } from "@/lib/cn";
 import { buildStackPoints, clamp01, partialParams, toPath, type StackParams } from "@/lib/resolution-geometry";
+import { LiveStack } from "./LiveStack";
 import { DrawRule } from "./Reveal";
 
 // Lines are purple; aqua is the one allowed accent. Backgrounds are always light.
@@ -60,7 +61,9 @@ export function ResolutionLine({
     return <DrawRule standalone className={cn(toneClass[tone], className)} />;
   }
 
-  return (
+  const stack = (
     <StackSvg params={partialParams(clamp01(resolve), compact)} className={cn("block", toneClass[tone], className)} />
   );
+  // Full-width dividers keep flowing; the small card stacks stay still next to their text.
+  return compact ? stack : <LiveStack resolve={clamp01(resolve)}>{stack}</LiveStack>;
 }

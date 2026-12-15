@@ -60,8 +60,9 @@ Inspired by Jeanne Gang's Aqua Tower in Chicago. The rippling slab edges of the 
 
 | Where | Line treatment |
 | --- | --- |
-| Home hero | The full logo, lines lengthened, centered on the HD. On load the right lines converge into one point and a single line draws out (see below) |
-| Section dividers | Calmer lines, only partly converged |
+| Home hero | The full logo, large, lines lengthened, centered on the HD, left lines always flowing. On load the right lines converge into one point and a single line draws out (see below) |
+| Page headers, CTA band | The HD with its lines running edge to edge (`LogoLine`), converging once when it comes into view |
+| Section dividers | Calmer lines, only partly converged, flowing slowly (`LiveStack`) |
 | Content headers | Just the resolved single line, used as a thin rule under every H2 |
 | Footer | The horizontal logo, centered (its short resolved line sits between mark and wordmark) |
 
@@ -70,7 +71,7 @@ How the lines are built (important, avoid the "audio waveform" look):
 - Each line varies slightly in amplitude, horizontal lag, and small individual bulges, like Aqua Tower floor plates. NOT 9 independent random sine waves.
 
 Rules:
-- Flat vector SVG only. No gradients, shadows, glows, or 3D.
+- The lines and logos are flat vector SVG. No gradients, shadows, glows, or 3D on them.
 - Thin, consistent stroke with `vector-effect="non-scaling-stroke"`. Rippling stacks (`strokeWidth` in `src/lib/resolution-geometry.ts`): 1px for section dividers, 0.75px for the compact card stacks (thinned by 0.5px in Oct 2026). The single resolved rule under headings stays 1.5px.
 - Lines in Deep Purple. Aqua only as the single accent where noted. (No lavender-on-dark treatment: the site has no dark backgrounds.)
 - Let it breathe. Never crowd text against the line stack.
@@ -81,7 +82,7 @@ Rules:
 - The header logo is static and clean (`src/components/HeaderLogo.tsx`): the horizontal logo (`HorizontalLogo`, inline SVG in currentColor, purple) from `md` up, sized to fit the header without making it taller; below `md` just the HD mark (`Monogram`, 24px on phones, 28px from sm) beside the Menu button.
 - Nav (`NavLinks.tsx`, items from `navItems` in `src/components/SiteLive.tsx`, link names from Site Settings): About, Approach, Offerings, Partner Projects, Endorsements (only when `showEndorsements` is on), Contact, Español (last, `lang="es"`). Inline from `xl` (seven links crowd the logo below 1280px); below `xl` a "Menu" button (`aria-expanded`, closes on Escape and on navigation) opens the same links in a panel under the header.
 - No line stack and no animation in the header. A converging stack at header size read as a broom, and the motion felt busy. Clean and fluid is the priority here.
-- `HeaderShell` is transparent at the top of the page; after scrolling it gets a soft offwhite background (85% opacity, slight blur, lavender-light rule) and the logo scales to 90%.
+- `HeaderShell` is transparent at the top of the page; after scrolling it gets a see-through offwhite background (65% opacity, blur, lavender rule) and the logo scales to 90%.
 - The earlier animated lockups and the /lab monogram explorations are in git history (commit 81757fe and earlier, 9d19989, 1a5bdff).
 
 ### Motion system
@@ -95,10 +96,12 @@ Rules:
 - Never give grid cells a solid fill that matches the section: inside a blending section they show a hard edge. Use transparent cells with border rules.
 - Testing tip: headless Chrome screenshots freeze these animations (virtual time stalls IntersectionObserver, real-time mode stalls animation frames), so verify reveals by scrolling with Playwright in real Chrome instead.
 
+- Ambient motion (Dec 2026, Keenan: the site read as static): the fluid background, the left logo lines, and full-width dividers never stop moving, slowly. Speeds are `AMBIENT` in `motion.ts`; line motion runs through `useAmbient` (`src/lib/ambient.ts`), which pauses off screen and never runs under reduced motion. Small card stacks stay still.
+
 ### Home hero
 
-- `src/components/HomeHero.tsx` + `HeroLogo.tsx` (client) + `HeroLogoArt.tsx` (server). The full logo, lines running edge to edge at every width (checked 375 to 2560px). The logo box (`HERO_LOGO.box`, displayed at `maxWidthRem` ~43rem, or the screen width on phones) keeps the HD and wordmark the same size as the original logo at 36rem, centered on the screen. The drawing is `HERO_LOGO.bleed` (4.5) boxes wide around it, absolutely positioned, and the full-width hero band clips it (`overflow-x-clip`, no horizontal scroll). Never scale the drawing to fill the width: that would distort the HD and ripples.
-- Left lines: the logo's own data near the H (stretched 30% out from the H), continued off-screen in code (`leftLinePath` in HeroLogoArt) with each line's fitted ripple (`LEFT_FIT`: two shared wavelengths, per-line amplitudes, max error 0.42), blended in over 80 units, so the pattern repeats naturally to the left edge of the drawing. Right: the converging lines as before, then one straight line to the right edge of the drawing.
+- `src/components/HomeHero.tsx` + `HeroLogo.tsx` (client) + `HeroLogoArt.tsx` (server). The full logo, lines running edge to edge at every width (checked 375 to 2560px). The logo box (`HERO_LOGO.box`) is `--hero-logo-width` wide (globals.css: up to 72rem, limited by screen height so the headline fits on a laptop, 130vw on phones), centered on the screen. The drawing is `HERO_LOGO.bleed` (4.5) boxes wide around it, absolutely positioned, and the full-width hero band clips it (`overflow-x-clip`, no horizontal scroll). Never scale the drawing to fill the width: that would distort the HD and ripples.
+- Left lines: the logo's own data near the H (stretched 30% out from the H), then moving toward the HD as `ripplePath` (all lines share one shift, so they never cross), continued off-screen in code (`leftLinePath` in HeroLogoArt) with each line's fitted ripple (`LEFT_FIT`: two shared wavelengths, per-line amplitudes, max error 0.42), blended in over 80 units, so the pattern repeats naturally to the left edge of the drawing. Right: the converging lines as before, then one straight line to the right edge of the drawing.
 - Geometry: `src/lib/hero-logo.ts` (shared, small) and `src/lib/hero-logo-art.ts` (server only: clip outlines, wordmark, left lines; generated from `public/brand/hd-full-logo.svg`). The clip outlines keep the small gap before the H and after the D. All 22 right lines follow one fitted convergence profile (`convergence(u)`, zero slope at both ends) and stop exactly at `RIGHT.point`; ONE straight line carries on to `RIGHT.end`, outside the clip. Never let the converging lines continue past the point: stacked strokes look thick and jagged.
 - Motion (`HERO` in `src/lib/motion.ts`, same as the original line hero): at the start all 22 right lines run spread and parallel to the right edge, like the left side. After 0.225s, a 2.55s linear clock: each line eases in-out with outer lines lagging up to 22%, and convergence sweeps from the point back toward the D. Each line is a clipped head (D to point) plus a tail (point to edge) that rides at the height of the line's tip, so tails settle onto the center line as the lines arrive. A tail fades out over its last 2.5 units to the center line (`MERGE`, less than the closest line's 2.7 start distance), and the single straight line fades in with the line nearest the center, so the stack thins into one line with no pop and no stacked strokes. The text fades in at 2.025s. When the clock finishes, `data-hero-done` hands over to the static copy, so the last frame is exactly the static logo.
 - Static vs animated: the server renders a finished copy (`hero-static`) and the animated lines in their start state (`hero-anim`). An inline script in the layout's `<head>` adds `js` to `<html>` before first paint; `globals.css` shows `hero-anim` only with `js` and no reduced-motion preference. So the server render without JS, no-JS visitors, and `prefers-reduced-motion` all see the finished logo, and nothing flashes on hydration.
@@ -109,13 +112,15 @@ Rules:
 
 Define as CSS variables in `globals.css` and map into Tailwind theme.
 
-**Background rule: backgrounds are always light and pastel.** Section and panel backgrounds may only be offwhite, lavender-tint, stone, aqua-light, or lavender-light. Never use purple, charcoal, or any dark color as a section, band, or panel background. Purple is for text, labels, lines, buttons, and the monogram only. Charcoal is for text only.
+**Fluid background** (Dec 2026, Keenan's call; it replaces the flat offwhite and the old "logo only on flat color" rule for the website only, print stays flat). `FluidBackground` is one fixed WebGL canvas in the layout, behind every page: pastel purples (`--fluid-*`) folding into each other, with the deeper lilac breathing in and out every 16s. Without WebGL a CSS gradient shows; reduced motion gets one still frame. Sections are translucent veils (`--veil-*`) over it, and `fluid` (hero, page headers, mottos, footer) is fully open. On `fluid`, body text is charcoal, never slate (slate fails AA on the deepest lilac), and never aqua. Keep `--fluid-deep` no darker than it is.
 
-**Color blocking.** Alternate section backgrounds through offwhite, lavender-tint, stone, and aqua-light so every page has rhythm. Never put two identical backgrounds back to back (the footer is offwhite, so the last section is never offwhite; page headers are offwhite, so the first section after one is never offwhite). Use the `<Section bg="...">` component so each page's sequence is explicit, and check the full order whenever a section is added or moved. Cards and panels inside a section use a different light color from the section itself.
+**Background rule: backgrounds are always light and pastel.** Section backgrounds may only be fluid, lavender-tint, stone, aqua-light, or lavender-light; cards and panels are solid offwhite or a light token. Never use purple, charcoal, or any dark color as a section, band, or panel background. Purple is for text, labels, lines, buttons, and the monogram only. Charcoal is for text only.
+
+**Color blocking.** Alternate section backgrounds through fluid, lavender-tint, stone, and aqua-light so every page has rhythm. Never put two identical backgrounds back to back (the footer and page headers are fluid, so the sections next to them are not; Español is the one exception). Use the `<Section bg="...">` component so each page's sequence is explicit, and check the full order whenever a section is added or moved. Cards and panels inside a section use a different light color from the section itself.
 
 Soft gradient blends are allowed only between section backgrounds. The logos and resolution lines stay flat, no gradients.
 
-**Section blends.** Neighboring sections melt into each other instead of meeting at a hard edge. Every full-width band (`<Section>`, `PageHeader`, `HomeHero`, `MottoStatement`, `CtaBand`) takes `blendTo`, the next band's background: its bottom `min(11rem, 45%)` fades from its own color to that color with a plain `linear-gradient`, so the next band starts on its own flat color with no seam. Set `blendTo` on every band and update it whenever the order changes. `CtaBand` always blends into the offwhite footer, and the footer has no top border. Only pastel tokens blend (offwhite, lavender-tint, lavender-light, stone, aqua-light). Keep it subtle: light shifting across a wall, never a rainbow. AA holds across every blend for charcoal, slate, and purple text; aqua large text passes on all blends in use but not on lavender-light, so never set aqua text on lavender-light.
+**Section blends.** Neighboring sections melt into each other instead of meeting at a hard edge. Every full-width band (`<Section>`, `PageHeader`, `HomeHero`, `MottoStatement`, `CtaBand`) takes `blendTo`, the next band's background: its bottom `min(var(--blend), 45%)` (the default bottom padding, so text never sits on it) fades from its own color to that color with a plain `linear-gradient`, so the next band starts on its own flat color with no seam. Set `blendTo` on every band and update it whenever the order changes. `CtaBand` always blends into the fluid footer, and the footer has no top border. Only these veils blend (fluid, lavender-tint, lavender-light, stone, aqua-light). Keep it subtle: light shifting across a wall, never a rainbow. AA holds across every blend for charcoal, slate, and purple text; aqua large text passes on all blends in use but not on lavender-light, so never set aqua text on lavender-light.
 
 | Token | Hex | Use |
 | --- | --- | --- |
@@ -153,9 +158,9 @@ Pattern for every section: purple tracked label above, charcoal H2, single resol
   - `hd-horizontal-logo.svg`: horizontal logo (HD mark, short line, "High Definition / ADVISORS").
   - `hd-mark.svg`: the HD mark on its own.
   - `hd-badge.svg`: rounded purple square with the HD cut out, for favicon and app icon.
-- Which goes where: header = horizontal (mark only below `md`); home hero = full (rebuilt inline with lengthened, animated lines, see "Home hero"); footer = horizontal; small spots and icons = mark (`Monogram`, e.g. the CTA band) or badge (`src/app/icon.svg`, `src/app/apple-icon.png` 180x180). The social image `src/app/opengraph-image.png` (1200x630) is the full logo over "Clarity for Complex Growth" in Poppins Medium charcoal on offwhite; its alt text is `opengraph-image.alt.txt`.
+- Which goes where: header = horizontal (mark only below `md`); home hero = full (rebuilt inline with lengthened, animated lines, see "Home hero"); footer = horizontal; page headers and the CTA band = the HD with its lines (`LogoLine`); small spots and icons = mark (`Monogram`) or badge (`src/app/icon.svg`, `src/app/apple-icon.png` 180x180). The social image `src/app/opengraph-image.png` (1200x630) is the full logo over "Clarity for Complex Growth" in Poppins Medium charcoal on offwhite; its alt text is `opengraph-image.alt.txt`.
 - On the site, logos are always single-color purple. `Monogram` and `HorizontalLogo` draw the outlines inline in currentColor from `src/lib/logo-paths.ts` (copied from the SVG files; update both together). The full logo file is the source for the hero geometry and the social image.
-- Logo only on flat, light color. Never on photos, gradients, or busy patterns. Never redraw, recolor in parts, or re-space the wordmark.
+- Logo only on light color: the fluid background or a flat pastel. Never on photos or busy patterns. Never redraw, recolor in parts, or re-space the wordmark.
 
 ## Photography
 
@@ -167,16 +172,16 @@ Pattern for every section: purple tracked label above, charcoal H2, single resol
 
 ## Site map
 
-1. `/` Home (backgrounds: hero offwhite, lavender-tint, stone, motto offwhite, stone, aqua-light, motto offwhite, CTA lavender-tint)
+1. `/` Home (backgrounds: hero fluid, lavender-tint, stone, motto fluid, stone, aqua-light, motto fluid, CTA lavender-tint)
    - Hero (fades in on load, see above): the full logo, "Clarity for Complex Growth", one-sentence positioning, CTA "Start a conversation" to /contact
-   - "Who we are" right after the hero, on lavender-tint: small circular headshot, Kate's first-person intro ("I am Kate Hibbs Davis, or Kate HD..."), a "Why HD?" callout tying her initials to seeing an organization in high definition (marked as a draft in Tina until Kate approves it), and a "Read Kate's full bio" link to /about
+   - "Who we are" right after the hero, on lavender-tint: portrait, Kate's first-person intro ("I am Kate Hibbs Davis, or Kate HD..."), a "Why HD?" callout tying her initials to seeing an organization in high definition (marked as a draft in Tina until Kate approves it), and a "Read Kate's full bio" link to /about
    - "What we hear" strip: the problem (growth outpaced structure, revenue concentrated, roles blurred, story scattered)
    - Motto statement
    - From Reactive to Intentional: current state vs future state panels (offwhite vs aqua-light, on a stone section)
    - Four Lenses, One Roadmap teaser
    - Motto statement
    - Closing CTA band on lavender-tint (purple HD mark and lines). Light background, never purple
-2. `/about` About Kate (backgrounds: header offwhite, stone, aqua-light, motto offwhite, lavender-tint, motto offwhite, stone, CTA lavender-tint)
+2. `/about` About Kate (backgrounds: header fluid, stone, aqua-light, motto fluid, lavender-tint, motto fluid, stone, CTA lavender-tint)
    - Kate Hibbs Davis, Founder & Principal: headshot on lavender tint, the full bio (Kate's draft, lightly tightened), quick facts (languages, education, home)
    - Core competencies in three columns: Strategic Leadership & Governance; Advancement & Revenue Generation; Stakeholder Engagement & Alliances
    - Motto statement
@@ -196,7 +201,7 @@ Pattern for every section: purple tracked label above, charcoal H2, single resol
    - Form: name, email, organization, what's going on (textarea), optional budget/timeline select
    - Server Action + zod validation + honeypot field, sends via Resend to Kate's inbox
    - Success state: "Thanks. Clarity starts with a conversation."
-5. `/offerings` Consulting Offerings (backgrounds: header offwhite, lavender-tint, motto offwhite, stone, CTA lavender-tint)
+5. `/offerings` Consulting Offerings (backgrounds: header fluid, lavender-tint, motto fluid, stone, CTA lavender-tint)
    - Header "Consulting Offerings | Fall 2026": the season is a Tina field (`PageHeader titleAside`; on phones it drops to its own line without the divider)
    - Each offering has a title, a description, and an "Available now" toggle. Available now: numbered offwhite cards with calming line stacks. Coming soon: outlined cards, body optional. Ends with the CtaBand ("Start a conversation")
    - Available now: Your Roadmap to Sustainability and Scale; Coaching Fundraisers to Reach New Heights + Building a Culture of Philanthropy; Your Right Hand While in Transition: Interim and Fractional Leadership; The CEO Whisperer: Finding Your Leader's Fundraising Voice and Style for Maximum Impact. Coming soon: Your Impact, Your Way: Philanthropic Advisory; In the Room(s) Where It Happens: Revenue Meets Brand Engagement
@@ -204,7 +209,7 @@ Pattern for every section: purple tracked label above, charcoal H2, single resol
    - Endorsement cards (quote, name, title, organization, optional photo) and a ruled client logo grid, each rendered only when Tina has entries. With neither, a "coming soon" band with an unresolved line stack
    - Hidden by default: `showEndorsements` (Site Settings, "Show the Endorsements page in the menu") is off, which removes it from the header and footer nav and makes the route return a 404 (`notFound()` in its `page.tsx`); content stays in the repo. Turning it back on also needs its menu link name refilled (Kate blanked it Dec 2026)
 
-7. `/partner-projects` Partner Projects (backgrounds: header offwhite, stone, CTA lavender-tint)
+7. `/partner-projects` Partner Projects (backgrounds: header fluid, stone, CTA lavender-tint)
    - "Better, together." header, then one offwhite card per partner: logo, name, what Kate does with them, external link in a new tab. No line stack on these cards. Logos (Tina `badge` field) are the partners' own logos in their own colors (the one exception to single-color purple), each a link to the partner's site (new tab), alt "<name> logo". They share one box so they read as the same size: max 80px tall (64px on phones) and 15rem wide (18.75rem from lg), in a fixed-height row so titles line up. Fun(d) Camp `fund-camp-logo.png` fills the height; Curmudgeon Group `curmudgeon-group-wordmark.png` fills the width (the red `curmudgeon-group-stamp.png` is the unused backup). Files in `public/uploads/images/`, trimmed of padding, palette PNGs, at least as wide as the largest image Next requests (the `width={0}` sizing renders a too-small source smaller). Partners: Fun(d) Camp (fundcamp.net), Curmudgeon Group (curmudgeongroup.co). Tina collection "Partner Projects Page" (`content/pages/partners.json`)
 8. `/espanol` Español placeholder ("Próximamente", `lang="es"`, `noindex`) until Kate builds the Spanish site. Copy lives in Site Settings ("Spanish page") so it previews from any page
 
