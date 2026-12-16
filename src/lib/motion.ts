@@ -74,4 +74,12 @@ export const AMBIENT = {
   rampUp: 2.5,
   /** Seconds for the purple background to breathe in and out once. */
   breath: 16,
+  /** Speed of the lines flowing into the closing button. */
+  reach: 0.7,
 } as const;
+
+/** "What we hear": the line drawing changing shape, and how long each challenge holds before the next. */
+export const MORPH = { duration: 1.1, lag: 0.018, hold: 5.5 } as const;
+
+/** Lens map camera, in seconds. `rise`: how far back it pulls between stops, as a share of the overview. `card`: when the lens card opens, as a share of the flight. */
+export const MAP = { zoom: 1.5, travel: 2.2, rise: 0.8, card: 0.7 } as const;

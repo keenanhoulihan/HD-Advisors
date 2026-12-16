@@ -2,8 +2,12 @@
   "heroButton": "Start a conversation",
   "founderIntro": {
     "label": "Who we are",
-    "title": "Meet Kate HD.",
-    "body": "I am Kate Hibbs Davis, or Kate HD. At High Definition Advisors, I help organizations move beyond the fuzzy, uncertain phases of growth to find absolute clarity.\n\nMy superpower is the ability to see across every facet of an organization  and synthesize these diverse viewpoints into a single, actionable roadmap.",
+    "title": "Meet Kate.",
+    "body": "I help organizations move beyond the fuzzy, uncertain phases of growth to find absolute clarity.",
+    "superpower": {
+      "label": "My superpower",
+      "body": "I see across every facet of an organization and synthesize these diverse viewpoints into a single, actionable roadmap."
+    },
     "photo": "/uploads/images/kate_1.webp",
     "photoAlt": "Kate Hibbs Davis, Founder & Principal of High Definition Advisors.",
     "hdCallout": {
@@ -61,6 +65,8 @@
   },
   "lensesTeaser": {
     "title": "We see the whole organization, then build one plan.",
-    "link": "See the full approach"
+    "hint": "Pick a stop to zoom in.",
+    "link": "See the full approach",
+    "resetLabel": "Back to the whole map"
   }
 }

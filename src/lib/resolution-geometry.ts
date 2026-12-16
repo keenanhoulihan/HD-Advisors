@@ -136,6 +136,6 @@ export function partialParams(resolve: number, compact: boolean): StackParams {
     endSpread: 1 - resolve,
     endRipple: 0.2 * (1 - resolve),
     seed: 1.7,
-    strokeWidth: 1,
+    strokeWidth: 0.6,
   };
 }

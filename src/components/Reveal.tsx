@@ -75,7 +75,7 @@ export function DrawRule({ className, standalone = false }: { className?: string
         x2="80"
         y2="1"
         stroke="currentColor"
-        strokeWidth={1.5}
+        strokeWidth={1}
         variants={drawLine}
         {...trigger}
       />

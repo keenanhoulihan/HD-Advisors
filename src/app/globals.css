@@ -30,6 +30,16 @@
   /* Section blend height: the default bottom padding (pb-20, sm:pb-28). */
   --blend: 5rem;
 
+  /* Lens map inks. */
+  --map-water: #dfe3f8;
+  --map-park: #dcebe5;
+  --map-street: #ddd5ec;
+  --map-avenue: #c9bde2;
+
+  /* Glides: dots, the ring on a DotTrack, the flip. One unhurried in-out curve. */
+  --glide: 900ms;
+  --ease-glide: cubic-bezier(0.65, 0, 0.35, 1);
+
   /* Home hero logo box: large, but the headline still fits on a laptop screen. The HD is ~37% of it. */
   --hero-logo-width: min(130vw, 72rem, 122svh);
 }
@@ -62,16 +72,16 @@
 @theme {
   --text-display: clamp(2.5rem, 5vw, 5rem);
   --text-display--line-height: 1.1;
-  --text-display--font-weight: 600;
+  --text-display--font-weight: 500;
   --text-h2: clamp(2rem, 3.5vw, 3.5rem);
   --text-h2--line-height: 1.15;
-  --text-h2--font-weight: 600;
+  --text-h2--font-weight: 500;
   --text-h3: 1.5rem;
   --text-h3--line-height: 1.25;
-  --text-h3--font-weight: 600;
+  --text-h3--font-weight: 500;
   --text-motto: clamp(1.75rem, 3vw, 2.75rem);
   --text-motto--line-height: 1.2;
-  --text-motto--font-weight: 600;
+  --text-motto--font-weight: 500;
   --animate-lens-flow: lens-flow 1.6s linear infinite;
   --text-body: 1.125rem;
   --text-body--line-height: 1.5;
@@ -142,7 +152,8 @@
   h1,
   h2,
   h3 {
-    font-weight: 600;
+    font-weight: 500;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
@@ -202,3 +213,146 @@
   }
 }
 
+
+/*
+ * From Reactive to Intentional (ShiftFlip). --wipe runs 0% to 140% and drives
+ * the color, both texts, and the dot. The old words are gone 20% ahead of where
+ * the new ones start, so they never overlap.
+ */
+@property --wipe {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+.shift-flip {
+  --wipe: 0%;
+  transition: --wipe 1900ms var(--ease-glide);
+
+  &[data-on] {
+    --wipe: 140%;
+  }
+}
+
+.shift-in {
+  mask-image: linear-gradient(100deg, #000 calc(var(--wipe) - 40%), transparent calc(var(--wipe) - 20%));
+}
+
+.shift-out {
+  mask-image: linear-gradient(100deg, transparent calc(var(--wipe) - 20%), #000 var(--wipe));
+}
+
+/* The new color melts into the neighboring sections, like every blend. */
+.shift-color {
+  /* Slightly see-through, so the fluid background keeps moving under it. */
+  opacity: 0.8;
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--blend), #000 calc(100% - var(--blend)), transparent);
+
+  & .shift-in {
+    background: linear-gradient(100deg, var(--fluid-blush), var(--fluid-lilac) 45%, var(--fluid-sky));
+    mask-image: linear-gradient(100deg, #000 calc(var(--wipe) - 40%), transparent var(--wipe));
+  }
+}
+
+.shift-dot {
+  left: calc(var(--wipe) / 1.4);
+}
+
+.shift-trail {
+  clip-path: inset(0 calc(100% - var(--wipe) / 1.4) 0 0);
+}
+
+/* Lens map: feathered into the page, with detail that arrives as the camera closes in (--close, 0 to 1). */
+.lens-map {
+  --close: 0;
+  --scale: 1;
+
+  & > svg {
+    mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  }
+}
+
+.lens-map-detail {
+  opacity: calc(0.45 + 0.55 * var(--close));
+}
+
+.lens-map-buildings {
+  opacity: calc((var(--close) - 0.45) * 1.6);
+}
+
+/* Stays one slim width at every zoom. (non-scaling-stroke would break the draw-in.) */
+.lens-map-route {
+  stroke-width: calc(1.25px / var(--scale));
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 3.2s var(--ease-glide);
+
+  &.is-drawn {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Closing button (ReachOut): a soft light that drifts, then follows the pointer. */
+.reach-out {
+  --x: 22%;
+  --y: 15%;
+  background: var(--purple);
+  transition: scale 600ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: 20rem;
+    height: 20rem;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, #7a58bd, transparent);
+    opacity: 0.75;
+    transition:
+      top 500ms ease-out,
+      left 500ms ease-out,
+      opacity 500ms ease-out;
+  }
+
+  &:hover {
+    scale: 1.04;
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  &:active {
+    scale: 1;
+  }
+}
+
+.reach-arrow-line {
+  clip-path: inset(-2px 0 -2px 30%);
+  transition: clip-path 600ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  .reach-out:hover &,
+  .reach-out:focus-visible & {
+    clip-path: inset(-2px 0 -2px 0);
+  }
+}
+
+/* The lines fade in from the edges of the screen. */
+.reach-lines {
+  mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shift-flip,
+  .lens-map-route,
+  .reach-out,
+  .reach-out::before,
+  .reach-arrow-line {
+    transition: none;
+  }
+
+  .reach-out:hover {
+    scale: 1;
+  }
+}

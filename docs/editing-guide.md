@@ -32,7 +32,7 @@ Some sections are lists, like your offerings, the timeline, or the map pins.
 
 Anything in [square brackets] is a placeholder for you to write, like [Kate to write this description.] or [Years].
 
-Two pieces were drafted for you to rewrite in your own words: the "Why HD?" callout (Home Page) and the "Who I Am" tab (About Kate). Each has a **This is a draft** switch. Turn it off once the words are yours. The switch is just a note to yourself; it doesn't hide anything.
+Two pieces were drafted for you to rewrite in your own words: the "Why HD?" row (Home Page) and the "Who I Am" tab (About Kate). Each has a **This is a draft** switch. Turn it off once the words are yours. The switch is just a note to yourself; it doesn't hide anything.
 
 ## Changing your photo
 

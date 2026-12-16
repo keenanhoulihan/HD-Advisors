@@ -210,17 +210,18 @@ const home = page(
     group("founderIntro", "Who we are (Kate's intro, right under the hero)", [
       text("label", "Small label above the heading"),
       text("title", "Heading"),
-      paragraphs("body", "Intro text"),
+      paragraphs("body", "Intro text", "One or two sentences. The rest fits in the two rows that open below it."),
+      group("superpower", "First row that opens (My superpower)", [text("label", "Row name"), longText("body", "Text")]),
       photo("photo", "Kate's photo (Replace with new photo)", REPLACE_PHOTO),
       text("photoAlt", "Photo description for screen readers"),
-      group("hdCallout", "“Why HD?” callout", [
+      group("hdCallout", "Second row that opens (Why HD?)", [
         toggle(
           "isDraft",
           "This is a draft",
           "DRAFT written by the web team for Kate to review. Rewrite it in your own words, then turn this off.",
         ),
-        text("label", "Callout heading"),
-        longText("body", "Callout text"),
+        text("label", "Row name"),
+        longText("body", "Text"),
       ]),
       text("link", "Link to the bio page"),
     ]),
@@ -228,18 +229,23 @@ const home = page(
     itemList("challenges", "What we hear: challenges", "title", [text("title", "Title"), longText("body", "Text")]),
     group("shift", "From Reactive to Intentional", [
       text("title", "Heading"),
-      group("reactive", "Left panel (today)", [
+      group("reactive", "First side (today)", [
         text("label", "Small label"),
         text("title", "Title"),
         textList("points", "Points"),
       ]),
-      group("intentional", "Right panel (with a roadmap)", [
+      group("intentional", "Second side (with a roadmap)", [
         text("label", "Small label"),
         text("title", "Title"),
         textList("points", "Points"),
       ]),
     ]),
-    group("lensesTeaser", "Four Lenses teaser", [text("title", "Heading"), text("link", "Link text")]),
+    group("lensesTeaser", "Four Lenses map", [
+      text("title", "Heading"),
+      text("hint", "Short hint under the heading"),
+      text("link", "Link to the Approach page"),
+      text("resetLabel", "Link that zooms back out"),
+    ], "The lens names and text on the map come from the Approach Page."),
   ],
   "/",
 );

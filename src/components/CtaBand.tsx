@@ -1,7 +1,6 @@
 "use client";
 
-import { ButtonLink } from "./ButtonLink";
-import { LogoLine } from "./LogoLine";
+import { ReachOut } from "./ReachOut";
 import { RevealGroup, RevealItem } from "./Reveal";
 import { Section } from "./Section";
 import { SectionHeader } from "./SectionHeader";
@@ -10,25 +9,25 @@ import { edit } from "@/lib/tina-live";
 
 /**
  * Closing call to action on lavender tint (Tint colorway). Backgrounds stay
- * light. Always the last band, so it blends into the offwhite footer. Copy is
+ * light. Always the last band, so it blends into the fluid footer. Copy is
  * Site Settings in Tina.
  */
 export function CtaBand() {
   const { cta } = useSite().site;
   return (
-    <Section bg="lavender-tint" blendTo="fluid" padding="pt-16 sm:pt-20" className="overflow-x-clip">
-      <LogoLine className="mx-auto w-52 sm:w-72" />
-      <RevealGroup className="page-wrap pt-14 pb-20 text-center sm:pt-16 sm:pb-24">
+    <Section bg="lavender-tint" blendTo="fluid" padding="pt-20 pb-20 sm:pt-28 sm:pb-28">
+      <RevealGroup>
         <SectionHeader
           align="center"
+          className="px-5"
           label={cta.label}
           title={cta.title}
           intro={cta.body}
           source={cta}
           fields={{ intro: "body" }}
         />
-        <RevealItem className="mt-10" {...edit(cta, "button")}>
-          <ButtonLink href="/contact">{cta.button}</ButtonLink>
+        <RevealItem className="mt-6" {...edit(cta, "button")}>
+          <ReachOut href="/contact">{cta.button}</ReachOut>
         </RevealItem>
       </RevealGroup>
     </Section>

@@ -4,17 +4,19 @@ import Link from "next/link";
 import type approachJson from "../../content/pages/approach.json";
 import type homeJson from "../../content/pages/home.json";
 import { ButtonLink } from "@/components/ButtonLink";
+import { Challenges } from "@/components/Challenges";
 import { CtaBand } from "@/components/CtaBand";
+import { Disclosure } from "@/components/Disclosure";
 import { HomeHero } from "@/components/HomeHero";
 import { KateHeadshot } from "@/components/KateHeadshot";
+import { LensMap } from "@/components/LensMap";
 import { MottoStatement } from "@/components/MottoStatement";
-import { ResolutionLine } from "@/components/ResolutionLine";
 import { RevealGroup, RevealItem } from "@/components/Reveal";
 import { Section } from "@/components/Section";
 import { SectionHeader } from "@/components/SectionHeader";
+import { ShiftFlip } from "@/components/ShiftFlip";
 import { useSite } from "@/components/SiteLive";
 import { pageMottos } from "@/content/mottos";
-import { CARD_STAGGER } from "@/lib/motion";
 import { toParagraphs } from "@/lib/text";
 import { edit, list, liveQueries, useLive } from "@/lib/tina-live";
 
@@ -63,17 +65,12 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
                 </RevealItem>
               ))}
             </div>
-            <RevealItem
-              as="aside"
-              aria-label={founderIntro.hdCallout.label}
-              className="mt-8 border-l-[1.5px] border-purple bg-offwhite p-6 sm:p-7"
-            >
-              <p className="eyebrow text-purple" {...edit(founderIntro.hdCallout, "label")}>
-                {founderIntro.hdCallout.label}
-              </p>
-              <p className="mt-3 text-charcoal" {...edit(founderIntro.hdCallout, "body")}>
-                {founderIntro.hdCallout.body}
-              </p>
+            <RevealItem className="mt-8 border-t border-lavender">
+              {[founderIntro.superpower, founderIntro.hdCallout].map((row, i) => (
+                <Disclosure key={i} label={row.label} labelEdit={edit(row, "label")}>
+                  <p {...edit(row, "body")}>{row.body}</p>
+                </Disclosure>
+              ))}
             </RevealItem>
             <RevealItem className="mt-8">
               <Link
@@ -90,68 +87,46 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
 
       <Section bg="stone" blendTo="fluid">
         <div className="page-wrap">
-          <SectionHeader {...challengesIntro} source={challengesIntro} />
-          <RevealGroup as="ol" className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {list(home.challenges).map((item, i) => (
-              <RevealItem as="li" key={i} className="border-t border-lavender pt-6">
-                <p className="eyebrow text-purple">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-3 text-h3 text-charcoal" {...edit(item, "title")}>
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-slate" {...edit(item, "body")}>
-                  {item.body}
-                </p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
+          <Challenges
+            items={home.challenges}
+            label={challengesIntro.label}
+            header={<SectionHeader {...challengesIntro} source={challengesIntro} />}
+          />
         </div>
       </Section>
 
       <MottoStatement motto={pageMottos.home[0]} bg="fluid" blendTo="stone" />
 
-      <Section bg="stone" blendTo="aqua-light">
-        <div className="page-wrap">
-          <SectionHeader label={mottos.shift} title={shift.title} source={shift} labelEdit={edit(mottos, "shift")} />
-          <RevealGroup stagger={CARD_STAGGER} className="mt-14 grid gap-6 md:grid-cols-2">
-            <RevealItem>
-              <ShiftPanel panel={shift.reactive} className="bg-offwhite" titleClass="text-charcoal" markerClass="bg-slate" />
-            </RevealItem>
-            <RevealItem>
-              <ShiftPanel panel={shift.intentional} className="bg-aqua-light" titleClass="text-aqua" markerClass="bg-purple" />
-            </RevealItem>
-          </RevealGroup>
-        </div>
-      </Section>
+      <ShiftFlip
+        shift={shift}
+        bg="stone"
+        blendTo="lavender-tint"
+        header={<SectionHeader label={mottos.shift} title={shift.title} source={shift} labelEdit={edit(mottos, "shift")} />}
+      />
 
-      <Section bg="aqua-light" blendTo="fluid" padding="pt-16 pb-20 sm:pt-20 sm:pb-28">
-        <ResolutionLine variant="partial" />
-        <div className="page-wrap mt-16 sm:mt-20">
-          <RevealGroup className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeader
-              label={mottos.lenses}
-              title={lensesTeaser.title}
-              source={lensesTeaser}
-              labelEdit={edit(mottos, "lenses")}
-            />
-            <RevealItem className="shrink-0">
-              <Link href="/approach" className="link-underline font-medium text-purple" {...edit(lensesTeaser, "link")}>
-                {lensesTeaser.link} <span aria-hidden="true">&rarr;</span>
-              </Link>
-            </RevealItem>
-          </RevealGroup>
-          <RevealGroup as="ul" stagger={CARD_STAGGER} className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {list(approach.lenses).map((lens, i) => (
-              <RevealItem as="li" key={i} className="bg-offwhite p-6 sm:p-8">
-                <p className="eyebrow text-purple">Lens {String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-3 text-h3 text-charcoal" {...edit(lens, "name")}>
-                  {lens.name}
-                </h3>
-                <p className="mt-3 text-slate" {...edit(lens, "summary")}>
-                  {lens.summary}
-                </p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
+      <Section bg="lavender-tint" blendTo="fluid" padding="pt-16 pb-20 sm:pt-20 sm:pb-28">
+        <RevealGroup className="page-wrap flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeader
+            label={mottos.lenses}
+            title={lensesTeaser.title}
+            intro={lensesTeaser.hint}
+            source={lensesTeaser}
+            fields={{ intro: "hint" }}
+            labelEdit={edit(mottos, "lenses")}
+          />
+          <RevealItem className="shrink-0">
+            <Link href="/approach" className="link-underline font-medium text-purple" {...edit(lensesTeaser, "link")}>
+              {lensesTeaser.link} <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </RevealItem>
+        </RevealGroup>
+        <div className="mt-6">
+          <LensMap
+            lenses={list(approach.lenses)}
+            label={mottos.lenses}
+            resetLabel={lensesTeaser.resetLabel}
+            resetEdit={edit(lensesTeaser, "resetLabel")}
+          />
         </div>
       </Section>
 
@@ -159,36 +134,5 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
 
       <CtaBand />
     </>
-  );
-}
-
-function ShiftPanel({
-  panel,
-  className,
-  titleClass,
-  markerClass,
-}: {
-  panel: HomeData["home"]["shift"]["reactive"];
-  className: string;
-  titleClass: string;
-  markerClass: string;
-}) {
-  return (
-    <div className={`h-full p-8 sm:p-10 ${className}`}>
-      <p className="eyebrow text-slate" {...edit(panel, "label")}>
-        {panel.label}
-      </p>
-      <h3 className={`mt-3 text-h3 ${titleClass}`} {...edit(panel, "title")}>
-        {panel.title}
-      </h3>
-      <ul className="mt-6 space-y-4">
-        {list(panel.points).map((point, i) => (
-          <li key={i} className="flex gap-4 text-charcoal" {...edit(panel, "points", i)}>
-            <span aria-hidden="true" className={`mt-[0.75em] h-[1.5px] w-4 shrink-0 ${markerClass}`} />
-            {point}
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }

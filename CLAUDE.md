@@ -50,7 +50,7 @@ Use these as headlines, section labels, pull quotes, and microcopy. Primary tagl
 
 Motto text lives in `content/settings/mottos.json` (editable in Tina); `pageMottos` in `src/content/mottos.ts` assigns them to pages.
 
-**Motto statements.** Between major sections, set a motto on its own with `<MottoStatement motto bg />`: `text-motto` (clamp(1.75rem, 3vw, 2.75rem), SemiBold 600, charcoal), centered, with a thin resolution line rule below. Amplified, not giant. Each page uses different mottos (assigned in `pageMottos`), and a motto never repeats elsewhere on the same page (headings and labels included). Current assignment: Home: Growing by design / Never cookie-cutter. About: Built for the long haul / Clear Strategy. Sustainable Impact. Approach: From Reactive to Intentional / Scaling Missions, Sustainably. Offerings: Growing by design (one statement, between Available now and Coming soon; it repeats a Home motto, which is fine across pages). Contact and Endorsements have none.
+**Motto statements.** Between major sections, set a motto on its own with `<MottoStatement motto bg />`: `text-motto` (clamp(1.75rem, 3vw, 2.75rem), Medium 500, charcoal), centered, with a thin resolution line rule below. Amplified, not giant. Each page uses different mottos (assigned in `pageMottos`), and a motto never repeats elsewhere on the same page (headings and labels included). Current assignment: Home: Growing by design / Never cookie-cutter. About: Built for the long haul / Clear Strategy. Sustainable Impact. Approach: From Reactive to Intentional / Scaling Missions, Sustainably. Offerings: Growing by design (one statement, between Available now and Coming soon; it repeats a Home motto, which is fine across pages). Contact and Endorsements have none.
 
 ## Design concept: the Resolution Line
 
@@ -61,8 +61,9 @@ Inspired by Jeanne Gang's Aqua Tower in Chicago. The rippling slab edges of the 
 | Where | Line treatment |
 | --- | --- |
 | Home hero | The full logo, large, lines lengthened, centered on the HD, left lines always flowing. On load the right lines converge into one point and a single line draws out (see below) |
-| Page headers, CTA band | The HD with its lines running edge to edge (`LogoLine`), converging once when it comes into view |
-| Section dividers | Calmer lines, only partly converged, flowing slowly (`LiveStack`) |
+| Page headers | The HD with its lines running edge to edge (`LogoLine`), converging once when it comes into view |
+| CTA band | No logo. Hairlines ripple in from both edges and settle into the "Reach out" button (`ReachOut`) |
+| Section dividers | Calmer 0.6px lines, only partly converged, flowing slowly (`LiveStack`). None in use: Keenan found the old one far too thick (Dec 2026) |
 | Content headers | Just the resolved single line, used as a thin rule under every H2 |
 | Footer | The horizontal logo, centered (its short resolved line sits between mark and wordmark) |
 
@@ -72,7 +73,7 @@ How the lines are built (important, avoid the "audio waveform" look):
 
 Rules:
 - The lines and logos are flat vector SVG. No gradients, shadows, glows, or 3D on them.
-- Thin, consistent stroke with `vector-effect="non-scaling-stroke"`. Rippling stacks (`strokeWidth` in `src/lib/resolution-geometry.ts`): 1px for section dividers, 0.75px for the compact card stacks (thinned by 0.5px in Oct 2026). The single resolved rule under headings stays 1.5px.
+- Thin, consistent stroke with `vector-effect="non-scaling-stroke"`. Rippling stacks (`strokeWidth` in `src/lib/resolution-geometry.ts`): 0.6px for section dividers, 0.75px for the compact card stacks. The single rule under headings is 1px. Slim and sleek everywhere (Keenan, Dec 2026): when in doubt, thinner.
 - Lines in Deep Purple. Aqua only as the single accent where noted. (No lavender-on-dark treatment: the site has no dark backgrounds.)
 - Let it breathe. Never crowd text against the line stack.
 - Motion: subtle and slow, never flashy. Fully respect `prefers-reduced-motion`.
@@ -91,12 +92,21 @@ Rules:
 - Scroll reveals: `RevealGroup` (triggers once on entering view, staggers children) and `RevealItem` (fades up) in `src/components/Reveal.tsx`. `SectionHeader`, `PageHeader`, and `MottoStatement` reveal label, heading, rule, and body in turn. Card grids and timeline entries use `CARD_STAGGER` so they ease in one after another.
 - Heading rules (`DrawRule`) draw themselves left to right via `pathLength` (stroke-dashoffset).
 - Route changes: `src/app/template.tsx` fades each new page in (400ms). The first page load is never hidden.
-- Buttons share `buttonClass` (`ButtonLink.tsx`): 200ms color ease and a 2px lift on hover. Text links use the `link-underline` utility: color and underline ease in over 200ms.
+- Buttons share `buttonClass` (`ButtonLink.tsx`), fully rounded: 200ms color ease and a 2px lift on hover. Text links use the `link-underline` utility: color and underline ease in over 200ms.
 - Reduced motion: no movement, content just appears. `globals.css` forces `[data-reveal]` to full opacity with no transform and `[data-draw]` to fully drawn, overriding framer-motion's inline styles. Mark any new animated element with one of those attributes.
 - Never give grid cells a solid fill that matches the section: inside a blending section they show a hard edge. Use transparent cells with border rules.
 - Testing tip: headless Chrome screenshots freeze these animations (virtual time stalls IntersectionObserver, real-time mode stalls animation frames), so verify reveals by scrolling with Playwright in real Chrome instead.
 
 - Ambient motion (Dec 2026, Keenan: the site read as static): the fluid background, the left logo lines, and full-width dividers never stop moving, slowly. Speeds are `AMBIENT` in `motion.ts`; line motion runs through `useAmbient` (`src/lib/ambient.ts`), which pauses off screen and never runs under reduced motion. Small card stacks stay still.
+
+### Home page interactions (Dec 2026)
+
+Dots on thin lines are the shared control. `DotTrack` is the line, the dots (real buttons, `aria-pressed`), and a ring that glides (`--glide`, `--ease-glide`).
+- `Challenges` ("What we hear"): one challenge at a time, with `LineMorph`, eighteen hairlines that reshape per challenge (outgrown frame, one point, overlapping rings, scattered). A fifth challenge would reuse the first drawing. Advances by itself every 5.5s on screen until the visitor hovers, focuses, or picks a dot.
+- `ShiftFlip` (From Reactive to Intentional): a `role="switch"`. One registered CSS property, `--wipe`, drives the color, both texts, and the dot, so they stay in step. Old words finish fading 20% ahead of the new ones; never let them overlap. Both sides stay in the DOM for screen readers.
+- `LensMap` (Four Lenses): an invented city, not a real place, generated from a fixed seed in `src/lib/lens-map.ts` once the map is near the screen. Picking a stop zooms in; picking another pulls back, follows the route, and zooms in again (`MAP` in `motion.ts`). The camera writes to the SVG and pins directly, not through React state. Escape or the card's link zooms out. Lens names and text come from the Approach Page; `STOPS` has four positions, so a fifth lens needs a new one. Keep it quiet: no street names, no extra colors.
+- `Disclosure`: the hairline rows under Kate's intro ("My superpower", "Why HD?") that keep the section short.
+- All of it has a reduced-motion path: states change at once, nothing advances by itself.
 
 ### Home hero
 
@@ -139,13 +149,13 @@ Balance: off-white 60%, charcoal 20%, purple 12%, aqua 5%, lavender 3%. Warm neu
 
 ## Typography
 
-One family: Poppins via `next/font/google` (weights 400, 500, 600, 700). Hierarchy from weight and color, not extra typefaces.
+One family: Poppins via `next/font/google` (weights 400, 500, 600, 700). Hierarchy from size, weight, and color, not extra typefaces. Headings went from 600 to 500 with -0.015em tracking in Dec 2026 to look sleeker (website only).
 
 | Role | Weight | Desktop size | Line height |
 | --- | --- | --- | --- |
-| Display / H1 | SemiBold 600 | clamp(2.5rem, 5vw, 5rem) | 1.1 |
-| H2 | SemiBold 600 | clamp(2rem, 3.5vw, 3.5rem) | 1.15 |
-| H3 / Subhead | SemiBold 600 | 1.5rem | 1.25 |
+| Display / H1 | Medium 500 | clamp(2.5rem, 5vw, 5rem) | 1.1 |
+| H2 | Medium 500 | clamp(2rem, 3.5vw, 3.5rem) | 1.15 |
+| H3 / Subhead | Medium 500 | 1.5rem | 1.25 |
 | Body | Regular 400 | 1.125rem | 1.5 |
 | Label | Medium 500, ALL CAPS | 0.8rem | tracking 0.25em, purple |
 
@@ -158,7 +168,7 @@ Pattern for every section: purple tracked label above, charcoal H2, single resol
   - `hd-horizontal-logo.svg`: horizontal logo (HD mark, short line, "High Definition / ADVISORS").
   - `hd-mark.svg`: the HD mark on its own.
   - `hd-badge.svg`: rounded purple square with the HD cut out, for favicon and app icon.
-- Which goes where: header = horizontal (mark only below `md`); home hero = full (rebuilt inline with lengthened, animated lines, see "Home hero"); footer = horizontal; page headers and the CTA band = the HD with its lines (`LogoLine`); small spots and icons = mark (`Monogram`) or badge (`src/app/icon.svg`, `src/app/apple-icon.png` 180x180). The social image `src/app/opengraph-image.png` (1200x630) is the full logo over "Clarity for Complex Growth" in Poppins Medium charcoal on offwhite; its alt text is `opengraph-image.alt.txt`.
+- Which goes where: header = horizontal (mark only below `md`); home hero = full (rebuilt inline with lengthened, animated lines, see "Home hero"); footer = horizontal; page headers = the HD with its lines (`LogoLine`); small spots and icons = mark (`Monogram`) or badge (`src/app/icon.svg`, `src/app/apple-icon.png` 180x180). The social image `src/app/opengraph-image.png` (1200x630) is the full logo over "Clarity for Complex Growth" in Poppins Medium charcoal on offwhite; its alt text is `opengraph-image.alt.txt`.
 - On the site, logos are always single-color purple. `Monogram` and `HorizontalLogo` draw the outlines inline in currentColor from `src/lib/logo-paths.ts` (copied from the SVG files; update both together). The full logo file is the source for the hero geometry and the social image.
 - Logo only on light color: the fluid background or a flat pastel. Never on photos or busy patterns. Never redraw, recolor in parts, or re-space the wordmark.
 
@@ -172,15 +182,15 @@ Pattern for every section: purple tracked label above, charcoal H2, single resol
 
 ## Site map
 
-1. `/` Home (backgrounds: hero fluid, lavender-tint, stone, motto fluid, stone, aqua-light, motto fluid, CTA lavender-tint)
+1. `/` Home (backgrounds: hero fluid, lavender-tint, stone, motto fluid, stone (flips to pastel purple), lavender-tint, motto fluid, CTA lavender-tint)
    - Hero (fades in on load, see above): the full logo, "Clarity for Complex Growth", one-sentence positioning, CTA "Start a conversation" to /contact
-   - "Who we are" right after the hero, on lavender-tint: portrait, Kate's first-person intro ("I am Kate Hibbs Davis, or Kate HD..."), a "Why HD?" callout tying her initials to seeing an organization in high definition (marked as a draft in Tina until Kate approves it), and a "Read Kate's full bio" link to /about
+   - "Who we are" right after the hero, on lavender-tint: portrait, "Meet Kate.", one sentence in first person, then two rows that open: "My superpower" and "Why HD?", tying her initials to seeing an organization in high definition (marked as a draft in Tina until Kate approves it), and a "Read Kate's full bio" link to /about
    - "What we hear" strip: the problem (growth outpaced structure, revenue concentrated, roles blurred, story scattered)
    - Motto statement
-   - From Reactive to Intentional: current state vs future state panels (offwhite vs aqua-light, on a stone section)
-   - Four Lenses, One Roadmap teaser
+   - From Reactive to Intentional: one band that flips between the two states (`ShiftFlip`)
+   - Four Lenses, One Roadmap: the zooming map (`LensMap`)
    - Motto statement
-   - Closing CTA band on lavender-tint (purple HD mark and lines). Light background, never purple
+   - Closing CTA band on lavender-tint, "Reach out" button, no logo (shared by every page that uses `CtaBand`). Light background, never purple
 2. `/about` About Kate (backgrounds: header fluid, stone, aqua-light, motto fluid, lavender-tint, motto fluid, stone, CTA lavender-tint)
    - Kate Hibbs Davis, Founder & Principal: headshot on lavender tint, the full bio (Kate's draft, lightly tightened), quick facts (languages, education, home)
    - Core competencies in three columns: Strategic Leadership & Governance; Advancement & Revenue Generation; Stakeholder Engagement & Alliances
