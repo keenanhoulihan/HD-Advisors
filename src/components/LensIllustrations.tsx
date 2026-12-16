@@ -89,6 +89,23 @@ export function ExternalAffairsIllustration({ className }: { className?: string 
   );
 }
 
+/** The integrated plan: four lines, one road. */
+export function PlanIllustration({ className }: { className?: string }) {
+  return (
+    <Frame className={className}>
+      {[14, 34, 54, 74].map((y) => (
+        <g key={y}>
+          <circle cx="14" cy={y} r="4" {...stroke} />
+          <path d={`M18 ${y}C52 ${y} 56 44 92 44`} {...stroke} />
+        </g>
+      ))}
+      <path d="M92 44H128" {...stroke} />
+      <circle cx="140" cy="44" r="12" {...stroke} />
+      <path d="M134.5 44.5L138.5 48.5L146 40" {...stroke} />
+    </Frame>
+  );
+}
+
 export const lensIllustrations = [
   ProgramsIllustration,
   RevenueIllustration,

@@ -355,13 +355,14 @@ const approach = page(
       text("label", "Small label"),
       text("title", "Heading"),
       text("hint", "Hint under the heading"),
+      text("resetLabel", "Link that zooms the map back out"),
     ]),
     itemList("lenses", "The four lenses", "name", [
       text("name", "Name"),
       text("summary", "One-line summary"),
       longText("detail", "Detail (shown when selected)"),
     ]),
-    group("integratedPlan", "One integrated plan panel", [
+    group("integratedPlan", "One integrated plan (the last stop, where the map turns green)", [
       text("label", "Small label"),
       text("title", "Heading"),
       longText("body", "Text"),

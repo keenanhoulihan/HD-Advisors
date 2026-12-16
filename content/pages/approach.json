@@ -7,7 +7,8 @@
   "lensesIntro": {
     "label": "The four lenses",
     "title": "Every part of the organization, in one view.",
-    "hint": "Hover, tap, or tab through each lens to see how it feeds the plan."
+    "hint": "Pick a stop to zoom in. The last one brings all four together.",
+    "resetLabel": "Back to the whole map"
   },
   "lenses": [
     {

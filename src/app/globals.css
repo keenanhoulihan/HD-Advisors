@@ -35,6 +35,9 @@
   --map-park: #dcebe5;
   --map-street: #ddd5ec;
   --map-avenue: #c9bde2;
+  --map-line: #b8a9d6;
+  --map-wash: rgb(213 236 226 / 0);
+  --map-ink: #4b2e83;
 
   /* Glides: dots, the ring on a DotTrack, the flip. One unhurried in-out curve. */
   --glide: 900ms;
@@ -82,15 +85,8 @@
   --text-motto: clamp(1.75rem, 3vw, 2.75rem);
   --text-motto--line-height: 1.2;
   --text-motto--font-weight: 500;
-  --animate-lens-flow: lens-flow 1.6s linear infinite;
   --text-body: 1.125rem;
   --text-body--line-height: 1.5;
-}
-
-@keyframes lens-flow {
-  to {
-    stroke-dashoffset: -33;
-  }
 }
 
 /* Purple tracked label that sits above every H2. Color is set per use. */
@@ -262,6 +258,42 @@
   clip-path: inset(0 calc(100% - var(--wipe) / 1.4) 0 0);
 }
 
+/*
+ * At the integrated plan the whole lens map turns green. The inks are
+ * registered colors, so they all shift together over one camera flight, and
+ * every "purple" inside the map follows --map-ink. The green ink is Patina
+ * Aqua deepened enough to pass AA as small text.
+ */
+@property --map-water { syntax: "<color>"; inherits: true; initial-value: #dfe3f8; }
+@property --map-park { syntax: "<color>"; inherits: true; initial-value: #dcebe5; }
+@property --map-street { syntax: "<color>"; inherits: true; initial-value: #ddd5ec; }
+@property --map-avenue { syntax: "<color>"; inherits: true; initial-value: #c9bde2; }
+@property --map-line { syntax: "<color>"; inherits: true; initial-value: #b8a9d6; }
+@property --map-wash { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --map-ink { syntax: "<color>"; inherits: true; initial-value: #4b2e83; }
+
+.lens-shell {
+  --purple: var(--map-ink);
+  transition-property: --map-water, --map-park, --map-street, --map-avenue, --map-line, --map-wash, --map-ink;
+  transition-duration: 2.2s;
+  transition-timing-function: var(--ease-glide);
+
+  &[data-plan] {
+    --map-water: #cbe8e2;
+    --map-park: #c0e0d0;
+    --map-street: #c3ddd1;
+    --map-avenue: #a3cbba;
+    --map-line: #8fbcaa;
+    --map-wash: rgb(213 236 226 / 0.9);
+    --map-ink: #2f6b59;
+  }
+}
+
+.lens-wash {
+  background: var(--map-wash);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+}
+
 /* Lens map: feathered into the page, with detail that arrives as the camera closes in (--close, 0 to 1). */
 .lens-map {
   --close: 0;
@@ -345,6 +377,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .shift-flip,
+  .lens-shell,
   .lens-map-route,
   .reach-out,
   .reach-out::before,

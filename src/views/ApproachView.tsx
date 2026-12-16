@@ -3,7 +3,7 @@
 import type approachJson from "../../content/pages/approach.json";
 import type { Audience } from "@/content/approach";
 import { CtaBand } from "@/components/CtaBand";
-import { LensDiagram } from "@/components/LensDiagram";
+import { LensMap } from "@/components/LensMap";
 import { MottoStatement } from "@/components/MottoStatement";
 import { PageHeader } from "@/components/PageHeader";
 import { ResolutionLine } from "@/components/ResolutionLine";
@@ -32,10 +32,16 @@ export function ApproachView({ data }: { data: { approach: typeof approachJson &
           <p className="mt-8 max-w-2xl text-slate" {...edit(lensesIntro, "hint")}>
             {lensesIntro.hint}
           </p>
-
-          <div className="mt-10">
-            <LensDiagram lenses={approach.lenses} integratedPlan={approach.integratedPlan} />
-          </div>
+        </div>
+        <div className="mt-6">
+          <LensMap
+            lenses={list(approach.lenses)}
+            plan={approach.integratedPlan}
+            summaries
+            label={lensesIntro.label}
+            resetLabel={lensesIntro.resetLabel}
+            resetEdit={edit(lensesIntro, "resetLabel")}
+          />
         </div>
       </Section>
 
