@@ -83,3 +83,10 @@ export const MORPH = { duration: 1.1, lag: 0.018, hold: 5.5 } as const;
 
 /** Lens map camera, in seconds. `rise`: how far back it pulls between stops, as a share of the overview. `card`: when the lens card opens, as a share of the flight. */
 export const MAP = { zoom: 1.5, travel: 2.2, rise: 0.8, card: 0.7 } as const;
+
+/**
+ * Kate's two moments (Superpower, WhyHd), in seconds. `hold`: the first state
+ * shows before anything moves; `read`: extra time to read her name; `resolve`:
+ * the lines coming together.
+ */
+export const MOMENT = { hold: 0.5, read: 0.7, resolve: 1.9 } as const;

@@ -210,17 +210,17 @@ const home = page(
     group("founderIntro", "Who we are (Kate's intro, right under the hero)", [
       text("label", "Small label above the heading"),
       text("title", "Heading"),
-      paragraphs("body", "Intro text", "One or two sentences. The rest fits in the two rows that open below it."),
-      group("superpower", "First row that opens (My superpower)", [text("label", "Row name"), longText("body", "Text")]),
+      paragraphs("body", "Intro text", "One or two sentences. The two animated pieces below it carry the rest."),
+      group("superpower", "My superpower (the lines that come together)", [text("label", "Small label"), longText("body", "Text")]),
       photo("photo", "Kate's photo (Replace with new photo)", REPLACE_PHOTO),
       text("photoAlt", "Photo description for screen readers"),
-      group("hdCallout", "Second row that opens (Why HD?)", [
+      group("hdCallout", "Why HD? (Hibbs Davis becomes High Definition)", [
         toggle(
           "isDraft",
           "This is a draft",
           "DRAFT written by the web team for Kate to review. Rewrite it in your own words, then turn this off.",
         ),
-        text("label", "Row name"),
+        text("label", "Small label"),
         longText("body", "Text"),
       ]),
       text("link", "Link to the bio page"),

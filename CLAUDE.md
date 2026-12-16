@@ -105,7 +105,7 @@ Dots on thin lines are the shared control. `DotTrack` is the line, the dots (rea
 - `Challenges` ("What we hear"): one challenge at a time, with `LineMorph`, eighteen hairlines that reshape per challenge (outgrown frame, one point, overlapping rings, scattered). A fifth challenge would reuse the first drawing. Advances by itself every 5.5s on screen until the visitor hovers, focuses, or picks a dot.
 - `ShiftFlip` (From Reactive to Intentional): a `role="switch"`. One registered CSS property, `--wipe`, drives the color, both texts, and the dot, so they stay in step. Old words finish fading 20% ahead of the new ones; never let them overlap. Both sides stay in the DOM for screen readers.
 - `LensMap` (Four Lenses): an invented city, not a real place, generated from a fixed seed in `src/lib/lens-map.ts` once the map is near the screen. Picking a stop zooms in; picking another pulls back, follows the route, and zooms in again (`MAP` in `motion.ts`). The camera writes to the SVG and pins directly, not through React state. Escape or the card's link zooms out. Lens names and text come from the Approach Page; `STOPS` has four positions, so a fifth lens needs a new one. Keep it quiet: no street names, no extra colors.
-- `Disclosure`: the hairline rows under Kate's intro ("My superpower", "Why HD?") that keep the section short.
+- `Superpower` and `WhyHd`, beside Kate's photo (sticky from md): each acts out its sentence. Tangled lines from the four lens names pull into one line; Hibbs Davis becomes High Definition around a still H and D. Each plays once on entering view and again on tap (`MOMENT` in `motion.ts`, `.moment` in globals.css). They replaced dropdown rows Keenan found boring: no accordions or plain cards for Kate's story.
 - All of it has a reduced-motion path: states change at once, nothing advances by itself.
 
 ### Home hero
@@ -184,7 +184,7 @@ Pattern for every section: purple tracked label above, charcoal H2, single resol
 
 1. `/` Home (backgrounds: hero fluid, lavender-tint, stone, motto fluid, stone (flips to pastel purple), lavender-tint, motto fluid, CTA lavender-tint)
    - Hero (fades in on load, see above): the full logo, "Clarity for Complex Growth", one-sentence positioning, CTA "Start a conversation" to /contact
-   - "Who we are" right after the hero, on lavender-tint: portrait, "Meet Kate.", one sentence in first person, then two rows that open: "My superpower" and "Why HD?", tying her initials to seeing an organization in high definition (marked as a draft in Tina until Kate approves it), and a "Read Kate's full bio" link to /about
+   - "Who we are" right after the hero, on lavender-tint: portrait, "Meet Kate.", one sentence in first person, then two animated moments: "My superpower" and "Why HD?", tying her initials to seeing an organization in high definition (marked as a draft in Tina until Kate approves it), and a "Read Kate's full bio" link to /about
    - "What we hear" strip: the problem (growth outpaced structure, revenue concentrated, roles blurred, story scattered)
    - Motto statement
    - From Reactive to Intentional: one band that flips between the two states (`ShiftFlip`)

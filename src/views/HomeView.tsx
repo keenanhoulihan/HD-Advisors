@@ -6,7 +6,6 @@ import type homeJson from "../../content/pages/home.json";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Challenges } from "@/components/Challenges";
 import { CtaBand } from "@/components/CtaBand";
-import { Disclosure } from "@/components/Disclosure";
 import { HomeHero } from "@/components/HomeHero";
 import { KateHeadshot } from "@/components/KateHeadshot";
 import { LensMap } from "@/components/LensMap";
@@ -16,6 +15,8 @@ import { Section } from "@/components/Section";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ShiftFlip } from "@/components/ShiftFlip";
 import { useSite } from "@/components/SiteLive";
+import { Superpower } from "@/components/Superpower";
+import { WhyHd } from "@/components/WhyHd";
 import { pageMottos } from "@/content/mottos";
 import { toParagraphs } from "@/lib/text";
 import { edit, list, liveQueries, useLive } from "@/lib/tina-live";
@@ -47,7 +48,7 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
       {/* Kate first: right after the hero, so the first look is the person behind the work. */}
       <Section bg="lavender-tint" blendTo="stone">
         <RevealGroup className="page-wrap flex flex-col items-start gap-10 md:flex-row md:items-start md:gap-16">
-          <RevealItem className="w-full shrink-0 md:w-auto" {...edit(founderIntro, "photo")}>
+          <RevealItem className="w-full shrink-0 md:sticky md:top-32 md:w-auto" {...edit(founderIntro, "photo")}>
             <KateHeadshot
               size="portrait"
               src={founderIntro.photo}
@@ -56,23 +57,39 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
               className="border-[1.5px] border-purple"
             />
           </RevealItem>
-          <div className="max-w-2xl">
+          <div className="w-full min-w-0 md:flex-1">
             <SectionHeader label={founderIntro.label} title={founderIntro.title} source={founderIntro} />
-            <div className="mt-6 space-y-5 text-charcoal" {...edit(founderIntro, "body")}>
+            <div className="mt-6 max-w-2xl space-y-5 text-charcoal" {...edit(founderIntro, "body")}>
               {toParagraphs(founderIntro.body).map((paragraph, i) => (
                 <RevealItem as="p" key={i}>
                   {paragraph}
                 </RevealItem>
               ))}
             </div>
-            <RevealItem className="mt-8 border-t border-lavender">
-              {[founderIntro.superpower, founderIntro.hdCallout].map((row, i) => (
-                <Disclosure key={i} label={row.label} labelEdit={edit(row, "label")}>
-                  <p {...edit(row, "body")}>{row.body}</p>
-                </Disclosure>
-              ))}
+            <RevealItem className="mt-14 sm:mt-16">
+              <Superpower
+                facets={list(approach.lenses).map((lens) => lens.name)}
+                label={
+                  <p className="eyebrow text-purple" {...edit(founderIntro.superpower, "label")}>
+                    {founderIntro.superpower.label}
+                  </p>
+                }
+              >
+                <p {...edit(founderIntro.superpower, "body")}>{founderIntro.superpower.body}</p>
+              </Superpower>
             </RevealItem>
-            <RevealItem className="mt-8">
+            <RevealItem className="mt-16 sm:mt-20">
+              <WhyHd
+                label={
+                  <p className="eyebrow text-purple" {...edit(founderIntro.hdCallout, "label")}>
+                    {founderIntro.hdCallout.label}
+                  </p>
+                }
+              >
+                <p {...edit(founderIntro.hdCallout, "body")}>{founderIntro.hdCallout.body}</p>
+              </WhyHd>
+            </RevealItem>
+            <RevealItem className="mt-10">
               <Link
                 href="/about"
                 className="link-underline inline-block font-medium text-purple"
@@ -85,7 +102,7 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
         </RevealGroup>
       </Section>
 
-      <Section bg="stone" blendTo="fluid">
+      <Section bg="stone" blendTo="fluid" className="overflow-x-clip">
         <div className="page-wrap">
           <Challenges
             items={home.challenges}
