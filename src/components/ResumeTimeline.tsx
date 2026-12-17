@@ -14,7 +14,7 @@ import { Unfold, UnfoldMark } from "./Unfold";
 export function ResumeTimeline({ content }: { content: (typeof resume)["timeline"] }) {
   const baseId = useId();
   const entries = list(content.entries);
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState<number | null>(null);
 
   return (
     <div>

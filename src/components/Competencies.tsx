@@ -7,10 +7,10 @@ import { edit, list } from "@/lib/tina-live";
 import { RevealGroup, RevealItem } from "./Reveal";
 import { Unfold, UnfoldMark } from "./Unfold";
 
-/** Core competencies: three big lines that open one at a time. The first starts open, to show there is more inside. */
+/** Core competencies: three big lines that open one at a time. All start closed. */
 export function Competencies({ columns }: { columns: (typeof aboutJson)["competencies"] }) {
   const baseId = useId();
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState<number | null>(null);
   return (
     <RevealGroup stagger={CARD_STAGGER} className="mt-10 sm:mt-12">
       {list(columns).map((column, i) => {
