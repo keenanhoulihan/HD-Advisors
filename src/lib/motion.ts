@@ -93,3 +93,6 @@ export const MOMENT = { hold: 0.5, read: 0.7, resolve: 1.9 } as const;
 
 /** The four lenses: seconds for one to come forward and into focus. */
 export const LENS = { focus: 1.3 } as const;
+
+/** Offering drawings: seconds for one to act itself out. */
+export const SCENE = { duration: 3.6 } as const;

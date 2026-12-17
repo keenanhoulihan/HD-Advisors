@@ -446,6 +446,19 @@ const offerings = page(
       [
         text("title", "Title"),
         toggle("availableNow", "Available now", "On: listed under Available now. Off: listed under Coming soon."),
+        {
+          type: "string",
+          name: "drawing",
+          label: "Drawing",
+          description: "The animated drawing beside it, under Available now. If empty, the page picks one.",
+          options: [
+            { value: "longHaul", label: "Quick wins vs. the long haul" },
+            { value: "bowling", label: "Bowling strike" },
+            { value: "ship", label: "Steady ship" },
+            { value: "whisper", label: "Whisper into a microphone" },
+          ],
+        },
+        text("hook", "Big line", "One punchy sentence, shown large under the drawing."),
         paragraphs("body", "Description", "Anything in [brackets] is a placeholder for Kate to write."),
       ],
       "Drag to reorder.",
