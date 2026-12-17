@@ -7,6 +7,8 @@ import { cn } from "@/lib/cn";
 import { fadeUp } from "@/lib/motion";
 import { toParagraphs } from "@/lib/text";
 import { edit, list } from "@/lib/tina-live";
+import { FlowList } from "./FlowList";
+import { FlowRule } from "./FlowRule";
 import { ResumeMap } from "./ResumeMap";
 import { ResumeTimeline } from "./ResumeTimeline";
 
@@ -44,8 +46,8 @@ export function ResumeTabs({ resume }: { resume: Resume }) {
   };
 
   return (
-    <div className="bg-offwhite">
-      <div role="tablist" aria-label={resume.title} className="grid grid-cols-3 border-b border-lavender-light" onKeyDown={onKeyDown}>
+    <div>
+      <div role="tablist" aria-label={resume.title} className="grid grid-cols-3" onKeyDown={onKeyDown}>
         {tabs.map((tab, i) => {
           const selected = i === active;
           return (
@@ -62,22 +64,16 @@ export function ResumeTabs({ resume }: { resume: Resume }) {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
               className={cn(
-                "relative px-2 py-5 text-center text-sm font-medium transition-colors duration-200 ease-out sm:px-6 sm:text-base",
-                selected ? "text-purple" : "text-slate hover:text-purple",
+                "cursor-pointer px-1 pt-4 pb-1 text-center text-base leading-tight font-medium transition-colors duration-500 ease-out sm:px-6 sm:text-h3",
+                selected ? "text-purple" : "text-charcoal/75 hover:text-purple",
               )}
             >
               <span {...edit(tab.source, "tabLabel")}>{tab.source.tabLabel}</span>
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "absolute inset-x-0 -bottom-px h-[1.5px] origin-left bg-purple transition-transform duration-400 ease-out motion-reduce:transition-none",
-                  selected ? "scale-x-100" : "scale-x-0",
-                )}
-              />
             </button>
           );
         })}
       </div>
+      <FlowRule at={(active + 0.5) / tabs.length} />
 
       {tabs.map((tab, i) => (
         <div
@@ -87,7 +83,7 @@ export function ResumeTabs({ resume }: { resume: Resume }) {
           aria-labelledby={`${baseId}-tab-${i}`}
           hidden={i !== active}
           tabIndex={0}
-          className="p-6 focus-visible:outline-offset-[-2px] sm:p-10"
+          className="pt-8 sm:pt-12"
         >
           {i === active && (
             <motion.div data-reveal="" initial="hidden" animate="visible" variants={fadeUp}>
@@ -104,9 +100,9 @@ export function ResumeTabs({ resume }: { resume: Resume }) {
 
 function WhoIAm({ content }: { content: Resume["whoIAm"] }) {
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16">
+    <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
       <div>
-        <h3 className="text-h3 text-charcoal" {...edit(content, "title")}>
+        <h3 className="text-motto text-charcoal" {...edit(content, "title")}>
           {content.title}
         </h3>
         <div className="mt-5 space-y-5 text-charcoal" {...edit(content, "body")}>
@@ -115,18 +111,18 @@ function WhoIAm({ content }: { content: Resume["whoIAm"] }) {
           ))}
         </div>
       </div>
-      <ul className="space-y-6">
+      <FlowList from="side" count={list(content.values).length} className="lg:[--lines:9rem]" listClassName="space-y-10">
         {list(content.values).map((value, i) => (
-          <li key={i} className="border-t border-lavender pt-5">
-            <p className="font-semibold text-purple" {...edit(value, "title")}>
+          <li key={i} className="text-h3">
+            <p className="text-purple" {...edit(value, "title")}>
               {value.title}
             </p>
-            <p className="mt-1 text-slate" {...edit(value, "body")}>
+            <p className="mt-1 text-body font-normal text-charcoal" {...edit(value, "body")}>
               {value.body}
             </p>
           </li>
         ))}
-      </ul>
+      </FlowList>
     </div>
   );
 }

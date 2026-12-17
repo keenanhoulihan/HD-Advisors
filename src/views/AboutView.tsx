@@ -3,6 +3,8 @@
 import type aboutJson from "../../content/pages/about.json";
 import { Competencies } from "@/components/Competencies";
 import { CtaBand } from "@/components/CtaBand";
+import { Current } from "@/components/Current";
+import { FlowRule } from "@/components/FlowRule";
 import { KateHeadshot } from "@/components/KateHeadshot";
 import { MottoStatement } from "@/components/MottoStatement";
 import { PageHeader } from "@/components/PageHeader";
@@ -24,10 +26,11 @@ export function AboutView({ data }: { data: { about: typeof aboutJson } }) {
 
   return (
     <>
-      <PageHeader {...intro} source={intro} blendTo="stone" />
+      <PageHeader {...intro} source={intro} blendTo="lavender-tint" />
 
-      <Section bg="stone" blendTo="aqua-light">
-        <div className="page-wrap">
+      <Section bg="lavender-tint" blendTo="lavender-light">
+        <div className="page-wrap relative">
+          <Current className="absolute top-0 right-0 hidden h-full w-[34%] lg:block" />
           <RevealGroup className="flex flex-col items-start gap-8 sm:flex-row sm:items-center sm:gap-10">
             <RevealItem className="shrink-0" {...edit(founder, "photo")}>
               <KateHeadshot size="large" src={founder.photo} alt={founder.photoAlt} position="center 20%" />
@@ -43,7 +46,8 @@ export function AboutView({ data }: { data: { about: typeof aboutJson } }) {
               ))}
             </RevealGroup>
             <RevealItem className="mt-10">
-              <dl className="grid gap-6 border-t border-lavender pt-8 sm:grid-cols-3">
+              <FlowRule />
+              <dl className="mt-4 grid gap-6 sm:grid-cols-3">
                 {list(founder.facts).map((fact, i) => (
                   <div key={i}>
                     <dt className="eyebrow text-purple" {...edit(fact, "label")}>
@@ -60,7 +64,7 @@ export function AboutView({ data }: { data: { about: typeof aboutJson } }) {
         </div>
       </Section>
 
-      <Section bg="aqua-light" blendTo="fluid">
+      <Section bg="lavender-light" blendTo="fluid">
         <div className="page-wrap">
           <SectionHeader {...competenciesIntro} source={competenciesIntro} />
           <Competencies columns={about.competencies} />
@@ -102,18 +106,19 @@ export function AboutView({ data }: { data: { about: typeof aboutJson } }) {
         </div>
       </Section>
 
-      <MottoStatement motto={pageMottos.about[1]} bg="fluid" blendTo="stone" />
+      <MottoStatement motto={pageMottos.about[1]} bg="fluid" blendTo="lavender-light" />
 
-      <Section bg="stone" blendTo="lavender-tint">
+      <Section bg="lavender-light" blendTo="lavender-tint">
         <div className="page-wrap">
           <SectionHeader {...philosophyIntro} source={philosophyIntro} />
           <RevealGroup stagger={CARD_STAGGER} className="mt-14 grid gap-12 md:grid-cols-2 lg:gap-20">
             {list(about.philosophy).map((item, i) => (
-              <RevealItem key={i} className="border-l-[1.5px] border-purple pl-6 sm:pl-8">
-                <h3 className="text-h3 text-charcoal" {...edit(item, "title")}>
+              <RevealItem key={i}>
+                <FlowRule phase={i * 6} />
+                <h3 className="mt-5 text-h3 text-charcoal" {...edit(item, "title")}>
                   {item.title}
                 </h3>
-                <p className="mt-4 text-slate" {...edit(item, "body")}>
+                <p className="mt-4 text-charcoal" {...edit(item, "body")}>
                   {item.body}
                 </p>
               </RevealItem>
