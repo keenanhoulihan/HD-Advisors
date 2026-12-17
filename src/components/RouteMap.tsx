@@ -83,6 +83,7 @@ export function RouteMap({ stops: allStops, plan, label, resetLabel, resetEdit }
     if (!box) return;
     const fit = () => {
       cancelAnimationFrame(request.current);
+      delete box.dataset.moving;
       place(target(activeRef.current));
       resting.current = activeRef.current;
     };
@@ -104,6 +105,7 @@ export function RouteMap({ stops: allStops, plan, label, resetLabel, resetEdit }
     resting.current = null;
     setActive(stop);
     cancelAnimationFrame(request.current);
+    delete frame.current?.dataset.moving;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       place(to);
       resting.current = stop;
@@ -114,6 +116,8 @@ export function RouteMap({ stops: allStops, plan, label, resetLabel, resetEdit }
     setCardDelay(duration * MAP.card);
     // Between stops the camera rises most of the way back to the overview.
     const rise = travels ? Math.log((target(null).width * MAP.rise) / to.width) : 0;
+    // Names step aside while the camera flies, so no text slides or shimmers.
+    if (frame.current) frame.current.dataset.moving = "";
     let began = 0;
     const step = (now: number) => {
       began ||= now;
@@ -128,7 +132,10 @@ export function RouteMap({ stops: allStops, plan, label, resetLabel, resetEdit }
         width: Math.exp(mix(Math.log(from.width), Math.log(to.width), k) + rise * Math.sin(Math.PI * t) ** 2),
       });
       if (t < 1) request.current = requestAnimationFrame(step);
-      else resting.current = stop;
+      else {
+        resting.current = stop;
+        delete frame.current?.dataset.moving;
+      }
     };
     request.current = requestAnimationFrame(step);
   };
@@ -178,15 +185,16 @@ export function RouteMap({ stops: allStops, plan, label, resetLabel, resetEdit }
               )}
             />
             <span className="relative size-2.5 rounded-full bg-purple" />
-            <span className={cn(
-                "absolute text-sm leading-tight font-medium whitespace-nowrap text-charcoal [text-shadow:0_0_6px_var(--offwhite),0_0_6px_var(--offwhite),0_0_10px_var(--offwhite)] sm:text-base",
-                // These two sit off center, clear of the route and the screen edge.
-                i === planIndex
-                  ? "right-4 top-13 sm:top-auto sm:right-13"
-                  : i === STOPS.length - 1
-                    ? "right-10 bottom-12"
-                    : cn("top-14 left-1/2 -translate-x-1/2", i === 0 && "max-sm:left-4 max-sm:translate-x-0"),
-              )}>
+            {/* Above the stops where the route peaks, below the rest, so it never runs through a name. */}
+            <span
+              className={cn(
+                "route-label absolute left-1/2 w-max -translate-x-1/2 rounded-full bg-offwhite/90 px-3 py-1 text-center text-sm leading-tight font-medium text-charcoal sm:text-base",
+                "max-sm:rounded-lg max-sm:px-2 max-sm:text-[0.8125rem] max-sm:text-balance",
+                i % 2 === 1 ? "bottom-[calc(50%+var(--clear))]" : "top-[calc(50%+var(--clear))]",
+                i === planIndex ? "max-sm:right-3 max-sm:left-auto max-sm:mt-2 max-sm:max-w-32 max-sm:translate-x-0" : "max-sm:max-w-24",
+                active === i ? "[--clear:2.6rem]" : "[--clear:1.6rem]",
+              )}
+            >
               {name}
             </span>
           </button>

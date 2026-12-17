@@ -3,13 +3,13 @@
 import Link from "next/link";
 import type approachJson from "../../content/pages/approach.json";
 import type homeJson from "../../content/pages/home.json";
-import { ButtonLink } from "@/components/ButtonLink";
 import { Challenges } from "@/components/Challenges";
 import { CtaBand } from "@/components/CtaBand";
 import { HomeHero } from "@/components/HomeHero";
 import { KateHeadshot } from "@/components/KateHeadshot";
 import { lensIllustrations } from "@/components/LensIllustrations";
 import { MottoStatement } from "@/components/MottoStatement";
+import { ReachOut } from "@/components/ReachOut";
 import { RevealGroup, RevealItem } from "@/components/Reveal";
 import { Section } from "@/components/Section";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -40,10 +40,13 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
           <RevealItem as="p" className="mx-auto mt-6 max-w-2xl text-balance text-charcoal" {...edit(site, "positioning")}>
             {site.positioning}
           </RevealItem>
-          <RevealItem className="mt-8" {...edit(home, "heroButton")}>
-            <ButtonLink href="/contact">{home.heroButton}</ButtonLink>
-          </RevealItem>
         </div>
+        {/* Full width, so the lines run in from both edges. */}
+        <RevealItem className="mt-2" {...edit(home, "heroButton")}>
+          <ReachOut href="/contact" compact>
+            {home.heroButton}
+          </ReachOut>
+        </RevealItem>
       </HomeHero>
 
       {/* Kate first: right after the hero, so the first look is the person behind the work. */}

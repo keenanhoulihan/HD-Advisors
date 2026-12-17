@@ -59,7 +59,7 @@ export function ApproachView({ data }: { data: { approach: typeof approachJson &
                     <ResolutionLine variant="partial" compact resolve={(i + 1) / phases.length} />
                   </div>
                   <p className="eyebrow text-purple">
-                    <span {...edit(phase, "number")}>{phase.number}</span>
+                    Phase <span {...edit(phase, "number")}>{phase.number}</span>
                     {phase.timeframe && <span {...edit(phase, "timeframe")}> · {phase.timeframe}</span>}
                   </p>
                   <h3 className="mt-2 text-h3 text-charcoal sm:mt-3" {...edit(phase, "title")}>

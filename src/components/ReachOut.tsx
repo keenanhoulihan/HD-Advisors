@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { useAmbient } from "@/lib/ambient";
+import { cn } from "@/lib/cn";
 import { AMBIENT } from "@/lib/motion";
 
 const LINES = 9;
@@ -29,15 +30,18 @@ const flow = (seconds: number, element: Element) =>
   element.querySelectorAll("[data-flow]").forEach((path, i) => path.setAttribute("d", line(i % LINES, seconds)));
 
 /**
- * The closing invitation: hairlines ripple in from both edges and settle into
+ * The main invitation, closing every page and, with `compact`, in the home
+ * hero: hairlines ripple in from both edges and settle into
  * one soft button. A light follows the pointer across it and the arrow's line
  * draws out on hover (`reach-out` in globals.css).
  */
-export function ReachOut({ href, children }: { href: string; children: React.ReactNode }) {
+export function ReachOut({ href, compact = false, children }: { href: string; compact?: boolean; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useAmbient(ref, flow);
   return (
-    <div ref={ref} className="reach-lines relative flex h-40 items-center justify-center overflow-hidden text-purple">
+    <div ref={ref} className={cn("relative flex items-center justify-center overflow-hidden text-purple", compact ? "h-28" : "h-40")}>
+      {/* The edge fade is on the lines alone, so it never touches the button. */}
+      <div className="reach-lines absolute inset-0">
       {["right-1/2", "left-1/2 -scale-x-100"].map((side) => (
         <svg
           key={side}
@@ -53,9 +57,13 @@ export function ReachOut({ href, children }: { href: string; children: React.Rea
           ))}
         </svg>
       ))}
+      </div>
       <Link
         href={href}
-        className="reach-out group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-11 py-5 text-xl text-white sm:px-14 sm:py-6 sm:text-2xl"
+        className={cn(
+          "reach-out group relative inline-flex items-center gap-3 overflow-hidden rounded-full text-white",
+          compact ? "px-7 py-3.5 text-base sm:px-11 sm:py-4 sm:text-xl" : "px-11 py-5 text-xl sm:px-14 sm:py-6 sm:text-2xl",
+        )}
         onPointerMove={(event) => {
           const box = event.currentTarget.getBoundingClientRect();
           event.currentTarget.style.setProperty("--x", `${event.clientX - box.left}px`);

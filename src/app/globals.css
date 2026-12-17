@@ -44,7 +44,7 @@
   --ease-glide: cubic-bezier(0.65, 0, 0.35, 1);
 
   /* Home hero logo box: large, but the headline still fits on a laptop screen. The HD is ~37% of it. */
-  --hero-logo-width: min(130vw, 72rem, 122svh);
+  --hero-logo-width: min(130vw, 72rem, 160svh - 21rem);
 }
 
 @media (width >= 40rem) {
@@ -350,6 +350,18 @@
 
   & > svg {
     mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  }
+}
+
+.route-label {
+  transition:
+    opacity 400ms ease-out,
+    top 500ms ease-out,
+    bottom 500ms ease-out;
+
+  [data-moving] & {
+    opacity: 0;
+    transition-duration: 200ms;
   }
 }
 
