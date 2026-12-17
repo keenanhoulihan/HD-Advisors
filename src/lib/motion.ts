@@ -90,3 +90,6 @@ export const MAP = { zoom: 1.5, travel: 2.2, rise: 0.8, card: 0.7 } as const;
  * the lines coming together.
  */
 export const MOMENT = { hold: 0.5, read: 0.7, resolve: 1.9 } as const;
+
+/** The four lenses: seconds for one to come forward and into focus. */
+export const LENS = { focus: 1.3 } as const;

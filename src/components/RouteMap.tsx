@@ -8,28 +8,28 @@ import { buildMap, closeUp, overview, routeAt, STOPS, stopsFor, type Camera } fr
 import { MAP } from "@/lib/motion";
 import { edit } from "@/lib/tina-live";
 import { DotTrack } from "./DotTrack";
-import { lensIllustrations, PlanIllustration } from "./LensIllustrations";
+import { PlanIllustration } from "./LensIllustrations";
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 
-type Lens = (typeof approachJson.lenses)[number];
+/** A place on the route: its name on the map, and what its card says. */
+export type Stop = { name: string; card: React.ReactNode };
 type Plan = typeof approachJson.integratedPlan;
 
 /**
- * Four Lenses as stops on one route (CLAUDE.md "Lens map"). Picking a stop
- * zooms in and opens its lens; picking another pulls back, follows the route,
+ * Stops on one route through an invented city (CLAUDE.md "Route map"). Picking
+ * a stop zooms in and opens its card; picking another pulls back, follows the route,
  * and zooms in again. The camera writes straight to the SVG and the pins, so
  * React only renders when the chosen stop changes.
  *
  * With `plan` (/approach) the route ends at a fifth stop, the integrated plan,
  * and the whole map turns green on the way there (`data-plan`, globals.css).
  */
-export function LensMap({ lenses, plan, summaries = false, label, resetLabel, resetEdit }: {
-  lenses: Lens[];
+export function RouteMap({ stops: allStops, plan, label, resetLabel, resetEdit }: {
+  /** At most four. */
+  stops: Stop[];
   plan?: Plan;
-  /** Also show each lens's one-line summary on its card. */
-  summaries?: boolean;
   /** Names the map and its dots for screen readers. */
   label: string;
   resetLabel: string;
@@ -51,8 +51,8 @@ export function LensMap({ lenses, plan, summaries = false, label, resetLabel, re
   const near = useInView(frame, { once: true, margin: "600px 0px" });
   const seen = useInView(frame, { once: true, amount: 0.35 });
   const map = useMemo(() => (near ? buildMap(hasPlan) : null), [near, hasPlan]);
-  const stops = lenses.slice(0, STOPS.length);
-  const names = [...stops.map((lens) => lens.name), ...(plan ? [plan.title] : [])];
+  const stops = allStops.slice(0, STOPS.length);
+  const names = [...stops.map((stop) => stop.name), ...(plan ? [plan.title] : [])];
   const planIndex = plan ? stops.length : -1;
   const atPlan = active !== null && active === planIndex;
 
@@ -185,38 +185,23 @@ export function LensMap({ lenses, plan, summaries = false, label, resetLabel, re
                   ? "right-4 top-13 sm:top-auto sm:right-13"
                   : i === STOPS.length - 1
                     ? "right-10 bottom-12"
-                    : "top-14 left-1/2 -translate-x-1/2",
+                    : cn("top-14 left-1/2 -translate-x-1/2", i === 0 && "max-sm:left-4 max-sm:translate-x-0"),
               )}>
               {name}
             </span>
           </button>
         ))}
 
-        {/* One card per lens, cross-fading. The text is also the announcement for screen readers. */}
+        {/* One card per stop, cross-fading. The text is also the announcement for screen readers. */}
         <div
           aria-live="polite"
           className="pointer-events-none absolute inset-x-4 bottom-6 grid items-end sm:inset-x-auto sm:top-0 sm:right-[max(2.5rem,calc(50vw-35.5rem))] sm:bottom-0 sm:w-[24rem] sm:items-center"
         >
-          {stops.map((lens, i) => {
-            const Illustration = lensIllustrations[i];
-            return (
-              <MapCard key={i} open={active === i} delay={cardDelay} resetLabel={resetLabel} resetEdit={resetEdit} onReset={reset}>
-                {Illustration && <Illustration className="mb-6 h-24 w-auto max-sm:hidden" />}
-                <p className="eyebrow text-purple">Lens {String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-2 text-h3 text-charcoal sm:mt-3" {...edit(lens, "name")}>
-                  {lens.name}
-                </h3>
-                {summaries && (
-                  <p className="mt-2 text-base font-medium text-charcoal sm:mt-3" {...edit(lens, "summary")}>
-                    {lens.summary}
-                  </p>
-                )}
-                <p className="mt-2 text-base text-slate sm:mt-3" {...edit(lens, "detail")}>
-                  {lens.detail}
-                </p>
-              </MapCard>
-            );
-          })}
+          {stops.map((stop, i) => (
+            <MapCard key={i} open={active === i} delay={cardDelay} resetLabel={resetLabel} resetEdit={resetEdit} onReset={reset}>
+              {stop.card}
+            </MapCard>
+          ))}
           {plan && (
             <MapCard open={atPlan} delay={cardDelay} resetLabel={resetLabel} resetEdit={resetEdit} onReset={reset}>
               <PlanIllustration className="mb-6 h-24 w-auto max-sm:hidden" />

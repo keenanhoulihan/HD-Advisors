@@ -8,11 +8,12 @@ import { Challenges } from "@/components/Challenges";
 import { CtaBand } from "@/components/CtaBand";
 import { HomeHero } from "@/components/HomeHero";
 import { KateHeadshot } from "@/components/KateHeadshot";
-import { LensMap } from "@/components/LensMap";
+import { lensIllustrations } from "@/components/LensIllustrations";
 import { MottoStatement } from "@/components/MottoStatement";
 import { RevealGroup, RevealItem } from "@/components/Reveal";
 import { Section } from "@/components/Section";
 import { SectionHeader } from "@/components/SectionHeader";
+import { RouteMap } from "@/components/RouteMap";
 import { ShiftFlip } from "@/components/ShiftFlip";
 import { useSite } from "@/components/SiteLive";
 import { Superpower } from "@/components/Superpower";
@@ -138,8 +139,25 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
           </RevealItem>
         </RevealGroup>
         <div className="mt-6">
-          <LensMap
-            lenses={list(approach.lenses)}
+          <RouteMap
+            stops={list(approach.lenses).map((lens, i) => {
+              const Illustration = lensIllustrations[i % lensIllustrations.length];
+              return {
+                name: lens.name,
+                card: (
+                  <>
+                    <Illustration className="mb-6 h-24 w-auto max-sm:hidden" />
+                    <p className="eyebrow text-purple">Lens {String(i + 1).padStart(2, "0")}</p>
+                    <h3 className="mt-2 text-h3 text-charcoal sm:mt-3" {...edit(lens, "name")}>
+                      {lens.name}
+                    </h3>
+                    <p className="mt-2 text-base text-slate sm:mt-3" {...edit(lens, "detail")}>
+                      {lens.detail}
+                    </p>
+                  </>
+                ),
+              };
+            })}
             label={mottos.lenses}
             resetLabel={lensesTeaser.resetLabel}
             resetEdit={edit(lensesTeaser, "resetLabel")}

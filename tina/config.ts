@@ -355,7 +355,7 @@ const approach = page(
       text("label", "Small label"),
       text("title", "Heading"),
       text("hint", "Hint under the heading"),
-      text("resetLabel", "Link that zooms the map back out"),
+      text("resetLabel", "Link back to all four lenses"),
     ]),
     itemList("lenses", "The four lenses", "name", [
       text("name", "Name"),
@@ -368,7 +368,8 @@ const approach = page(
       longText("body", "Text"),
     ]),
     sectionHeader("roadmapIntro", "Phased roadmap: heading"),
-    itemList("phases", "Roadmap phases", "title", [
+    text("roadmapResetLabel", "Phased roadmap: link that zooms the map back out"),
+    itemList("phases", "Roadmap phases (the stops on the map)", "title", [
       text("number", "Number"),
       text("title", "Title"),
       text("timeframe", "Timeframe"),

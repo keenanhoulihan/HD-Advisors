@@ -3,16 +3,15 @@
 import type approachJson from "../../content/pages/approach.json";
 import type { Audience } from "@/content/approach";
 import { CtaBand } from "@/components/CtaBand";
-import { LensMap } from "@/components/LensMap";
+import { LensRow } from "@/components/LensRow";
 import { MottoStatement } from "@/components/MottoStatement";
 import { PageHeader } from "@/components/PageHeader";
 import { ResolutionLine } from "@/components/ResolutionLine";
 import { RevealGroup, RevealItem } from "@/components/Reveal";
+import { RouteMap } from "@/components/RouteMap";
 import { Section } from "@/components/Section";
 import { SectionHeader } from "@/components/SectionHeader";
 import { pageMottos } from "@/content/mottos";
-import { cn } from "@/lib/cn";
-import { CARD_STAGGER } from "@/lib/motion";
 import { edit, list, liveQueries, useLive } from "@/lib/tina-live";
 
 export function ApproachView({ data }: { data: { approach: typeof approachJson & { audiences?: Audience[] } } }) {
@@ -34,10 +33,8 @@ export function ApproachView({ data }: { data: { approach: typeof approachJson &
           </p>
         </div>
         <div className="mt-6">
-          <LensMap
+          <LensRow
             lenses={list(approach.lenses)}
-            plan={approach.integratedPlan}
-            summaries
             label={lensesIntro.label}
             resetLabel={lensesIntro.resetLabel}
             resetEdit={edit(lensesIntro, "resetLabel")}
@@ -50,36 +47,35 @@ export function ApproachView({ data }: { data: { approach: typeof approachJson &
       <Section bg="lavender-tint" blendTo="fluid">
         <div className="page-wrap">
           <SectionHeader {...roadmapIntro} source={roadmapIntro} />
-          <RevealGroup as="ol" stagger={CARD_STAGGER} className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {phases.map((phase, i) => {
-              const final = i === phases.length - 1;
-              return (
-                <RevealItem as="li" key={i} className="flex flex-col bg-offwhite p-6 sm:p-8">
-                  {/* Calmer left to right: phase 01 ripples, phase 04 resolves. */}
-                  <ResolutionLine
-                    variant="partial"
-                    compact
-                    resolve={(i + 1) / phases.length}
-                    tone={final ? "aqua" : "purple"}
-                  />
-                  <p className={cn("mt-6 text-h3", final ? "text-aqua" : "text-purple")} {...edit(phase, "number")}>
-                    {phase.number}
+        </div>
+        <div className="mt-6">
+          <RouteMap
+            stops={phases.map((phase, i) => ({
+              name: phase.title,
+              card: (
+                <>
+                  {/* Calmer stop by stop: phase 01 ripples, phase 04 resolves. */}
+                  <div className="mb-6 max-sm:hidden">
+                    <ResolutionLine variant="partial" compact resolve={(i + 1) / phases.length} />
+                  </div>
+                  <p className="eyebrow text-purple">
+                    <span {...edit(phase, "number")}>{phase.number}</span>
+                    {phase.timeframe && <span {...edit(phase, "timeframe")}> · {phase.timeframe}</span>}
                   </p>
-                  <h3 className="mt-2 text-h3 text-charcoal" {...edit(phase, "title")}>
+                  <h3 className="mt-2 text-h3 text-charcoal sm:mt-3" {...edit(phase, "title")}>
                     {phase.title}
                   </h3>
-                  {phase.timeframe && (
-                    <p className="eyebrow mt-3 text-purple" {...edit(phase, "timeframe")}>
-                      {phase.timeframe}
-                    </p>
-                  )}
-                  <p className="mt-4 text-slate" {...edit(phase, "body")}>
+                  <p className="mt-2 text-base text-slate sm:mt-3" {...edit(phase, "body")}>
                     {phase.body}
                   </p>
-                </RevealItem>
-              );
-            })}
-          </RevealGroup>
+                </>
+              ),
+            }))}
+            plan={approach.integratedPlan}
+            label={roadmapIntro.label}
+            resetLabel={approach.roadmapResetLabel}
+            resetEdit={edit(approach, "roadmapResetLabel")}
+          />
         </div>
       </Section>
 

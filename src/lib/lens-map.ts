@@ -1,8 +1,8 @@
 /*
- * The invented city behind the Four Lenses map on Home and /approach: a calm
+ * The invented city behind RouteMap (the lenses on Home, the roadmap phases on /approach): a calm
  * street grid, a river, a lakefront, and one route through four stops, with an
  * optional fifth where the route ends (the integrated plan). Everything is generated from a fixed seed, so it draws the same map
- * every time. Not a real place. Pure functions, used by <LensMap>.
+ * every time. Not a real place. Pure functions, used by <RouteMap>.
  */
 
 export type Point = [number, number];
@@ -10,7 +10,7 @@ export type Point = [number, number];
 export const WORLD = { width: 2600, height: 1900 };
 export const CENTER: Point = [1300, 950];
 
-/** One stop per lens, in order along the route. */
+/** One stop per lens or phase, in order along the route. */
 export const STOPS: Point[] = [
   [890, 1075],
   [1145, 800],
@@ -179,7 +179,7 @@ export type Camera = { x: number; y: number; fx: number; fy: number; width: numb
 
 /** The whole route, with room for the labels. */
 export function overview(aspect: number, plan: boolean): Camera {
-  // The plan sits lower than the lenses, so its overview is a little taller.
+  // The plan sits lower than the other stops, so its overview is a little taller.
   const [y, height] = plan ? [CENTER[1] + 25, 610] : [CENTER[1] - 10, 540];
   return { x: CENTER[0] - 8, y, fx: 0.5, fy: 0.5, width: Math.min(2300, Math.max(1090, height * aspect)) };
 }

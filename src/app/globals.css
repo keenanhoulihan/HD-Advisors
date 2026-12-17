@@ -259,6 +259,83 @@
 }
 
 /*
+ * The four lenses (LensRow). A resting lens holds its picture out of focus;
+ * hover sharpens it a little, picking it turns the ring and pulls it sharp.
+ * --open clears the lines from behind the text.
+ */
+@property --open {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.lens-row {
+  --lens: 12rem;
+  opacity: 0;
+  transition:
+    opacity 800ms ease-out,
+    --open 1000ms var(--ease-glide);
+
+  &[data-ready] {
+    opacity: 1;
+  }
+
+  &[data-open] {
+    --open: 1;
+  }
+}
+
+.lens-row-lines {
+  opacity: 0.6;
+  mask-image: linear-gradient(to bottom, #000 13rem, rgb(0 0 0 / calc(1 - var(--open))) 15rem);
+
+  @media (width >= 48rem) {
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 40%, rgb(0 0 0 / calc(1 - var(--open))) 49%, rgb(0 0 0 / calc(1 - var(--open))) 88%, transparent);
+  }
+}
+
+.lens-glass {
+  background: rgb(251 249 246 / 0.55);
+  transition: background-color 900ms ease-out;
+
+  &:hover,
+  &[aria-pressed="true"] {
+    background: rgb(251 249 246 / 0.88);
+  }
+}
+
+.lens-picture {
+  filter: blur(4px);
+  opacity: 0.75;
+  transition:
+    filter 1100ms var(--ease-glide),
+    opacity 1100ms var(--ease-glide);
+
+  .lens-glass:hover & {
+    filter: blur(1.5px);
+    opacity: 0.9;
+  }
+
+  .lens-glass[aria-pressed="true"] & {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+.lens-focus-ring {
+  transform-origin: 100px 100px;
+  transition: rotate 1400ms var(--ease-glide);
+
+  .lens-glass:hover & {
+    rotate: 24deg;
+  }
+
+  .lens-glass[aria-pressed="true"] & {
+    rotate: 140deg;
+  }
+}
+
+/*
  * At the integrated plan the whole lens map turns green. The inks are
  * registered colors, so they all shift together over one camera flight, and
  * every "purple" inside the map follows --map-ink. The green ink is Patina
@@ -377,6 +454,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .shift-flip,
+  .lens-row,
+  .lens-glass,
+  .lens-picture,
+  .lens-focus-ring,
   .lens-shell,
   .lens-map-route,
   .reach-out,
