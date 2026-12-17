@@ -20,6 +20,7 @@ export function PartnersView({ data }: { data: { partners: typeof partnersJson }
   const { partners } = useLive(liveQueries.partners, data, "pages/partners");
   const { intro } = partners;
   const projects = list(partners.projects);
+  const three = projects.length === 3;
 
   return (
     <>
@@ -27,10 +28,15 @@ export function PartnersView({ data }: { data: { partners: typeof partnersJson }
 
       <Section bg="lavender-light" blendTo="lavender-tint">
         <div className="page-wrap">
-          <RevealGroup as="ul" stagger={CARD_STAGGER} className={cn("grid gap-12 md:grid-cols-2 md:gap-14", projects.length === 3 && "xl:grid-cols-3")}>
+          <RevealGroup as="ul" stagger={CARD_STAGGER} className={cn("grid gap-12 md:grid-cols-2 md:gap-14", three && "xl:grid-cols-3 xl:gap-10")}>
             {projects.map((project, i) => (
-              <RevealItem as="li" key={i} className="flex">
-                <FluidCard phase={i * 7} className="flex w-full flex-col">
+              <RevealItem
+                as="li"
+                key={i}
+                // Two across on tablets: the third card sits centered under them.
+                className={cn("flex", three && i === 2 && "md:max-xl:col-span-2 md:max-xl:mx-auto md:max-xl:w-[calc(50%-1.75rem)]")}
+              >
+                <FluidCard phase={i * 7} className={cn("flex w-full flex-col", three && "xl:p-9")}>
                 {/*
                  * The partner's own logo, in its own colors, linking to their site.
                  * Every logo fits one shared box (64px tall on phones, 80px from sm; 15rem
@@ -76,7 +82,7 @@ export function PartnersView({ data }: { data: { partners: typeof partnersJson }
                     {...edit(project, "linkLabel")}
                   >
                     {project.linkLabel || project.name}
-                    <span aria-hidden="true"> &#8599;</span>
+                    <span aria-hidden="true">&nbsp;&#8599;</span>
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 )}
