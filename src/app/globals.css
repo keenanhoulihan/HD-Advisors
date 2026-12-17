@@ -546,3 +546,69 @@
     scale: 1.06;
   }
 }
+
+/* Unfold: sections that open smoothly at any height. */
+.unfold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 600ms;
+
+  &[data-open] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+}
+
+.unfold-item {
+  opacity: 0;
+  translate: 0 12px;
+  transition:
+    opacity 400ms ease-out,
+    translate 600ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  .unfold[data-open] & {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: calc(var(--i) * 60ms + 80ms);
+  }
+}
+
+/* FluidCard: a plain soft card until its edge is measured and drawn. */
+.fluid-card:not([data-drawn]) {
+  background: rgb(251 249 246 / 0.6);
+}
+
+.fluid-card-fill {
+  fill: rgb(253 252 250 / 0.62);
+  transition: fill 600ms ease-out;
+
+  .fluid-card:is(:hover, :focus-within) & {
+    fill: rgb(255 255 255 / 0.85);
+  }
+}
+
+/* FieldLine: the line itself is the focus mark, so it thickens as well as ripples. */
+.field-line-main {
+  stroke-opacity: 0.65;
+
+  .field-line:focus-within & {
+    stroke-opacity: 1;
+    stroke-width: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unfold,
+  .unfold-item,
+  .fluid-card-fill {
+    transition: none;
+  }
+}
+
+/* A select on a line: a thin chevron in place of the browser's. */
+.field-select {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10' fill='none' stroke='%234b2e83' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 4px center / 16px 10px;
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import type aboutJson from "../../content/pages/about.json";
+import { Competencies } from "@/components/Competencies";
 import { CtaBand } from "@/components/CtaBand";
 import { KateHeadshot } from "@/components/KateHeadshot";
 import { MottoStatement } from "@/components/MottoStatement";
@@ -62,23 +63,7 @@ export function AboutView({ data }: { data: { about: typeof aboutJson } }) {
       <Section bg="aqua-light" blendTo="fluid">
         <div className="page-wrap">
           <SectionHeader {...competenciesIntro} source={competenciesIntro} />
-          <RevealGroup stagger={CARD_STAGGER} className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
-            {list(about.competencies).map((column, i) => (
-              <RevealItem key={i} className="border-t-[1.5px] border-purple pt-6">
-                <h3 className="text-h3 text-charcoal" {...edit(column, "title")}>
-                  {column.title}
-                </h3>
-                <ul className="mt-6 space-y-4">
-                  {list(column.items).map((item, j) => (
-                    <li key={j} className="flex gap-4 text-charcoal" {...edit(column, "items", j)}>
-                      <span aria-hidden="true" className="mt-[0.75em] h-[1.5px] w-4 shrink-0 bg-purple" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </RevealItem>
-            ))}
-          </RevealGroup>
+          <Competencies columns={about.competencies} />
         </div>
       </Section>
 

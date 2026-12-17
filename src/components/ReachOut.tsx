@@ -29,6 +29,25 @@ const REST = Array.from({ length: LINES }, (_, i) => line(i, 0));
 const flow = (seconds: number, element: Element) =>
   element.querySelectorAll("[data-flow]").forEach((path, i) => path.setAttribute("d", line(i % LINES, seconds)));
 
+/** The light on a `reach-out` button follows the pointer. */
+export function followPointer(event: React.PointerEvent<HTMLElement>) {
+  const box = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty("--x", `${event.clientX - box.left}px`);
+  event.currentTarget.style.setProperty("--y", `${event.clientY - box.top}px`);
+}
+
+/** Its arrow, whose line draws out on hover. */
+export function ReachArrow() {
+  return (
+    <svg viewBox="0 0 56 12" fill="none" className="relative h-3 w-14" aria-hidden="true" focusable="false">
+      <g stroke="currentColor" strokeWidth={1.25} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M1 6H54" className="reach-arrow-line" />
+        <path d="M49 1.5L54.5 6L49 10.5" />
+      </g>
+    </svg>
+  );
+}
+
 /**
  * The main invitation, closing every page and, with `compact`, in the home
  * hero: hairlines ripple in from both edges and settle into
@@ -64,19 +83,10 @@ export function ReachOut({ href, compact = false, children }: { href: string; co
           "reach-out group relative inline-flex items-center gap-3 overflow-hidden rounded-full text-white",
           compact ? "px-7 py-3.5 text-base sm:px-11 sm:py-4 sm:text-xl" : "px-11 py-5 text-xl sm:px-14 sm:py-6 sm:text-2xl",
         )}
-        onPointerMove={(event) => {
-          const box = event.currentTarget.getBoundingClientRect();
-          event.currentTarget.style.setProperty("--x", `${event.clientX - box.left}px`);
-          event.currentTarget.style.setProperty("--y", `${event.clientY - box.top}px`);
-        }}
+        onPointerMove={followPointer}
       >
         <span className="relative">{children}</span>
-        <svg viewBox="0 0 56 12" fill="none" className="relative h-3 w-14" aria-hidden="true" focusable="false">
-          <g stroke="currentColor" strokeWidth={1.25} strokeLinecap="round" strokeLinejoin="round">
-            <path d="M1 6H54" className="reach-arrow-line" />
-            <path d="M49 1.5L54.5 6L49 10.5" />
-          </g>
-        </svg>
+        <ReachArrow />
       </Link>
     </div>
   );

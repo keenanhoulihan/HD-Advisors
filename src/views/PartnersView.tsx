@@ -3,9 +3,11 @@
 import Image from "next/image";
 import type partnersJson from "../../content/pages/partners.json";
 import { CtaBand } from "@/components/CtaBand";
+import { FluidCard } from "@/components/FluidCard";
 import { PageHeader } from "@/components/PageHeader";
 import { RevealGroup, RevealItem } from "@/components/Reveal";
 import { Section } from "@/components/Section";
+import { cn } from "@/lib/cn";
 import { CARD_STAGGER } from "@/lib/motion";
 import { toParagraphs } from "@/lib/text";
 import { edit, list, liveQueries, useLive } from "@/lib/tina-live";
@@ -21,13 +23,14 @@ export function PartnersView({ data }: { data: { partners: typeof partnersJson }
 
   return (
     <>
-      <PageHeader {...intro} source={intro} blendTo="stone" />
+      <PageHeader {...intro} source={intro} blendTo="lavender-light" />
 
-      <Section bg="stone" blendTo="lavender-tint">
+      <Section bg="lavender-light" blendTo="lavender-tint">
         <div className="page-wrap">
-          <RevealGroup as="ul" stagger={CARD_STAGGER} className="grid gap-4 md:grid-cols-2">
+          <RevealGroup as="ul" stagger={CARD_STAGGER} className={cn("grid gap-12 md:grid-cols-2 md:gap-14", projects.length === 3 && "xl:grid-cols-3")}>
             {projects.map((project, i) => (
-              <RevealItem as="li" key={i} className="flex flex-col bg-offwhite p-6 sm:p-10">
+              <RevealItem as="li" key={i} className="flex">
+                <FluidCard phase={i * 7} className="flex w-full flex-col">
                 {/*
                  * The partner's own logo, in its own colors, linking to their site.
                  * Every logo fits one shared box (64px tall on phones, 80px from sm; 15rem
@@ -50,7 +53,7 @@ export function PartnersView({ data }: { data: { partners: typeof partnersJson }
                         width={0}
                         height={0}
                         sizes="(min-width: 1024px) 300px, 240px"
-                        className="h-auto max-h-16 w-auto max-w-60 sm:max-h-20 lg:max-w-75"
+                        className="h-auto max-h-16 w-auto max-w-60 sm:max-h-20 lg:max-w-[min(100%,18.75rem)]"
                       />
                       {project.url && <span className="sr-only"> (opens in a new tab)</span>}
                     </a>
@@ -77,6 +80,7 @@ export function PartnersView({ data }: { data: { partners: typeof partnersJson }
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 )}
+                </FluidCard>
               </RevealItem>
             ))}
           </RevealGroup>

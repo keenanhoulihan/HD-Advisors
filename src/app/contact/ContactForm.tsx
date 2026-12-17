@@ -1,8 +1,9 @@
 "use client";
 
 import { useActionState } from "react";
-import { buttonClass } from "@/components/ButtonLink";
-import { ResolutionLine } from "@/components/ResolutionLine";
+import { FieldLine } from "@/components/FieldLine";
+import { FluidCard } from "@/components/FluidCard";
+import { ReachArrow, followPointer } from "@/components/ReachOut";
 import type contactJson from "../../../content/pages/contact.json";
 import { cn } from "@/lib/cn";
 import { edit, list } from "@/lib/tina-live";
@@ -12,7 +13,7 @@ import { HONEYPOT_FIELD, type ContactField, type ContactState } from "./shared";
 const initialState: ContactState = { status: "idle" };
 
 const controlClass =
-  "mt-2 block w-full rounded-sm border border-lavender bg-white px-4 py-3 text-charcoal transition-colors focus:border-purple aria-invalid:border-purple";
+  "block w-full appearance-none rounded-none border-0 bg-transparent px-0 py-3 text-xl text-charcoal outline-none";
 
 /** The form's words come from the Contact Page in Tina (`copy`); the server action validates against the saved JSON. */
 export function ContactForm({ copy }: { copy: typeof contactJson }) {
@@ -21,14 +22,15 @@ export function ContactForm({ copy }: { copy: typeof contactJson }) {
 
   if (state.status === "success") {
     return (
-      <div role="status" className="bg-aqua-light p-8 sm:p-12">
-        <ResolutionLine variant="rule" />
-        <h2 className="mt-6 text-h3 text-charcoal" {...edit(contactCopy, "successTitle")}>
+      <div role="status">
+        <FluidCard>
+        <h2 className="text-h3 text-charcoal" {...edit(contactCopy, "successTitle")}>
           {contactCopy.successTitle}
         </h2>
         <p className="mt-4 text-slate" {...edit(contactCopy, "successBody")}>
           {contactCopy.successBody}
         </p>
+        </FluidCard>
       </div>
     );
   }
@@ -45,14 +47,14 @@ export function ContactForm({ copy }: { copy: typeof contactJson }) {
   };
 
   return (
-    <form action={formAction} className="space-y-7">
+    <form action={formAction} className="space-y-11">
       {state.status === "error" && state.message && (
-        <p role="alert" className="border-l-[1.5px] border-purple bg-lavender-tint px-5 py-4 text-charcoal">
+        <p role="alert" className="rounded-3xl bg-white/60 px-6 py-4 text-charcoal">
           {state.message}
         </p>
       )}
 
-      <div className="grid gap-7 sm:grid-cols-2">
+      <div className="grid gap-x-10 gap-y-11 sm:grid-cols-2">
         <Field label={labels.name} labelEdit={edit(labels, "name")} optionalText={labels.optional} htmlFor="name" error={state.errors?.name?.[0]}>
           <input {...field("name")} type="text" autoComplete="name" required className={controlClass} />
         </Field>
@@ -72,10 +74,10 @@ export function ContactForm({ copy }: { copy: typeof contactJson }) {
       </Field>
 
       <Field label={labels.message} labelEdit={edit(labels, "message")} optionalText={labels.optional} htmlFor="message" error={state.errors?.message?.[0]}>
-        <textarea {...field("message")} rows={6} required className={cn(controlClass, "resize-y")} />
+        <textarea {...field("message")} rows={4} required className={cn(controlClass, "field-sizing-content min-h-36 resize-none")} />
       </Field>
 
-      <div className="grid gap-7 sm:grid-cols-2">
+      <div className="grid gap-x-10 gap-y-11 sm:grid-cols-2">
         <Field
           label={labels.timeline}
           labelEdit={edit(labels, "timeline")}
@@ -83,7 +85,7 @@ export function ContactForm({ copy }: { copy: typeof contactJson }) {
           htmlFor="timeline"
           optional
           error={state.errors?.timeline?.[0]}>
-          <select {...field("timeline")} className={controlClass}>
+          <select {...field("timeline")} className={cn(controlClass, "field-select cursor-pointer pr-8")}>
             <option value="">{labels.timelinePlaceholder}</option>
             {list(copy.timelineOptions).map((option, i) => (
               <option key={i}>{option}</option>
@@ -97,7 +99,7 @@ export function ContactForm({ copy }: { copy: typeof contactJson }) {
           htmlFor="budget"
           optional
           error={state.errors?.budget?.[0]}>
-          <select {...field("budget")} className={controlClass}>
+          <select {...field("budget")} className={cn(controlClass, "field-select cursor-pointer pr-8")}>
             <option value="">{labels.budgetPlaceholder}</option>
             {list(copy.budgetOptions).map((option, i) => (
               <option key={i}>{option}</option>
@@ -114,11 +116,12 @@ export function ContactForm({ copy }: { copy: typeof contactJson }) {
       <button
         type="submit"
         disabled={pending}
-        className={cn(buttonClass, "disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0")}
+        onPointerMove={followPointer}
+        className="reach-out relative inline-flex cursor-pointer items-center gap-3 overflow-hidden rounded-full px-9 py-4 text-lg text-white disabled:cursor-wait disabled:opacity-70 sm:px-11 sm:text-xl"
         {...edit(labels, pending ? "sending" : "submit")}
       >
-        {pending ? labels.sending : labels.submit}
-        {!pending && <span aria-hidden="true">&rarr;</span>}
+        <span className="relative">{pending ? labels.sending : labels.submit}</span>
+        {!pending && <ReachArrow />}
       </button>
     </form>
   );
@@ -147,9 +150,9 @@ function Field({
         <span {...labelEdit}>{label}</span>
         {optional && <span className="ml-2 text-sm font-normal text-slate">{optionalText}</span>}
       </label>
-      {children}
+      <FieldLine>{children}</FieldLine>
       {error && (
-        <p id={`${htmlFor}-error`} className="mt-2 text-sm font-medium text-purple">
+        <p id={`${htmlFor}-error`} className="mt-3 text-sm font-medium text-purple">
           {error}
         </p>
       )}

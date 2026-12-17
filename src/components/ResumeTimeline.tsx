@@ -4,13 +4,12 @@ import { useId, useState } from "react";
 import type { resume } from "@/content/about";
 import { cn } from "@/lib/cn";
 import { edit, list } from "@/lib/tina-live";
-import { ResolutionLine } from "./ResolutionLine";
+import { Unfold, UnfoldMark } from "./Unfold";
 
 /**
  * "What I've Done": a vertical timeline, newest first. Each entry is a real
- * button (aria-expanded) that opens its detail in place. Like the phased
- * roadmap, the line stack calms toward the present, and the most recent entry is
- * the one aqua accent.
+ * button (aria-expanded) that opens its detail in place. The most recent entry
+ * is the one aqua accent.
  */
 export function ResumeTimeline({ content }: { content: (typeof resume)["timeline"] }) {
   const baseId = useId();
@@ -43,7 +42,7 @@ export function ResumeTimeline({ content }: { content: (typeof resume)["timeline
                   aria-expanded={expanded}
                   aria-controls={panelId}
                   onClick={() => setOpen(expanded ? null : i)}
-                  className="group flex w-full items-start justify-between gap-6 py-4 text-left"
+                  className="group flex w-full cursor-pointer items-start justify-between gap-6 py-4 text-left"
                 >
                   <span
                     {...edit(entry, "organization")}
@@ -51,22 +50,13 @@ export function ResumeTimeline({ content }: { content: (typeof resume)["timeline
                   >
                     {entry.organization}
                   </span>
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "mt-1 text-xl leading-none text-purple transition-transform duration-200 ease-out motion-reduce:transition-none",
-                      expanded && "rotate-45",
-                    )}
-                  >
-                    +
-                  </span>
+                  <UnfoldMark open={expanded} className="mt-1" />
                 </button>
               </h3>
 
-              <div id={panelId} hidden={!expanded} className="pb-6">
-                <div className="max-w-xl bg-lavender-tint p-6">
-                  <ResolutionLine variant="partial" compact resolve={(entries.length - i) / entries.length} tone={latest ? "aqua" : "purple"} />
-                  <p className="mt-5 text-sm text-slate" {...edit(entry, "location")}>
+              <Unfold open={expanded} id={panelId}>
+                <div className="max-w-2xl pb-7">
+                  <p className="text-sm text-slate" {...edit(entry, "location")}>
                     {entry.location}
                   </p>
                   <p className="mt-2 text-charcoal" {...edit(entry, "description")}>
@@ -90,7 +80,7 @@ export function ResumeTimeline({ content }: { content: (typeof resume)["timeline
                     </ul>
                   )}
                 </div>
-              </div>
+              </Unfold>
             </li>
           );
         })}

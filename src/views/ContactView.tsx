@@ -14,9 +14,9 @@ export function ContactView({ data }: { data: { contact: typeof contactJson } })
 
   return (
     <>
-      <PageHeader {...contactIntro} source={contactIntro} blendTo="stone" />
+      <PageHeader {...contactIntro} source={contactIntro} blendTo="lavender-tint" />
 
-      <Section bg="stone" blendTo="fluid">
+      <Section bg="lavender-tint" blendTo="fluid">
         <div className="page-wrap grid gap-16 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-24">
           <ContactForm copy={contact} />
 
@@ -42,7 +42,7 @@ export function ContactView({ data }: { data: { contact: typeof contactJson } })
               </RevealGroup>
             </div>
 
-            <div className="border-t border-lavender-light pt-10">
+            <div>
               <p className="eyebrow text-purple" {...edit(asideCopy, "otherWaysLabel")}>
                 {asideCopy.otherWaysLabel}
               </p>
