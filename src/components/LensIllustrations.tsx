@@ -3,12 +3,12 @@ import { cn } from "@/lib/cn";
 /*
  * Thin-line lens illustrations (CLAUDE.md "Four lenses"). Flat, unfilled, one
  * stroke weight matching the resolution line, purple with at most one aqua
- * accent. Each sits on a resolved baseline so they read as one line family.
+ * accent. Simple emblems, never figures or hands: they have to read at 60px.
  */
 
 const stroke = {
   stroke: "currentColor",
-  strokeWidth: 1.5,
+  strokeWidth: 1.25,
   vectorEffect: "non-scaling-stroke",
 } as const;
 
@@ -29,63 +29,91 @@ function Frame({ children, className }: { children: React.ReactNode; className?:
   );
 }
 
-/** Programs: people gathered around a table, working. */
+/** The four lens emblems share a square drawing area, so they center inside a round lens. */
+function Emblem({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 120 120"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={cn("text-purple", className)}
+      aria-hidden="true"
+      focusable="false"
+    >
+      {children}
+    </svg>
+  );
+}
+
+/** Programs: one mission at the center, the people it reaches around it. */
 export function ProgramsIllustration({ className }: { className?: string }) {
   return (
-    <Frame className={className}>
-      <circle cx="50" cy="30" r="7" {...stroke} />
-      <circle cx="80" cy="26" r="7" {...stroke} />
-      <circle cx="110" cy="30" r="7" {...stroke} />
-      <path d="M38 57C38 45 62 45 62 57M68 53C68 41 92 41 92 53M98 57C98 45 122 45 122 57" {...stroke} />
-      <path d="M30 59H130L142 71H18Z" {...stroke} />
-      <path d="M26 71V87M134 71V87" {...stroke} />
-      <path d="M68 62H91L94 68H71Z" {...stroke} className="text-aqua" />
-    </Frame>
+    <Emblem className={className}>
+      {/* Six spokes at 60 degrees, from the center ring to each person. */}
+      <path d="M60 42V21M75.6 51L93.8 40.5M75.6 69L93.8 79.5M60 78V99M44.4 69L26.2 79.5M44.4 51L26.2 40.5" {...stroke} />
+      <circle cx="60" cy="60" r="18" {...stroke} />
+      <circle cx="60" cy="60" r="7" {...stroke} className="text-aqua" />
+      {[
+        [60, 13],
+        [100.7, 36.5],
+        [100.7, 83.5],
+        [60, 107],
+        [19.3, 83.5],
+        [19.3, 36.5],
+      ].map(([cx, cy]) => (
+        <circle key={`${cx} ${cy}`} cx={cx} cy={cy} r="8" {...stroke} />
+      ))}
+    </Emblem>
   );
 }
 
-/** Revenue: one hand passing something to another. */
+/** Revenue: three stacks of coins, each taller than the last. */
 export function RevenueIllustration({ className }: { className?: string }) {
   return (
-    <Frame className={className}>
-      {/* Open hand, palm up, from the left. */}
-      <path d="M6 66H34M6 80H34M34 63V83" {...stroke} />
-      <path d="M34 66C48 63 62 62 72 65C78 67 77 72 71 72H58M34 80C50 82 64 79 70 73M50 65C52 58 60 57 62 61" {...stroke} />
-      {/* Giving hand from the right, thumb and fingers pinching the coin. */}
-      <path d="M154 28H124M154 42H124M124 25V45" {...stroke} />
-      <path d="M124 28C110 27 100 30 95 35C91 39 90 44 92 48M124 42C115 43 108 43 102 41M106 42C103 47 99 51 93 52M101 33C98 37 97 41 98 44" {...stroke} />
-      <circle cx="86" cy="55" r="6" {...stroke} className="text-aqua" />
-    </Frame>
+    <Emblem className={className}>
+      {[
+        { x: 25, coins: 3 },
+        { x: 60, coins: 5 },
+        { x: 95, coins: 7 },
+      ].map(({ x, coins }) => {
+        const top = 96 - coins * 10;
+        return (
+          <g key={x}>
+            <ellipse cx={x} cy={top} rx="14" ry="5" {...stroke} className={coins === 7 ? "text-aqua" : undefined} />
+            <path d={`M${x - 14} ${top}V96M${x + 14} ${top}V96`} {...stroke} />
+            {Array.from({ length: coins }, (_, i) => (
+              <path key={i} d={`M${x - 14} ${top + (i + 1) * 10}A14 5 0 0 0 ${x + 14} ${top + (i + 1) * 10}`} {...stroke} />
+            ))}
+          </g>
+        );
+      })}
+    </Emblem>
   );
 }
 
-/** Administration: building blocks assembling into a simple org structure. */
+/** Administration: a clear structure, one level leading to the next. */
 export function AdministrationIllustration({ className }: { className?: string }) {
   return (
-    <Frame className={className}>
-      <rect x="66" y="8" width="28" height="16" rx="1" {...stroke} />
-      <path d="M80 24V34M38 34H122M38 34V44M80 34V44M122 34V44" {...stroke} />
-      <rect x="24" y="44" width="28" height="16" rx="1" {...stroke} />
-      <rect x="66" y="44" width="28" height="16" rx="1" {...stroke} />
-      <rect x="108" y="44" width="28" height="16" rx="1" strokeDasharray="3 4" {...stroke} />
-      <path d="M122 70V65M118.5 68L122 64.5L125.5 68" {...stroke} />
-      <rect x="108" y="73" width="28" height="15" rx="1" {...stroke} className="text-aqua" />
-    </Frame>
+    <Emblem className={className}>
+      <rect x="44" y="18" width="32" height="22" rx="4" {...stroke} className="text-aqua" />
+      <path d="M60 40V76M22 76V64C22 60 24 58 28 58H92C96 58 98 60 98 64V76" {...stroke} />
+      {[8, 46, 84].map((x) => (
+        <rect key={x} x={x} y="76" width="28" height="22" rx="4" {...stroke} />
+      ))}
+    </Emblem>
   );
 }
 
-/** External Affairs: a figure speaking to a small group. */
+/** External Affairs: a globe, for how the organization shows up in the world. */
 export function ExternalAffairsIllustration({ className }: { className?: string }) {
   return (
-    <Frame className={className}>
-      <circle cx="34" cy="24" r="7" {...stroke} />
-      <path d="M34 31V62M34 62L27 87M34 62L41 87M34 41L48 32M34 41L25 53" {...stroke} />
-      <path d="M57 27C61 31 61 37 57 41M64 22C70 29 70 39 64 46" {...stroke} className="text-aqua" />
-      <circle cx="96" cy="54" r="6" {...stroke} />
-      <circle cx="118" cy="50" r="6" {...stroke} />
-      <circle cx="140" cy="54" r="6" {...stroke} />
-      <path d="M86 74C86 64 106 64 106 74M108 70C108 60 128 60 128 70M130 74C130 64 150 64 150 74" {...stroke} />
-    </Frame>
+    <Emblem className={className}>
+      <circle cx="60" cy="60" r="46" {...stroke} />
+      <ellipse cx="60" cy="60" rx="20" ry="46" {...stroke} />
+      <path d="M60 14V106M14 60H106M21 36C42 44 78 44 99 36M21 84C42 76 78 76 99 84" {...stroke} />
+      <circle cx="78.5" cy="41.5" r="5" {...stroke} className="text-aqua" fill="var(--offwhite)" />
+    </Emblem>
   );
 }
 
