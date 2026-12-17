@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { edit } from "@/lib/tina-live";
 import { navItems, useSite } from "./SiteLive";
@@ -11,7 +11,8 @@ type NavItem = ReturnType<typeof navItems>[number];
 
 /**
  * Inline links from xl up. Below xl seven links don't fit beside the logo, so a
- * Menu button opens the same links in a simple panel under the header.
+ * Menu button lets a soft purple gradient flow down over the page, with the
+ * same links following it one by one (`.menu-sheet` in globals.css).
  */
 export function NavLinks() {
   const siteData = useSite();
@@ -20,13 +21,18 @@ export function NavLinks() {
   const [open, setOpen] = useState(false);
   const [openedAt, setOpenedAt] = useState(pathname);
   const panelId = useId();
+  const button = useRef<HTMLButtonElement>(null);
 
   // Close the panel after navigating.
   if (open && openedAt !== pathname) setOpen(false);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -56,6 +62,7 @@ export function NavLinks() {
       </ul>
 
       <button
+        ref={button}
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
@@ -67,20 +74,17 @@ export function NavLinks() {
       >
         {open ? "Close" : "Menu"}
         <span aria-hidden="true" className="flex w-5 flex-col gap-[5px]">
-          <span className={cn("h-[1.5px] bg-purple transition-transform duration-200 ease-out motion-reduce:transition-none", open && "translate-y-[3.25px] rotate-45")} />
-          <span className={cn("h-[1.5px] bg-purple transition-transform duration-200 ease-out motion-reduce:transition-none", open && "-translate-y-[3.25px] -rotate-45")} />
+          <span className={cn("h-[1.5px] bg-purple transition-transform duration-500 ease-out motion-reduce:transition-none", open && "translate-y-[3.25px] rotate-45")} />
+          <span className={cn("h-[1.5px] bg-purple transition-transform duration-500 ease-out motion-reduce:transition-none", open && "-translate-y-[3.25px] -rotate-45")} />
         </span>
       </button>
 
-      <div
-        id={panelId}
-        hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-lavender-light bg-offwhite xl:hidden"
-      >
-        <ul className="page-wrap py-4">
-          {items.map((item) => (
-            <li key={item.href} className="border-t border-lavender-light first:border-t-0">
-              {link(item, "block py-4 text-lg")}
+      {/* A tap on a link or on the open space closes it. */}
+      <div id={panelId} data-open={open || undefined} onClick={() => setOpen(false)} className="menu-sheet absolute inset-x-0 top-0 -z-10 h-dvh overflow-y-auto xl:hidden">
+        <ul className="page-wrap pt-24 pb-28 sm:pt-32 [@media(max-height:30rem)]:grid [@media(max-height:30rem)]:grid-cols-2 [@media(max-height:30rem)]:pt-20 [@media(max-height:30rem)]:pb-6">
+          {items.map((item, i) => (
+            <li key={item.href} className="menu-item" style={{ "--i": i } as CSSProperties}>
+              {link(item, "inline-block py-3 text-[1.75rem] leading-tight tracking-[-0.015em] sm:text-[2.25rem]")}
             </li>
           ))}
         </ul>

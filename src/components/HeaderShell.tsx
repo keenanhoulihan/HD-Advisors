@@ -22,7 +22,7 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
     <header
       data-scrolled={scrolled}
       className={cn(
-        "group sticky top-0 z-40 border-b transition-[background-color,border-color] duration-300 ease-out",
+        "site-header group sticky top-0 z-40 border-b transition-[background-color,border-color] duration-300 ease-out",
         scrolled ? "border-lavender/50 bg-offwhite/65 backdrop-blur-md" : "border-transparent bg-transparent",
       )}
     >
