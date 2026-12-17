@@ -239,7 +239,7 @@ Every page exists at its English address and under `/es`, both prerendered. One 
 - The choice is remembered (`hd-language` in localStorage). Only a visit to `/` from outside the site is sent to `/es`; a shared link always opens in its own language.
 - Copy: `content/es/` mirrors `content/`. In Tina each page has a twin, "Español: ...", built from the English collection by `spanish()` in `tina/config.ts`. Photos, contact details, and the Endorsements switch are set once, in English. Editing one language never changes the other, so a new English line needs its Spanish too, and lists must stay in the same order.
 - Fixed interface words: `src/content/ui.ts`. Page titles, descriptions, and hreflang: `src/content/meta.ts`. Form errors: `src/app/contact/actions.ts`.
-- Voice: neutral Latin American Spanish, *usted*. "High Definition" and the company name always stay in English (Keenan, Dec 2026). The first translation is a draft for Kate to edit; do not merge it live until she has signed off.
+- Voice: neutral Latin American Spanish, *usted*. "High Definition" and the company name always stay in English (Keenan, Dec 2026). The first translation went live Dec 17 2026 as a draft (Keenan's call); Kate edits it in Tina, so never regenerate or overwrite `content/es/`.
 
 ## Technical conventions
 
