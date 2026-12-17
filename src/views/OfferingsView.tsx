@@ -49,12 +49,6 @@ export function OfferingsView({ data }: { data: { offerings: typeof offeringsJso
                 <RevealGroup as="li" key={i} className="grid items-center gap-x-20 gap-y-10 lg:grid-cols-2">
                   <RevealItem className={cn("text-center", i % 2 === 1 && "lg:order-2")}>
                     <OfferingScene drawing={offering.drawing} index={i} className="mx-auto max-w-xl" />
-                    {offering.hook && (
-                      <p className="mx-auto mt-6 max-w-lg text-motto text-balance text-purple" {...edit(offering, "hook")}>
-                        {/* Hyphenated words stay on one line. */}
-                        {offering.hook.split(/(\S+-\S+)/).map((part, j) => (j % 2 ? <span key={j} className="whitespace-nowrap">{part}</span> : part))}
-                      </p>
-                    )}
                   </RevealItem>
                   <RevealItem>
                     <p className="eyebrow text-purple">{String(i + 1).padStart(2, "0")}</p>

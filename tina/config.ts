@@ -458,7 +458,6 @@ const offerings = page(
             { value: "whisper", label: "Whisper into a microphone" },
           ],
         },
-        text("hook", "Big line", "One punchy sentence, shown large under the drawing."),
         paragraphs("body", "Description", "Anything in [brackets] is a placeholder for Kate to write."),
       ],
       "Drag to reorder.",

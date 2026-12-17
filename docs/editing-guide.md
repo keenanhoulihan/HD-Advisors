@@ -46,7 +46,7 @@ A square photo works best. It shows in a circle on a light lavender background.
 
 ## Offerings
 
-Open **Consulting Offerings**. Each offering has a title, an **Available now** switch, a **Drawing**, a **Big line** (one punchy sentence shown large under the drawing), and a description. If the title has a colon or a plus sign, everything after it shows smaller. On, it shows under "Available now." Off, it moves to "Coming soon." Change the season ("Fall 2026") in **Page heading > Season**.
+Open **Consulting Offerings**. Each offering has a title, an **Available now** switch, a **Drawing**, and a description. If the title has a colon or a plus sign, everything after it shows smaller. On, it shows under "Available now." Off, it moves to "Coming soon." Change the season ("Fall 2026") in **Page heading > Season**.
 
 ## Endorsements and clients
 
