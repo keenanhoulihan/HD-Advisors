@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { FieldLine } from "@/components/FieldLine";
+import { useSite } from "@/components/SiteLive";
 import { FluidCard } from "@/components/FluidCard";
 import { ReachArrow, followPointer } from "@/components/ReachOut";
 import type contactJson from "../../../content/pages/contact.json";
@@ -17,6 +18,7 @@ const controlClass =
 
 /** The form's words come from the Contact Page in Tina (`copy`); the server action validates against the saved JSON. */
 export function ContactForm({ copy }: { copy: typeof contactJson }) {
+  const { locale } = useSite();
   const { contactCopy, formLabels: labels } = copy;
   const [state, formAction, pending] = useActionState(sendContact, initialState);
 
@@ -48,6 +50,7 @@ export function ContactForm({ copy }: { copy: typeof contactJson }) {
 
   return (
     <form action={formAction} className="space-y-11">
+      <input type="hidden" name="locale" value={locale} />
       {state.status === "error" && state.message && (
         <p role="alert" className="rounded-3xl bg-white/60 px-6 py-4 text-charcoal">
           {state.message}

@@ -1,15 +1,11 @@
-import type { Metadata } from "next";
-import { availableOfferings, offeringsIntro } from "@/content/offerings";
+import { pageMetadata } from "@/content/meta";
+import { bilingual } from "@/lib/locale";
 import { OfferingsView } from "@/views/OfferingsView";
+import offeringsEs from "../../../content/es/pages/offerings.json";
 import offerings from "../../../content/pages/offerings.json";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: `${offeringsIntro.title}, ${offeringsIntro.season}`,
-    description: `Consulting offerings from Kate Hibbs Davis: ${availableOfferings.map((offering) => offering.title).join("; ")}.`,
-  };
-}
+export const generateMetadata = async () => pageMetadata("/offerings", "en");
 
 export default function OfferingsPage() {
-  return <OfferingsView data={{ offerings }} />;
+  return <OfferingsView data={bilingual("offerings", offerings, offeringsEs)} />;
 }

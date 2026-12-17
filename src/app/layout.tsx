@@ -5,7 +5,11 @@ import { HorizontalLogo } from "@/components/HorizontalLogo";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteLive } from "@/components/SiteLive";
+import { SkipLink } from "@/components/SkipLink";
 import { site } from "@/content/site";
+import { LANGUAGE_KEY, type Localized } from "@/lib/locale";
+import mottosEs from "../../content/es/settings/mottos.json";
+import siteEs from "../../content/es/settings/site.json";
 import mottosJson from "../../content/settings/mottos.json";
 import siteJson from "../../content/settings/site.json";
 import "./globals.css";
@@ -15,6 +19,19 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
+
+/** Both languages on every page, so switching is instant. The Spanish file leaves out what both share. */
+const siteData = {
+  en: { site: siteJson, mottos: mottosJson },
+  es: { site: siteEs, mottos: mottosEs },
+} as unknown as Localized<{ site: typeof siteJson; mottos: typeof mottosJson }>;
+
+/**
+ * Runs before first paint. "js" lets the hero logo start in its unresolved state without a flash. The rest is
+ * language: mark Spanish pages as Spanish, and take someone who chose Spanish before straight to /es when they
+ * come back to the home page (never from within the site, and never inside Kate's editor).
+ */
+const headScript = `(function(d,l){d.classList.add("js");if(/^\\/es(\\/|$)/.test(l.pathname))d.lang="es";else if(l.pathname==="/"&&self===top&&document.referrer.indexOf(l.origin)!==0){try{if(localStorage.getItem("${LANGUAGE_KEY}")==="es")l.replace("/es"+l.search+l.hash)}catch(e){}}})(document.documentElement,location)`;
 
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
@@ -37,21 +54,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // The inline script adds "js" before first paint, so the hero logo can start in its unresolved state
-    // without a flash; without JavaScript it shows finished. suppressHydrationWarning covers that class.
+    // suppressHydrationWarning covers the class and language the inline script sets.
     <html lang="en" className={`${poppins.variable} h-full`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: headScript }} />
       </head>
       <body className="flex min-h-full flex-col">
         <FluidBackground />
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-purple focus:px-4 focus:py-2 focus:text-white"
-        >
-          Skip to content
-        </a>
-        <SiteLive data={{ site: siteJson, mottos: mottosJson }}>
+        <SiteLive data={siteData}>
+          <SkipLink />
           <SiteHeader />
           <main id="main" className="flex-1">
             {children}

@@ -4,6 +4,7 @@ import { useInView } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAmbient } from "@/lib/ambient";
 import { MOMENT } from "@/lib/motion";
+import { useSite } from "./SiteLive";
 
 const LINES = 16;
 const WIDTH = 600;
@@ -43,6 +44,7 @@ function line(i: number, rows: number, clear: number, seconds: number) {
  * drawing and text simply show (`moment` in globals.css).
  */
 export function Superpower({ label, facets, children }: { label: React.ReactNode; facets: string[]; children: React.ReactNode }) {
+  const { ui } = useSite();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.7 });
   const [replayed, setReplayed] = useState(false);
@@ -82,7 +84,7 @@ export function Superpower({ label, facets, children }: { label: React.ReactNode
       {label}
       <button
         type="button"
-        aria-label="Play the drawing again"
+        aria-label={ui.replay}
         onClick={() => played && setReplayed(true)}
         className="mt-4 flex h-52 w-full cursor-pointer items-stretch text-left sm:h-56"
       >

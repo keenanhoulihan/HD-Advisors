@@ -6,6 +6,7 @@ import { useAmbient } from "@/lib/ambient";
 import { cn } from "@/lib/cn";
 import { AMBIENT } from "@/lib/motion";
 import { edit, list } from "@/lib/tina-live";
+import { useSite } from "./SiteLive";
 import { Unfold, UnfoldMark } from "./Unfold";
 
 const STRANDS = 5;
@@ -46,6 +47,7 @@ function paint(root: Element, seconds: number) {
  * has the one aqua dot.
  */
 export function ResumeTimeline({ content }: { content: (typeof resume)["timeline"] }) {
+  const { ui } = useSite();
   const baseId = useId();
   const entries = list(content.entries);
   const [open, setOpen] = useState<number | null>(null);
@@ -82,7 +84,7 @@ export function ResumeTimeline({ content }: { content: (typeof resume)["timeline
           {entries.map((entry, i) => {
             const expanded = open === i;
             const panelId = `${baseId}-entry-${i}`;
-            const tags = [...(entry.isBoard ? ["Board and civic"] : []), ...list(entry.lenses)];
+            const tags = [...(entry.isBoard ? [ui.board] : []), ...list(entry.lenses)];
             return (
               <li key={i} data-entry="">
                 <h3 className="relative">
@@ -120,7 +122,7 @@ export function ResumeTimeline({ content }: { content: (typeof resume)["timeline
                       {entry.description}
                     </p>
                     {tags.length > 0 && (
-                      <ul aria-label="Tags" className="unfold-item mt-4 flex flex-wrap gap-x-5 gap-y-1 text-base font-medium text-purple" style={{ "--i": 3 } as React.CSSProperties}>
+                      <ul aria-label={ui.tags} className="unfold-item mt-4 flex flex-wrap gap-x-5 gap-y-1 text-base font-medium text-purple" style={{ "--i": 3 } as React.CSSProperties}>
                         {tags.map((tag) => (
                           <li key={tag}>{tag}</li>
                         ))}

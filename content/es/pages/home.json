@@ -1,0 +1,71 @@
+{
+  "heroButton": "Conversemos",
+  "founderIntro": {
+    "label": "Quiénes somos",
+    "title": "Conozca a Kate.",
+    "body": "Ayudo a las organizaciones a dejar atrás las etapas de crecimiento confusas e inciertas para encontrar claridad total.",
+    "superpower": {
+      "label": "Mi superpoder",
+      "body": "Veo cada faceta de una organización y reúno esas distintas miradas en una sola hoja de ruta, lista para ponerse en marcha."
+    },
+    "photoAlt": "Kate Hibbs Davis, fundadora y directora de High Definition Advisors.",
+    "hdCallout": {
+      "isDraft": false,
+      "label": "¿Por qué “HD”?",
+      "body": "Todo empezó con mis iniciales, Kate HD. El nombre se quedó porque, en inglés, HD también es High Definition, y eso describe mi trabajo: ver cada parte de su organización con total nitidez."
+    },
+    "link": "Lea la biografía completa de Kate"
+  },
+  "challengesIntro": {
+    "label": "Lo que escuchamos",
+    "title": "El crecimiento superó a la estructura que debía sostenerlo.",
+    "intro": "A los líderes con quienes trabajamos no les falta talento ni compromiso. Están al límite, en una organización que creció más rápido que sus cimientos."
+  },
+  "challenges": [
+    {
+      "title": "El crecimiento superó a la estructura",
+      "body": "La misión creció más rápido que los sistemas, los roles y la gobernanza que debían sostenerla."
+    },
+    {
+      "title": "Los ingresos están concentrados",
+      "body": "Unos pocos financiadores o un solo programa cargan con demasiado del presupuesto, y todos sienten el riesgo."
+    },
+    {
+      "title": "Los roles se han desdibujado",
+      "body": "Personas talentosas cubren los vacíos, las decisiones se estancan y el liderazgo pasa sus días reaccionando."
+    },
+    {
+      "title": "El mensaje está disperso",
+      "body": "Cada equipo describe el trabajo a su manera, y los aliados y financiadores escuchan una organización distinta cada vez."
+    }
+  ],
+  "shift": {
+    "title": "Lo que cambia cuando hay un plan.",
+    "reactive": {
+      "label": "Hoy",
+      "title": "Reactiva",
+      "points": [
+        "Ir detrás de la próxima subvención u oportunidad",
+        "Decisiones tomadas programa por programa",
+        "Un liderazgo que vive apagando incendios",
+        "Una estructura armada sobre la marcha"
+      ]
+    },
+    "intentional": {
+      "label": "Con una hoja de ruta",
+      "title": "Intencional",
+      "points": [
+        "Fuentes de ingresos pensadas para la estabilidad",
+        "Un solo plan que conecta cada parte de la organización",
+        "Roles, sistemas y gobernanza claros",
+        "Un crecimiento que sigue el plan, no la próxima oportunidad"
+      ]
+    }
+  },
+  "lensesTeaser": {
+    "title": "Vemos la organización completa y luego creamos un solo plan.",
+    "hint": "Elija una parada para acercarse.",
+    "link": "Vea el enfoque completo",
+    "resetLabel": "Volver al mapa completo"
+  }
+}

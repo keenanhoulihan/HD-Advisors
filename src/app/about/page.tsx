@@ -1,15 +1,11 @@
-import type { Metadata } from "next";
-import { founder } from "@/content/about";
+import { pageMetadata } from "@/content/meta";
+import { bilingual } from "@/lib/locale";
 import { AboutView } from "@/views/AboutView";
+import aboutEs from "../../../content/es/pages/about.json";
 import about from "../../../content/pages/about.json";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: "About Kate",
-    description: `${founder.name}, ${founder.role}. More than 15 years of organizational growth, philanthropic strategy, and external relations, from grassroots organizing to the Smithsonian Tropical Research Institute, Fulbright Colombia, and the Griffin Museum of Science and Industry.`,
-  };
-}
+export const generateMetadata = async () => pageMetadata("/about", "en");
 
 export default function AboutPage() {
-  return <AboutView data={{ about }} />;
+  return <AboutView data={bilingual("about", about, aboutEs)} />;
 }

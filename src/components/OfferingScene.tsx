@@ -6,6 +6,7 @@ import { useAmbient } from "@/lib/ambient";
 import { cn } from "@/lib/cn";
 import { SCENE } from "@/lib/motion";
 import { sceneFor } from "@/lib/offering-scenes";
+import { useSite } from "./SiteLive";
 
 const fills = { paper: "var(--offwhite)", ink: "currentColor" };
 
@@ -15,6 +16,7 @@ const fills = { paper: "var(--offwhite)", ink: "currentColor" };
  * the finished picture, which is also what reduced motion shows.
  */
 export function OfferingScene({ drawing, index, className }: { drawing?: string | null; index: number; className?: string }) {
+  const { ui } = useSite();
   const ref = useRef<HTMLButtonElement>(null);
   const scene = sceneFor(drawing, index);
   const inView = useInView(ref, { once: true, amount: 0.55 });
@@ -41,7 +43,7 @@ export function OfferingScene({ drawing, index, className }: { drawing?: string 
     <button
       ref={ref}
       type="button"
-      aria-label="Play the drawing again"
+      aria-label={ui.replay}
       onClick={() => {
         start.current = performance.now();
       }}

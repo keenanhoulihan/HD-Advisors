@@ -101,6 +101,39 @@ const page = (name: string, label: string, file: string, fields: TinaField[], ro
   fields,
 });
 
+/** The lens names the timeline can pick from. The Spanish ones match content/es/pages/approach.json. */
+const LENSES_ES = ["Programas", "Ingresos", "Administración", "Relaciones externas"];
+
+/** Set once, in English, for both languages. */
+const SHARED_FIELDS = ["photo", "contact", "showEndorsements"];
+
+const spanishFields = (fields: TinaField[], collection: string): TinaField[] =>
+  fields
+    // "contact" is shared only in Site Settings (it is also the menu's name for the Contact page).
+    .filter((field) => !SHARED_FIELDS.includes(field.name) || (field.name === "contact" && collection !== "site"))
+    .map((field) => {
+      if (field.type === "object" && field.fields) return { ...field, fields: spanishFields(field.fields, `${collection}.${field.name}`) } as TinaField;
+      if (field.name === "lenses" && field.type === "string") return { ...field, options: LENSES_ES } as TinaField;
+      return field;
+    });
+
+/**
+ * The Spanish twin of a page: the same fields, its own file in content/es/, and
+ * its own place in the menu. Built from the English collection, so a new field
+ * there shows up in both.
+ */
+const spanish = (english: Collection): Collection => {
+  const route = english.ui?.router?.({} as never) ?? "/";
+  return {
+    ...english,
+    name: `${english.name}Es`,
+    label: `Español: ${english.label}`,
+    path: english.path?.replace("content/", "content/es/"),
+    ui: { ...english.ui, router: () => (route === "/" ? "/es" : `/es${route}`) },
+    fields: spanishFields(english.fields ?? [], english.name),
+  } as Collection;
+};
+
 // ---- Collections -----------------------------------------------------------
 
 const siteSettings = page(
@@ -143,15 +176,8 @@ const siteSettings = page(
       text("partners", "Partner Projects"),
       text("endorsements", "Endorsements"),
       text("contact", "Contact"),
-      text("espanol", "Español", "Sits at the far right of the menu and opens the Spanish page."),
     ],
     "The words in the top menu and the footer. Each one always links to the same page.",
-  ),
-  group(
-    "espanolPage",
-    "Spanish page (Español)",
-    [text("title", "Heading"), longText("body", "Text"), text("button", "Button back to the home page")],
-    "The page the Español link opens. A placeholder until the Spanish site is built.",
   ),
   group("footer", "Footer", [
     text("exploreLabel", "Heading above the page links"),
@@ -531,6 +557,7 @@ export default defineConfig({
       contact,
       siteSettings,
       mottos,
+      ...[home, about, offerings, endorsementsPage, approach, partners, contact, siteSettings, mottos].map(spanish),
     ],
   },
 });

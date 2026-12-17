@@ -1,15 +1,18 @@
 "use client";
 
 import type contactJson from "../../content/pages/contact.json";
+import { useSite } from "@/components/SiteLive";
 import { ContactForm } from "@/app/contact/ContactForm";
 import { ContactLinks } from "@/components/ContactLinks";
 import { PageHeader } from "@/components/PageHeader";
 import { RevealGroup, RevealItem } from "@/components/Reveal";
 import { Section } from "@/components/Section";
+import type { Localized } from "@/lib/locale";
 import { edit, list, liveQueries, useLive } from "@/lib/tina-live";
 
-export function ContactView({ data }: { data: { contact: typeof contactJson } }) {
-  const { contact } = useLive(liveQueries.contact, data, "pages/contact");
+export function ContactView({ data }: { data: Localized<{ contact: typeof contactJson }> }) {
+  const { locale } = useSite();
+  const { contact } = useLive(liveQueries.contact, data, locale, "pages/contact");
   const { contactIntro, asideCopy } = contact;
 
   return (

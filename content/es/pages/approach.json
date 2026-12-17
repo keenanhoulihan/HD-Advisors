@@ -1,0 +1,76 @@
+{
+  "approachIntro": {
+    "label": "Alcance del trabajo",
+    "title": "Cuatro lentes, una hoja de ruta",
+    "intro": "Casi toda estrategia mira una parte de la organización a la vez. Nosotros miramos las cuatro al mismo tiempo y convertimos lo que vemos en un solo plan que usted puede poner en marcha."
+  },
+  "lensesIntro": {
+    "label": "Los cuatro lentes",
+    "title": "Cada parte de la organización, en una sola mirada.",
+    "hint": "Elija un lente para enfocarlo.",
+    "resetLabel": "Volver a los cuatro"
+  },
+  "lenses": [
+    {
+      "name": "Programas",
+      "summary": "Lo que ofrece y para quién.",
+      "detail": "Qué programas impulsan la misión, a quiénes sirven y dónde el modelo está al límite."
+    },
+    {
+      "name": "Ingresos",
+      "summary": "Sus fuentes de ingresos y vías de crecimiento.",
+      "detail": "De dónde viene el dinero, qué tan concentrado está y qué vías pueden sostener el crecimiento."
+    },
+    {
+      "name": "Administración",
+      "summary": "Personas, sistemas y gobernanza.",
+      "detail": "Los roles, quién decide qué, los sistemas y la estructura de la junta directiva que lo mantiene todo unido."
+    },
+    {
+      "name": "Relaciones externas",
+      "summary": "Aliados, políticas públicas y reputación.",
+      "detail": "Cómo se presenta la organización ante el mundo: sus alianzas, su presencia en las políticas públicas y la historia que cuenta."
+    }
+  ],
+  "integratedPlan": {
+    "label": "Cuatro lentes, una hoja de ruta",
+    "title": "Un plan integrado",
+    "body": "Cada lente alimenta la misma hoja de ruta, para que los programas, los ingresos, la administración y las relaciones externas avancen en la misma dirección."
+  },
+  "roadmapIntro": {
+    "label": "Hoja de ruta por fases",
+    "title": "Una fase a la vez.",
+    "intro": "Cada fase se apoya en la anterior. Al final, el plan no es un documento en un estante. Es la forma en que funciona la organización."
+  },
+  "roadmapResetLabel": "Volver al mapa completo",
+  "phases": [
+    {
+      "number": "01",
+      "title": "Escuchar y evaluar",
+      "timeframe": "",
+      "body": "Entrevistas, datos y una mirada clara a toda la organización."
+    },
+    {
+      "number": "02",
+      "title": "Alinear y priorizar",
+      "timeframe": "",
+      "body": "El liderazgo y la junta directiva acuerdan qué importa más, qué va primero y qué puede esperar."
+    },
+    {
+      "number": "03",
+      "title": "Construir la estructura",
+      "timeframe": "",
+      "body": "Se establecen los roles, los sistemas, la estrategia de financiamiento y la gobernanza que sostendrán el plan."
+    },
+    {
+      "number": "04",
+      "title": "Lanzar y sostener",
+      "timeframe": "",
+      "body": "La hoja de ruta se convierte en la forma de trabajar de la organización, con revisiones periódicas para mantener el rumbo."
+    }
+  ],
+  "audiencesIntro": {
+    "label": "Con quiénes trabajamos",
+    "title": "Organizaciones con misión, listas para crecer con propósito."
+  }
+}

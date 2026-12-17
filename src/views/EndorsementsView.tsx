@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import type endorsementsJson from "../../content/pages/endorsements.json";
+import { useSite } from "@/components/SiteLive";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHeader } from "@/components/PageHeader";
 import { RevealGroup, RevealItem } from "@/components/Reveal";
@@ -9,6 +10,7 @@ import { Section, type SectionBg } from "@/components/Section";
 import { SectionHeader } from "@/components/SectionHeader";
 import type { Client, Endorsement } from "@/content/endorsements";
 import { CARD_STAGGER } from "@/lib/motion";
+import type { Localized } from "@/lib/locale";
 import { edit, liveQueries, useLive } from "@/lib/tina-live";
 
 /*
@@ -21,11 +23,12 @@ export function EndorsementsView({
   endorsements,
   clients,
 }: {
-  data: { endorsementsPage: typeof endorsementsJson };
+  data: Localized<{ endorsementsPage: typeof endorsementsJson }>;
   endorsements: Endorsement[];
   clients: Client[];
 }) {
-  const { endorsementsPage } = useLive(liveQueries.endorsements, data, "pages/endorsements");
+  const { locale, ui } = useSite();
+  const { endorsementsPage } = useLive(liveQueries.endorsements, data, locale, "pages/endorsements");
   const { intro, comingSoon } = endorsementsPage;
   const hasEndorsements = endorsements.length > 0;
   const hasClients = clients.length > 0;
@@ -120,7 +123,7 @@ export function EndorsementsView({
                     {item.url ? (
                       <a href={item.url} className="block w-full" target="_blank" rel="noopener noreferrer">
                         {content}
-                        <span className="sr-only"> (opens in a new tab)</span>
+                        <span className="sr-only"> ({ui.newTab})</span>
                       </a>
                     ) : (
                       content

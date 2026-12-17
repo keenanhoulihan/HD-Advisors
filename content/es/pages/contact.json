@@ -1,0 +1,57 @@
+{
+  "budgetOptions": [
+    "Menos de $25,000",
+    "De $25,000 a $50,000",
+    "De $50,000 a $100,000",
+    "$100,000 o más",
+    "Aún no lo sé"
+  ],
+  "contactCopy": {
+    "successTitle": "Gracias. La claridad comienza con una conversación.",
+    "successBody": "Su mensaje va en camino. Pronto nos pondremos en contacto para acordar cuándo conversar.",
+    "invalid": "Por favor, revise los campos señalados.",
+    "unavailable": "Lo sentimos, el formulario no pudo enviar su mensaje. Escríbanos directamente a kate@katehd.com."
+  },
+  "contactIntro": {
+    "label": "Contacto",
+    "title": "Conversemos",
+    "intro": "Cuéntenos qué está pasando. Cualquier punto de partida es bueno, y todo proyecto comienza por escuchar."
+  },
+  "nextSteps": [
+    {
+      "title": "Cuéntenos qué está pasando",
+      "body": "Unas pocas frases bastan. ¿Dónde se siente confuso el crecimiento en este momento?"
+    },
+    {
+      "title": "Una primera conversación",
+      "body": "Hablamos de dónde está, a dónde quiere llegar y si somos un buen equipo para lograrlo."
+    },
+    {
+      "title": "Escuchar y evaluar",
+      "body": "Si seguimos adelante, el trabajo comienza donde comienza toda hoja de ruta: escuchando."
+    }
+  ],
+  "timelineOptions": [
+    "Lo antes posible",
+    "En los próximos 3 meses",
+    "En los próximos 6 meses",
+    "Por ahora solo estoy explorando"
+  ],
+  "asideCopy": {
+    "nextStepsLabel": "Qué sigue",
+    "otherWaysLabel": "Otras formas de contactarnos"
+  },
+  "formLabels": {
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "organization": "Organización",
+    "message": "¿Qué está pasando?",
+    "timeline": "Plazo",
+    "budget": "Presupuesto",
+    "optional": "Opcional",
+    "timelinePlaceholder": "Elija un plazo",
+    "budgetPlaceholder": "Elija un rango",
+    "submit": "Enviar mensaje",
+    "sending": "Enviando..."
+  }
+}

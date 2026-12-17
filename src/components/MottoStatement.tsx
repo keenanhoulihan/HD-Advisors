@@ -13,7 +13,7 @@ export function MottoStatement({ motto, bg, blendTo }: { motto: MottoKey; bg: Se
   return (
     <Section bg={bg} blendTo={blendTo} padding="py-16 sm:py-20">
       <RevealGroup className="page-wrap text-center">
-        <RevealItem as="p" className="mx-auto max-w-4xl text-motto text-charcoal" {...edit(mottos, motto)}>
+        <RevealItem as="p" className="mx-auto max-w-4xl text-motto text-balance text-charcoal" {...edit(mottos, motto)}>
           {statement(mottos[motto])}
         </RevealItem>
         <DrawRule className="mx-auto mt-6 text-purple" />

@@ -1,0 +1,24 @@
+{
+  "name": "High Definition Advisors",
+  "description": "High Definition Advisors ayuda a las organizaciones con misión a pasar de etapas de crecimiento inciertas a una verdadera claridad, con una hoja de ruta práctica y sostenible.",
+  "positioning": "Ayudamos a las organizaciones con misión a pasar de las etapas de crecimiento confusas e inciertas a una verdadera claridad, con una hoja de ruta hecha para perdurar.",
+  "cta": {
+    "label": "Siguiente paso",
+    "title": "La claridad comienza con una conversación.",
+    "body": "Todo proyecto comienza por escuchar. Cuéntenos qué no está claro y partimos de ahí.",
+    "button": "Escríbanos"
+  },
+  "nav": {
+    "home": "Inicio",
+    "about": "Sobre Kate",
+    "approach": "Enfoque",
+    "offerings": "Servicios",
+    "partners": "Alianzas",
+    "endorsements": "",
+    "contact": "Contacto"
+  },
+  "footer": {
+    "exploreLabel": "Explore",
+    "contactLabel": "Contacto"
+  }
+}

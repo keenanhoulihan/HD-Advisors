@@ -1,6 +1,7 @@
 "use client";
 
 import type aboutJson from "../../content/pages/about.json";
+import { useSite } from "@/components/SiteLive";
 import { Competencies } from "@/components/Competencies";
 import { CtaBand } from "@/components/CtaBand";
 import { Current } from "@/components/Current";
@@ -15,10 +16,12 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { pageMottos } from "@/content/mottos";
 import { CARD_STAGGER } from "@/lib/motion";
 import { toParagraphs } from "@/lib/text";
+import type { Localized } from "@/lib/locale";
 import { edit, list, liveQueries, useLive } from "@/lib/tina-live";
 
-export function AboutView({ data }: { data: { about: typeof aboutJson } }) {
-  const { about } = useLive(liveQueries.about, data, "pages/about");
+export function AboutView({ data }: { data: Localized<{ about: typeof aboutJson }> }) {
+  const { locale } = useSite();
+  const { about } = useLive(liveQueries.about, data, locale, "pages/about");
   const { intro, founder, competenciesIntro, resume, philosophyIntro } = about;
   // Kate can empty "Where she's worked" in Tina; the block hides when it has nothing to show.
   const workedAt: { label?: string | null; organizations?: (string | null)[] | null } = about.workedAt;
@@ -33,7 +36,7 @@ export function AboutView({ data }: { data: { about: typeof aboutJson } }) {
           <Current className="absolute top-0 right-0 hidden h-full w-[34%] lg:block" />
           <RevealGroup className="flex flex-col items-start gap-8 sm:flex-row sm:items-center sm:gap-10">
             <RevealItem className="shrink-0" {...edit(founder, "photo")}>
-              <KateHeadshot size="large" src={founder.photo} alt={founder.photoAlt} position="center 20%" />
+              <KateHeadshot size="large" src={founder.photo ?? data.en.about.founder.photo} alt={founder.photoAlt} position="center 20%" />
             </RevealItem>
             <SectionHeader label={founder.role} title={founder.name} source={founder} fields={{ label: "role", title: "name" }} />
           </RevealGroup>

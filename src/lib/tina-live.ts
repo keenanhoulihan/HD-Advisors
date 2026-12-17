@@ -1,17 +1,9 @@
 "use client";
 
+import { useMemo } from "react";
 import { tinaField, useTina } from "tinacms/dist/react";
-import {
-  AboutPartsFragmentDoc,
-  ApproachPartsFragmentDoc,
-  ContactPartsFragmentDoc,
-  EndorsementsPagePartsFragmentDoc,
-  HomePartsFragmentDoc,
-  MottosPartsFragmentDoc,
-  OfferingsPartsFragmentDoc,
-  PartnersPartsFragmentDoc,
-  SitePartsFragmentDoc,
-} from "../../tina/__generated__/types";
+import * as fragments from "../../tina/__generated__/types";
+import type { Locale, Localized } from "./locale";
 
 /*
  * Visual editing for Kate (CLAUDE.md "Content editing"). Pages render from the
@@ -24,47 +16,57 @@ import {
 
 const DOC = "... on Document { id _sys { filename basename hasReferences breadcrumbs path relativePath extension } }";
 
-/** One document by file name: `home(relativePath: "home.json") { ...HomeParts }`. */
-const doc = (collection: string, file: string, fragment: string) =>
-  `${collection}(relativePath: "${file}.json") { ${DOC} ...${fragment} }`;
-
-const query = (name: string, docs: string[], fragments: string[]) =>
-  `query ${name} { ${docs.join(" ")} } ${fragments.join(" ")}`;
-
-export const liveQueries = {
-  site: query(
-    "siteLive",
-    [doc("site", "site", "SiteParts"), doc("mottos", "mottos", "MottosParts")],
-    [SitePartsFragmentDoc, MottosPartsFragmentDoc],
-  ),
-  home: query(
-    "homeLive",
-    [doc("home", "home", "HomeParts"), doc("approach", "approach", "ApproachParts")],
-    [HomePartsFragmentDoc, ApproachPartsFragmentDoc],
-  ),
-  about: query("aboutLive", [doc("about", "about", "AboutParts")], [AboutPartsFragmentDoc]),
-  approach: query("approachLive", [doc("approach", "approach", "ApproachParts")], [ApproachPartsFragmentDoc]),
-  contact: query("contactLive", [doc("contact", "contact", "ContactParts")], [ContactPartsFragmentDoc]),
-  offerings: query("offeringsLive", [doc("offerings", "offerings", "OfferingsParts")], [OfferingsPartsFragmentDoc]),
-  partners: query("partnersLive", [doc("partners", "partners", "PartnersParts")], [PartnersPartsFragmentDoc]),
-  endorsements: query(
-    "endorsementsLive",
-    [doc("endorsementsPage", "endorsements", "EndorsementsPageParts")],
-    [EndorsementsPagePartsFragmentDoc],
-  ),
-};
+type Page = "About" | "Approach" | "Contact" | "EndorsementsPage" | "Home" | "Mottos" | "Offerings" | "Partners" | "Site";
 
 /**
- * Live data for a view. `form` is the content file whose fields the sidebar
- * opens on (the page itself, not Site Settings, which every page also loads).
+ * A view's query in each language. Spanish documents live in their own
+ * collections, named like the English ones plus "Es" (tina/config.ts).
  */
-export function useLive<T extends object>(liveQuery: string, data: T, form?: string): T {
-  return useTina({
-    query: liveQuery,
+const query = (name: string, pages: [collection: Page, file: string][]): Localized<string> => {
+  const build = (suffix: "" | "Es") => {
+    const docs = pages.map(([page, file]) => {
+      const collection = `${page[0].toLowerCase()}${page.slice(1)}${suffix}`;
+      return `${collection}(relativePath: "${file}.json") { ${DOC} ...${page}${suffix}Parts }`;
+    });
+    return `query ${name}${suffix} { ${docs.join(" ")} } ${pages.map(([page]) => fragments[`${page}${suffix}PartsFragmentDoc`]).join(" ")}`;
+  };
+  return { en: build(""), es: build("Es") };
+};
+
+export const liveQueries = {
+  site: query("siteLive", [["Site", "site"], ["Mottos", "mottos"]]),
+  home: query("homeLive", [["Home", "home"], ["Approach", "approach"]]),
+  about: query("aboutLive", [["About", "about"]]),
+  approach: query("approachLive", [["Approach", "approach"]]),
+  contact: query("contactLive", [["Contact", "contact"]]),
+  offerings: query("offeringsLive", [["Offerings", "offerings"]]),
+  partners: query("partnersLive", [["Partners", "partners"]]),
+  endorsements: query("endorsementsLive", [["EndorsementsPage", "endorsements"]]),
+};
+
+/** Renames a document's keys to and from its Spanish collection: about, aboutEs. */
+const withSuffix = (data: object) => Object.fromEntries(Object.entries(data).map(([key, value]) => [`${key}Es`, value]));
+const withoutSuffix = (data: object) => Object.fromEntries(Object.entries(data).map(([key, value]) => [key.replace(/Es$/, ""), value]));
+
+/**
+ * Live data for a view in the current language. `form` is the content file
+ * whose fields the sidebar opens on (the page itself, not Site Settings, which
+ * every page also loads).
+ */
+export function useLive<T extends object>(queries: Localized<string>, data: Localized<T>, locale: Locale, form?: string): T {
+  // Stable while the language stays the same: useTina starts over whenever its data changes identity.
+  const source = useMemo<object>(() => (locale === "es" ? withSuffix(data.es) : data.en), [data, locale]);
+  const live: object = useTina({
+    query: queries[locale],
     variables: {},
-    data,
-    ...(form ? { experimental___selectFormByFormId: () => `content/${form}.json` } : {}),
+    data: source,
+    ...(form ? { experimental___selectFormByFormId: () => `content/${locale === "es" ? "es/" : ""}${form}.json` } : {}),
   }).data;
+  return useMemo(() => {
+    // Right after a switch useTina still holds the other language for one render.
+    const current = Object.keys(source).every((key) => key in live) ? live : source;
+    return (locale === "es" ? withoutSuffix(current) : current) as T;
+  }, [live, source, locale]);
 }
 
 /**

@@ -1,17 +1,18 @@
-import type { Metadata } from "next";
 import { HeroLogoArt } from "@/components/HeroLogoArt";
-import { site } from "@/content/site";
+import { pageMetadata } from "@/content/meta";
+import { bilingual } from "@/lib/locale";
 import { HomeView } from "@/views/HomeView";
+import approachEs from "../../content/es/pages/approach.json";
+import homeEs from "../../content/es/pages/home.json";
 import approach from "../../content/pages/approach.json";
 import home from "../../content/pages/home.json";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: { absolute: `${site.name} | ${site.tagline}` },
-    description: site.description,
-  };
-}
+export const generateMetadata = async () => pageMetadata("/", "en");
+
+const homeData = bilingual("home", home, homeEs);
+const approachData = bilingual("approach", approach, approachEs);
+const data = { en: { ...homeData.en, ...approachData.en }, es: { ...homeData.es, ...approachData.es } };
 
 export default function HomePage() {
-  return <HomeView data={{ home, approach }} heroLogoArt={<HeroLogoArt />} />;
+  return <HomeView data={data} heroLogoArt={<HeroLogoArt />} />;
 }

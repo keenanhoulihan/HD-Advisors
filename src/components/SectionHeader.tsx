@@ -42,7 +42,7 @@ export function SectionHeader({
       </RevealItem>
       <DrawRule className={cn("mt-6 text-purple", centered && "mx-auto")} />
       {intro && (
-        <RevealItem as="p" className="mt-6 text-slate" {...edit(source, fields?.intro ?? "intro")}>
+        <RevealItem as="p" className="mt-6 text-pretty text-slate" {...edit(source, fields?.intro ?? "intro")}>
           {intro}
         </RevealItem>
       )}

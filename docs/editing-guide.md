@@ -34,6 +34,15 @@ Anything in [square brackets] is a placeholder for you to write, like [Kate to w
 
 Two pieces were drafted for you to rewrite in your own words: the "Why HD?" text (Home Page) and the "Who I Am" tab (About Kate). Each has a **This is a draft** switch. Turn it off once the words are yours. The switch is just a note to yourself; it doesn't hide anything.
 
+## The Spanish site
+
+Every page has a Spanish version. Visitors switch with **English | Español** at the top, and so can you while you edit: the panel on the left follows the language you're looking at. You can also open a page from the menu (top left), where the Spanish ones start with **Español:**.
+
+- The Spanish is a first draft for you to edit. Your jokes and the big statements (**Español: Mottos**) need your ear most.
+- **Each language is saved on its own.** If you change a line in English, change it in Spanish too.
+- If you add, remove, or reorder something in a list, do the same in the other language.
+- Photos, your email, and your website are set once, in English, and show on both.
+
 ## Changing your photo
 
 Your photo appears in two places: **Home Page > Who we are** and **About Kate > Kate's bio**. Both are labeled "Replace with new photo."

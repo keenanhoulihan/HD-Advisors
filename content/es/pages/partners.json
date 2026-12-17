@@ -1,0 +1,30 @@
+{
+  "intro": {
+    "label": "Alianzas",
+    "title": "Juntos, mejor.",
+    "intro": "Como canta Jack Johnson, juntos somos mejores. Estos son los aliados con quienes trabajo para llegar más lejos por las organizaciones que servimos."
+  },
+  "projects": [
+    {
+      "name": "Fun(d) Camp",
+      "url": "https://www.fundcamp.net/",
+      "badge": "/uploads/images/fund-camp-logo.png",
+      "body": "Me uní a dos antiguos colegas para ofrecer capacitación en grandes donaciones, con un alto retorno de inversión, a organizaciones que lanzan o reconstruyen su programa.",
+      "linkLabel": "Visite Fun(d) Camp"
+    },
+    {
+      "name": "Curmudgeon Group",
+      "url": "https://curmudgeongroup.co/",
+      "badge": "/uploads/images/curmudgeon-group-wordmark.png",
+      "body": "Colaboro con Curmudgeon Group, una agencia creativa dedicada a contar historias sobre el clima y el medio ambiente, en alianzas con organizaciones sin fines de lucro y visibilidad ejecutiva.",
+      "linkLabel": "Visite Curmudgeon Group"
+    },
+    {
+      "name": "Carnelian Ventures",
+      "url": "https://www.carnelianventures.com/",
+      "badge": "/uploads/images/carnelian-logo.png",
+      "body": "Colaboro con Carnelian Ventures para ayudar a su equipo y a sus clientes a identificar nuevas fuentes de ingresos y crear estrategias de financiamiento que apoyen el crecimiento sostenible de su portafolio de organizaciones con misión e impacto social.",
+      "linkLabel": "Visite Carnelian Ventures"
+    }
+  ]
+}

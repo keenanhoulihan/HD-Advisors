@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { edit } from "@/lib/tina-live";
 import { ContactLinks } from "./ContactLinks";
+import { LanguageSwitch } from "./LanguageSwitch";
 import { navItems, useSite } from "./SiteLive";
 
 /** `logo` is the horizontal logo, rendered by the layout on the server so its paths stay out of the bundle. */
 export function SiteFooter({ logo }: { logo: React.ReactNode }) {
   const siteData = useSite();
-  const { site, mottos } = siteData;
-  const links = [{ href: "/", label: site.nav.home, field: "home" }, ...navItems(siteData)];
+  const { site, mottos, ui, href } = siteData;
+  const links = [{ href: href("/"), label: site.nav.home, field: "home" }, ...navItems(siteData)];
 
   return (
     <footer>
@@ -25,7 +26,7 @@ export function SiteFooter({ logo }: { logo: React.ReactNode }) {
           </p>
         </div>
 
-        <nav aria-label="Footer">
+        <nav aria-label={ui.footerNav}>
           <p className="eyebrow text-purple" {...edit(site.footer, "exploreLabel")}>
             {site.footer.exploreLabel}
           </p>
@@ -34,8 +35,6 @@ export function SiteFooter({ logo }: { logo: React.ReactNode }) {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  lang={"lang" in item ? item.lang : undefined}
-                  hrefLang={"lang" in item ? item.lang : undefined}
                   className="link-underline text-charcoal hover:text-purple"
                   {...edit(site.nav, item.field)}
                 >
@@ -44,6 +43,9 @@ export function SiteFooter({ logo }: { logo: React.ReactNode }) {
               </li>
             ))}
           </ul>
+          <div className="mt-3">
+            <LanguageSwitch />
+          </div>
         </nav>
 
         <div>

@@ -21,13 +21,7 @@
     "offerings": "Offerings",
     "partners": "Partner Projects",
     "endorsements": "",
-    "contact": "Contact",
-    "espanol": "Español"
-  },
-  "espanolPage": {
-    "title": "Próximamente",
-    "body": "La versión en español de este sitio llegará muy pronto.",
-    "button": "Volver al inicio"
+    "contact": "Contact"
   },
   "footer": {
     "exploreLabel": "Explore",

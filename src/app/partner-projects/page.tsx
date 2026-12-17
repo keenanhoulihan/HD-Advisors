@@ -1,15 +1,11 @@
-import type { Metadata } from "next";
-import { intro } from "@/content/partners";
+import { pageMetadata } from "@/content/meta";
+import { bilingual } from "@/lib/locale";
 import { PartnersView } from "@/views/PartnersView";
+import partnersEs from "../../../content/es/pages/partners.json";
 import partners from "../../../content/pages/partners.json";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: intro.label,
-    description: intro.intro,
-  };
-}
+export const generateMetadata = async () => pageMetadata("/partner-projects", "en");
 
 export default function PartnerProjectsPage() {
-  return <PartnersView data={{ partners }} />;
+  return <PartnersView data={bilingual("partners", partners, partnersEs)} />;
 }

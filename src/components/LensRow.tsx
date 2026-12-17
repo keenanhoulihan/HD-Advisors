@@ -1,5 +1,6 @@
 "use client";
 
+import { useSite } from "./SiteLive";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type approachJson from "../../content/pages/approach.json";
 import { useAmbient } from "@/lib/ambient";
@@ -130,6 +131,7 @@ export function LensRow({ lenses, label, resetLabel, resetEdit }: {
   resetLabel: string;
   resetEdit?: { "data-tina-field"?: string };
 }) {
+  const { ui } = useSite();
   const frame = useRef<HTMLDivElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const names = useRef<(HTMLSpanElement | null)[]>([]);
@@ -317,7 +319,7 @@ export function LensRow({ lenses, label, resetLabel, resetEdit }: {
                 active === i ? "pointer-events-auto opacity-100 delay-900 duration-700" : "invisible translate-y-3 opacity-0 duration-300",
               )}
             >
-              <p className="eyebrow text-purple">Lens {String(i + 1).padStart(2, "0")}</p>
+              <p className="eyebrow text-purple">{ui.lens} {String(i + 1).padStart(2, "0")}</p>
               <h3 className="mt-3 text-motto text-charcoal" {...edit(lens, "name")}>
                 {lens.name}
               </h3>

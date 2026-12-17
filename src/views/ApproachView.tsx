@@ -2,6 +2,7 @@
 
 import type approachJson from "../../content/pages/approach.json";
 import type { Audience } from "@/content/approach";
+import { useSite } from "@/components/SiteLive";
 import { CtaBand } from "@/components/CtaBand";
 import { LensRow } from "@/components/LensRow";
 import { MottoStatement } from "@/components/MottoStatement";
@@ -12,10 +13,12 @@ import { RouteMap } from "@/components/RouteMap";
 import { Section } from "@/components/Section";
 import { SectionHeader } from "@/components/SectionHeader";
 import { pageMottos } from "@/content/mottos";
+import type { Localized } from "@/lib/locale";
 import { edit, list, liveQueries, useLive } from "@/lib/tina-live";
 
-export function ApproachView({ data }: { data: { approach: typeof approachJson & { audiences?: Audience[] } } }) {
-  const { approach } = useLive(liveQueries.approach, data, "pages/approach");
+export function ApproachView({ data }: { data: Localized<{ approach: typeof approachJson & { audiences?: Audience[] } }> }) {
+  const { locale, ui } = useSite();
+  const { approach } = useLive(liveQueries.approach, data, locale, "pages/approach");
   const { approachIntro, lensesIntro, roadmapIntro, audiencesIntro } = approach;
   const phases = list(approach.phases);
   const audiences = list(approach.audiences);
@@ -59,7 +62,7 @@ export function ApproachView({ data }: { data: { approach: typeof approachJson &
                     <ResolutionLine variant="partial" compact resolve={(i + 1) / phases.length} />
                   </div>
                   <p className="eyebrow text-purple">
-                    Phase <span {...edit(phase, "number")}>{phase.number}</span>
+                    {ui.phase} <span {...edit(phase, "number")}>{phase.number}</span>
                     {phase.timeframe && <span {...edit(phase, "timeframe")}> · {phase.timeframe}</span>}
                   </p>
                   <h3 className="mt-2 text-h3 text-charcoal sm:mt-3" {...edit(phase, "title")}>

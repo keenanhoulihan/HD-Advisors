@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { clients, endorsements, endorsementsPage } from "@/content/endorsements";
+import { pageMetadata } from "@/content/meta";
 import { site } from "@/content/site";
+import { bilingual } from "@/lib/locale";
 import { EndorsementsView } from "@/views/EndorsementsView";
+import endorsementsEs from "../../../content/es/pages/endorsements.json";
 
 /*
  * Endorsements + Clients. Kate is still gathering these, so the page ships
@@ -11,18 +13,19 @@ import { EndorsementsView } from "@/views/EndorsementsView";
  * is turned on in Tina (Site Settings).
  */
 
-export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: endorsementsPage.intro.label,
-    description: endorsementsPage.intro.intro,
-    robots: site.showEndorsements ? undefined : { index: false, follow: false },
-  };
-}
+export const generateMetadata = async () => ({
+  ...pageMetadata("/endorsements", "en"),
+  robots: site.showEndorsements ? undefined : { index: false, follow: false },
+});
 
 export default function EndorsementsPage() {
   if (!site.showEndorsements) notFound();
 
   return (
-    <EndorsementsView data={{ endorsementsPage }} endorsements={endorsements} clients={clients} />
+    <EndorsementsView
+      data={bilingual("endorsementsPage", endorsementsPage, endorsementsEs)}
+      endorsements={endorsements}
+      clients={clients}
+    />
   );
 }

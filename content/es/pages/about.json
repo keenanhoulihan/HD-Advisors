@@ -1,0 +1,255 @@
+{
+  "intro": {
+    "label": "Sobre Kate",
+    "title": "Estrategia hecha para la organización que tiene enfrente.",
+    "intro": "High Definition Advisors nació de una idea sencilla: las organizaciones con misión merecen una estrategia hecha a su medida, no sacada de un estante."
+  },
+  "founder": {
+    "role": "Fundadora y directora",
+    "name": "Kate Hibbs Davis",
+    "photoAlt": "Kate Hibbs Davis, fundadora y directora de High Definition Advisors",
+    "bio": "Kate Hibbs Davis es una destacada líder del sector social con más de 15 años de experiencia en crecimiento organizacional, estrategia filantrópica y relaciones externas en instituciones culturales, científicas y cívicas. A lo largo de su carrera, Kate ha unido perspectivas locales y globales para abordar temas urgentes, como la resiliencia climática, el acceso a la educación STE(A)M, la democracia, la banca justa, la vivienda asequible y los derechos humanos, entre otros. Su trabajo la ha llevado de las coaliciones de base y la incidencia federal en Washington, D. C., a las selvas tropicales de Centroamérica y los movimientos de derechos humanos en toda América Latina.\n\nMás recientemente, como directora de Relaciones Externas para Grandes Donaciones y Donaciones Planificadas del Griffin Museum of Science and Industry, Kate dirigió un equipo de recaudación de primera línea con un alto volumen de trabajo, supervisó la estrategia de donantes principales para la dirección ejecutiva y amplió la presencia nacional de la marca. A lo largo de su carrera se ha ganado una reputación no solo como recaudadora de fondos experimentada, sino como una colaboradora creativa y empática, decidida a sacar lo mejor de las instituciones y de sus benefactores.\n\nLa pasión por la madurez institucional define la trayectoria de Kate. Se especializa en guiar a las organizaciones en grandes transiciones: establece marcos de planificación estratégica, forma equipos de alto desempeño y crea experiencias a la medida que conectan la pasión de los donantes con la misión de la institución.\n\nMás allá de su vida profesional, Kate participa activamente en juntas directivas y en el liderazgo cívico. Es copresidenta del Comité de la Campaña de Capital de All Saints Episcopal Church en Chicago. Su labor global y comunitaria incluye también la consultoría pro bono en recaudación de fondos, a través del Programa de Especialistas Fulbright, con la Corporación Manos Visibles en Colombia, donde elaboró planes estratégicos de recaudación e impartió capacitación bilingüe en grandes donaciones, además de su servicio como presidenta de la junta directiva y del comité de recaudación del Capitol Hill Chorale en Washington, D. C.\n\nKate es licenciada en Estudios de Inmigración y Estudios Hispánicos por The College of William & Mary, donde se graduó magna cum laude y Phi Beta Kappa. Vive en Chicago, su ciudad natal, con su pareja, sus dos hijas y Timber, su perro doodle de 40 kilos.",
+    "facts": [
+      {
+        "label": "Idiomas",
+        "value": "Inglés y español"
+      },
+      {
+        "label": "Formación",
+        "value": "The College of William & Mary, licenciatura en Estudios de Inmigración y Estudios Hispánicos"
+      },
+      {
+        "label": "Hogar",
+        "value": "Chicago"
+      }
+    ]
+  },
+  "competenciesIntro": {
+    "label": "Competencias principales",
+    "title": "Donde Kate más aporta."
+  },
+  "competencies": [
+    {
+      "title": "Liderazgo estratégico y gobernanza",
+      "items": [
+        "Gestión del cambio institucional",
+        "Apoyo de liderazgo interino y a tiempo parcial",
+        "Gestión y gobernanza de juntas directivas",
+        "Desarrollo de talento y coaching de equipos"
+      ]
+    },
+    {
+      "title": "Desarrollo institucional y generación de ingresos",
+      "items": [
+        "Análisis de programas de desarrollo institucional",
+        "Estrategia y ejecución de campañas de recaudación",
+        "Diseño y práctica de programas de grandes donaciones y donaciones planificadas",
+        "Coaching para recaudadores de primera línea",
+        "Expansión de donantes a nivel nacional y en nuevos mercados"
+      ]
+    },
+    {
+      "title": "Relaciones con actores clave y alianzas",
+      "items": [
+        "Visibilidad ejecutiva y posicionamiento de marca",
+        "Alianzas intersectoriales y creación de coaliciones",
+        "Encuentros nacionales e internacionales",
+        "Español fluido y comunicación intercultural"
+      ]
+    }
+  ],
+  "resume": {
+    "label": "Biografía interactiva",
+    "title": "Descubra quién es Kate.",
+    "intro": "Tres formas de conocerla. Elija una pestaña para explorar.",
+    "whoIAm": {
+      "tabLabel": "Quién soy",
+      "isDraft": false,
+      "title": "De Chicago, y organizadora de corazón.",
+      "body": "Vivo en Chicago, mi ciudad natal, con mi pareja, que también trabaja por el cambio, nuestras dos hijas y Timber, nuestro perro doodle de 40 kilos. Crecí como orgullosa hija del South Side y fanática de los White Sox.\n\nMi carrera comenzó en la organización comunitaria, y sigo trabajando como organizadora: primero escucho, construyo relaciones y reúno a las personas en torno a un propósito común. Trabajo en inglés y en español, y he dedicado mi carrera a unir perspectivas locales y globales.",
+      "values": [
+        {
+          "title": "Escuchar primero",
+          "body": "Todo proyecto comienza por escuchar."
+        },
+        {
+          "title": "Sacar lo mejor",
+          "body": "De las instituciones, de sus equipos y de las personas que las apoyan."
+        },
+        {
+          "title": "Unir lo local y lo global",
+          "body": "De las coaliciones de base al escenario mundial."
+        }
+      ]
+    },
+    "places": {
+      "tabLabel": "Dónde he estado",
+      "intro": "Elija un punto para ver qué me llevó hasta allí.",
+      "mapLabel": "Mapa de las Américas con los lugares donde Kate ha vivido y trabajado",
+      "insetLabel": "Atlántico Medio",
+      "pins": [
+        {
+          "place": "Chicago",
+          "lat": 41.88,
+          "lng": -87.63,
+          "isRegion": false,
+          "title": "Hogar",
+          "body": "Mi ciudad natal y mi base actual.\n\nMe volví a enamorar de mi ciudad."
+        },
+        {
+          "place": "Washington, D. C.",
+          "lat": 38.9,
+          "lng": -77.04,
+          "isRegion": false,
+          "title": "El hábitat natural de una fanática de la política",
+          "body": "Entre tres gobiernos presidenciales, una pandemia y un título de los Nationals en la Serie Mundial, encontré mi lugar y a mi gente: personas para quienes la política era su deporte favorito.\n\nMe enamoré de la música georgiana y de mi media naranja."
+        },
+        {
+          "place": "Charlottesville, VA",
+          "lat": 38.03,
+          "lng": -78.48,
+          "isRegion": false,
+          "title": "Pez grande en estanque pequeño",
+          "body": "Resulta que el mejor comienzo para una carrera es encontrarse, de repente, dirigiendo una organización a los 23 años.\n\nMe enamoré de las montañas Blue Ridge y de construir organizaciones."
+        },
+        {
+          "place": "Williamsburg, VA",
+          "lat": 37.27,
+          "lng": -76.71,
+          "isRegion": false,
+          "title": "The College of William & Mary",
+          "body": "Una chica peculiar encontró su lugar en el “alma máter de una nación”.\n\nMe enamoré de correr por las mañanas en el Williamsburg colonial y del wassail... la canción... bueno, y quizás también la bebida."
+        },
+        {
+          "place": "Panamá",
+          "lat": 8.98,
+          "lng": -79.52,
+          "isRegion": false,
+          "title": "Instituto Smithsonian de Investigaciones Tropicales",
+          "body": "La “joya de la corona” de la Institución Smithsonian, dedicada a descifrar los misterios de la biodiversidad tropical y a formar investigadores del Sur Global.\n\nMe enamoré de los murciélagos y de la música de Rubén Blades."
+        },
+        {
+          "place": "Bogotá, Colombia",
+          "lat": 4.71,
+          "lng": -74.07,
+          "isRegion": false,
+          "title": "Haga esto en lugar de un posgrado",
+          "body": "A través del programa Fulbright, brindé consultoría pro bono en recaudación de fondos a la Corporación Manos Visibles. Creé un plan de ingresos diversificado y una arquitectura de recaudación durante una etapa de transición de financiadores y de liderazgo.\n\nMe enamoré de asesorar organizaciones y de recaudar fondos en español."
+        },
+        {
+          "place": "La Plata, Argentina",
+          "lat": -34.92,
+          "lng": -57.95,
+          "title": "Un intercambio para estudiar, no para la fiesta",
+          "body": "Cursos intensivos y una pasantía sobre culturas de la dictadura, derechos humanos, políticas de la memoria y la reconstrucción de la democracia en la Comisión Provincial por la Memoria y la Universidad Nacional de La Plata.\n\nMe enamoré de Xul Solar y de un choripán a las 5 de la mañana."
+        }
+      ]
+    },
+    "timeline": {
+      "tabLabel": "Qué he hecho",
+      "intro": "Elija un cargo para leer más. Las etiquetas muestran cuáles de los cuatro lentes puso en práctica cada uno.",
+      "entries": [
+        {
+          "organization": "Griffin Museum of Science and Industry",
+          "location": "Chicago",
+          "isBoard": false,
+          "description": "Dirigió un equipo de recaudación de primera línea con un alto volumen de trabajo, supervisó la estrategia de donantes principales para la dirección ejecutiva y amplió la presencia nacional de la marca.",
+          "lenses": [
+            "Relaciones externas",
+            "Ingresos",
+            "Administración"
+          ]
+        },
+        {
+          "organization": "All Saints Episcopal Church",
+          "location": "Chicago",
+          "isBoard": true,
+          "description": "Conduce una campaña de capital de 2 millones de dólares para una iglesia histórica de Chicago.",
+          "lenses": [
+            "Ingresos"
+          ]
+        },
+        {
+          "organization": "Instituto Smithsonian de Investigaciones Tropicales",
+          "location": "Washington, D. C. y República de Panamá",
+          "isBoard": false,
+          "description": "Integró la generación de ingresos, el desarrollo de programas y el fortalecimiento institucional. Consiguió más de 16 millones de dólares en dos campañas de capital y sumó cientos de nuevos donantes para las ciencias del medio ambiente y la biodiversidad.",
+          "lenses": [
+            "Programas",
+            "Ingresos",
+            "Relaciones externas"
+          ]
+        },
+        {
+          "organization": "Fulbright Colombia",
+          "location": "Bogotá",
+          "isBoard": true,
+          "description": "Consultoría pro bono para la Corporación Manos Visibles: una estrategia de ingresos diversificada y capacitación en recaudación de fondos, todo en español, mientras la organización atravesaba una importante transición de financiamiento y liderazgo.",
+          "lenses": [
+            "Ingresos",
+            "Programas"
+          ]
+        },
+        {
+          "organization": "Capitol Hill Chorale",
+          "location": "Washington, D. C.",
+          "isBoard": true,
+          "description": "Dirigió la junta directiva y su recaudación de fondos en un momento decisivo de transición en la historia del coro.",
+          "lenses": [
+            "Ingresos",
+            "Administración"
+          ]
+        },
+        {
+          "organization": "LCV | League of Conservation Voters",
+          "location": "Washington, D. C.",
+          "isBoard": false,
+          "description": "Recaudación de fondos en entidades políticas y no partidistas para elegir a defensores del clima e impulsar políticas ambientales.",
+          "lenses": [
+            "Ingresos",
+            "Relaciones externas"
+          ]
+        },
+        {
+          "organization": "NCRC | National Community Reinvestment Coalition",
+          "location": "Washington, D. C.",
+          "isBoard": false,
+          "description": "Encabezó campañas para exigir responsabilidad a los bancos en torno a la Ley de Reinversión Comunitaria, la banca justa, la vivienda asequible y el crédito para inmigrantes.",
+          "lenses": [
+            "Programas",
+            "Ingresos"
+          ]
+        },
+        {
+          "organization": "IMPACT | Afiliada a la red DART",
+          "location": "Charlottesville, VA",
+          "isBoard": false,
+          "description": "Organización comunitaria de base de una coalición interreligiosa en Charlottesville y el centro de Virginia.",
+          "lenses": [
+            "Relaciones externas",
+            "Administración",
+            "Ingresos",
+            "Programas"
+          ]
+        }
+      ]
+    }
+  },
+  "workedAt": {
+    "label": ""
+  },
+  "philosophyIntro": {
+    "label": "Filosofía",
+    "title": "Cómo trabaja Kate"
+  },
+  "philosophy": [
+    {
+      "title": "Nunca una receta genérica",
+      "body": "No hay dos organizaciones que crezcan igual. Todo proyecto comienza por escuchar, y cada hoja de ruta es una base hecha a la medida para ampliar una misión con propósito y precisión."
+    },
+    {
+      "title": "Estructura que perdura",
+      "body": "Los logros rápidos se desvanecen. Nos enfocamos en la estructura de fondo: los roles, los sistemas, el financiamiento y la gobernanza que permiten a una organización seguir creciendo sin perder el equilibrio."
+    }
+  ]
+}

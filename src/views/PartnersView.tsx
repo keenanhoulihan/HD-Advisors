@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import type partnersJson from "../../content/pages/partners.json";
+import { useSite } from "@/components/SiteLive";
 import { CtaBand } from "@/components/CtaBand";
 import { FluidCard } from "@/components/FluidCard";
 import { PageHeader } from "@/components/PageHeader";
@@ -10,14 +11,16 @@ import { Section } from "@/components/Section";
 import { cn } from "@/lib/cn";
 import { CARD_STAGGER } from "@/lib/motion";
 import { toParagraphs } from "@/lib/text";
+import type { Localized } from "@/lib/locale";
 import { edit, list, liveQueries, useLive } from "@/lib/tina-live";
 
 /*
  * Partner Projects: the collaborations Kate is part of beyond HD Advisors.
  * One card per partner, each linking out to the partner's own site.
  */
-export function PartnersView({ data }: { data: { partners: typeof partnersJson } }) {
-  const { partners } = useLive(liveQueries.partners, data, "pages/partners");
+export function PartnersView({ data }: { data: Localized<{ partners: typeof partnersJson }> }) {
+  const { locale, ui } = useSite();
+  const { partners } = useLive(liveQueries.partners, data, locale, "pages/partners");
   const { intro } = partners;
   const projects = list(partners.projects);
   const three = projects.length === 3;
@@ -61,7 +64,7 @@ export function PartnersView({ data }: { data: { partners: typeof partnersJson }
                         sizes="(min-width: 1024px) 300px, 240px"
                         className="h-auto max-h-16 w-auto max-w-60 sm:max-h-20 lg:max-w-[min(100%,18.75rem)]"
                       />
-                      {project.url && <span className="sr-only"> (opens in a new tab)</span>}
+                      {project.url && <span className="sr-only"> ({ui.newTab})</span>}
                     </a>
                   </div>
                 )}
@@ -83,7 +86,7 @@ export function PartnersView({ data }: { data: { partners: typeof partnersJson }
                   >
                     {project.linkLabel || project.name}
                     <span aria-hidden="true">&nbsp;&#8599;</span>
-                    <span className="sr-only"> (opens in a new tab)</span>
+                    <span className="sr-only"> ({ui.newTab})</span>
                   </a>
                 )}
                 </FluidCard>

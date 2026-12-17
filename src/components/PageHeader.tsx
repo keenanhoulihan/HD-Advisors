@@ -32,7 +32,7 @@ export function PageHeader({ label, title, intro, titleAside, blendTo, source }:
                 <span aria-hidden="true" className="hidden px-[0.3em] font-normal text-lavender sm:inline">
                   |
                 </span>
-                <span className="block text-purple sm:inline" {...edit(source, "season")}>
+                <span className="block text-purple sm:inline sm:whitespace-nowrap" {...edit(source, "season")}>
                   {titleAside}
                 </span>
               </>

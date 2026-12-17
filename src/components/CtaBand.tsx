@@ -13,7 +13,8 @@ import { edit } from "@/lib/tina-live";
  * Site Settings in Tina.
  */
 export function CtaBand() {
-  const { cta } = useSite().site;
+  const { site, href } = useSite();
+  const { cta } = site;
   return (
     <Section bg="lavender-tint" blendTo="fluid" padding="pt-20 pb-20 sm:pt-28 sm:pb-28">
       <RevealGroup>
@@ -27,7 +28,7 @@ export function CtaBand() {
           fields={{ intro: "body" }}
         />
         <RevealItem className="mt-6" {...edit(cta, "button")}>
-          <ReachOut href="/contact">{cta.button}</ReachOut>
+          <ReachOut href={href("/contact")}>{cta.button}</ReachOut>
         </RevealItem>
       </RevealGroup>
     </Section>

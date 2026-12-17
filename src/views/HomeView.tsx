@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type approachJson from "../../content/pages/approach.json";
 import type homeJson from "../../content/pages/home.json";
+import { useSite } from "@/components/SiteLive";
 import { Challenges } from "@/components/Challenges";
 import { CtaBand } from "@/components/CtaBand";
 import { HomeHero } from "@/components/HomeHero";
@@ -15,19 +16,19 @@ import { Section } from "@/components/Section";
 import { SectionHeader } from "@/components/SectionHeader";
 import { RouteMap } from "@/components/RouteMap";
 import { ShiftFlip } from "@/components/ShiftFlip";
-import { useSite } from "@/components/SiteLive";
 import { Superpower } from "@/components/Superpower";
 import { WhyHd } from "@/components/WhyHd";
 import { pageMottos } from "@/content/mottos";
 import { toParagraphs } from "@/lib/text";
+import type { Localized } from "@/lib/locale";
 import { edit, list, liveQueries, useLive } from "@/lib/tina-live";
 
-type HomeData = { home: typeof homeJson; approach: typeof approachJson };
+type HomeData = Localized<{ home: typeof homeJson; approach: typeof approachJson }>;
 
 /** `heroLogoArt` is the static hero logo artwork, rendered on the server (HeroLogoArt). */
 export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: React.ReactNode }) {
-  const { home, approach } = useLive(liveQueries.home, data, "pages/home");
-  const { site, mottos } = useSite();
+  const { site, mottos, locale, ui, href } = useSite();
+  const { home, approach } = useLive(liveQueries.home, data, locale, "pages/home");
   const { founderIntro, challengesIntro, shift, lensesTeaser } = home;
 
   return (
@@ -43,7 +44,7 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
         </div>
         {/* Full width, so the lines run in from both edges. */}
         <RevealItem className="mt-2" {...edit(home, "heroButton")}>
-          <ReachOut href="/contact" compact>
+          <ReachOut href={href("/contact")} compact>
             {home.heroButton}
           </ReachOut>
         </RevealItem>
@@ -55,7 +56,7 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
           <RevealItem className="w-full shrink-0 md:sticky md:top-32 md:w-auto" {...edit(founderIntro, "photo")}>
             <KateHeadshot
               size="portrait"
-              src={founderIntro.photo}
+              src={founderIntro.photo ?? data.en.home.founderIntro.photo}
               alt={founderIntro.photoAlt}
               position="center 30%"
               className="border-[1.5px] border-purple"
@@ -95,7 +96,7 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
             </RevealItem>
             <RevealItem className="mt-10">
               <Link
-                href="/about"
+                href={href("/about")}
                 className="link-underline inline-block font-medium text-purple"
                 {...edit(founderIntro, "link")}
               >
@@ -136,7 +137,7 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
             labelEdit={edit(mottos, "lenses")}
           />
           <RevealItem className="shrink-0">
-            <Link href="/approach" className="link-underline font-medium text-purple" {...edit(lensesTeaser, "link")}>
+            <Link href={href("/approach")} className="link-underline font-medium text-purple" {...edit(lensesTeaser, "link")}>
               {lensesTeaser.link} <span aria-hidden="true">&rarr;</span>
             </Link>
           </RevealItem>
@@ -150,7 +151,7 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
                 card: (
                   <>
                     <Illustration className="mb-6 h-24 w-auto max-sm:hidden" />
-                    <p className="eyebrow text-purple">Lens {String(i + 1).padStart(2, "0")}</p>
+                    <p className="eyebrow text-purple">{ui.lens} {String(i + 1).padStart(2, "0")}</p>
                     <h3 className="mt-2 text-h3 text-charcoal sm:mt-3" {...edit(lens, "name")}>
                       {lens.name}
                     </h3>

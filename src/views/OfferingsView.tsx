@@ -1,6 +1,7 @@
 "use client";
 
 import type offeringsJson from "../../content/pages/offerings.json";
+import { useSite } from "@/components/SiteLive";
 import { CtaBand } from "@/components/CtaBand";
 import { Horizon } from "@/components/Horizon";
 import { MottoStatement } from "@/components/MottoStatement";
@@ -12,6 +13,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { pageMottos } from "@/content/mottos";
 import { cn } from "@/lib/cn";
 import { toParagraphs } from "@/lib/text";
+import type { Localized } from "@/lib/locale";
 import { edit, list, liveQueries, useLive } from "@/lib/tina-live";
 
 /** Kate's titles often run "Name: explanation" or "Name + more". The name leads; the rest sits under it. */
@@ -21,8 +23,9 @@ function splitTitle(title: string) {
   return { main: title.slice(0, at), rest: title.slice(at).replace(/^: /, "").trim() };
 }
 
-export function OfferingsView({ data }: { data: { offerings: typeof offeringsJson } }) {
-  const { offerings } = useLive(liveQueries.offerings, data, "pages/offerings");
+export function OfferingsView({ data }: { data: Localized<{ offerings: typeof offeringsJson }> }) {
+  const { locale } = useSite();
+  const { offerings } = useLive(liveQueries.offerings, data, locale, "pages/offerings");
   const { intro, available, comingSoon } = offerings;
   // The "Available now" toggle sorts each offering into its section as Kate flips it.
   const availableOfferings = list(offerings.offerings).filter((offering) => offering.availableNow);

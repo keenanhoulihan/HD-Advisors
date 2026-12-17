@@ -1,0 +1,53 @@
+{
+  "intro": {
+    "label": "Trabaje con Kate",
+    "title": "Servicios de consultoría",
+    "season": "Otoño 2026",
+    "intro": "Cada proyecto se hace a la medida. Aquí es donde más puedo ayudar esta temporada."
+  },
+  "available": {
+    "label": "Disponible ahora",
+    "title": "Todo listo para empezar."
+  },
+  "comingSoon": {
+    "label": "Próximamente",
+    "title": "En el horizonte.",
+    "intro": "En preparación para próximas temporadas. ¿Le interesa? Escríbame y le mantendré al tanto."
+  },
+  "offerings": [
+    {
+      "title": "Su hoja de ruta hacia la sostenibilidad y el crecimiento",
+      "availableNow": true,
+      "drawing": "longHaul",
+      "body": "Claro, usted quiere hacer una campaña de capital. Quiere crecer. Pero también quiere que su organización perdure. Necesita crear un programa de recaudación e ingresos que sea sostenible.\n\nYo no persigo logros rápidos. Mi “ingrediente secreto” es construir sistemas y relaciones a largo plazo."
+    },
+    {
+      "title": "Coaching para que sus recaudadores lleguen más alto + Crear una cultura de filantropía",
+      "availableNow": true,
+      "drawing": "bowling",
+      "body": "No soy atleta. Mi único reconocimiento deportivo en la escuela fue en boliche. Pero resulta que quienes venimos de la organización comunitaria también somos excelentes entrenadores.\n\nTodo recaudador de primera línea necesita un mentor fuera de su organización: alguien que lo desafíe, le ofrezca una perspectiva fresca y lo ayude a convertirse en el mejor líder posible para su organización."
+    },
+    {
+      "title": "Su mano derecha en la transición: Liderazgo interino y a tiempo parcial",
+      "availableNow": true,
+      "drawing": "ship",
+      "body": "Una vez tuve nueve jefes (¡!) en un período de cuatro años (¡¡!!). Doy lo mejor de mí en los “espacios liminales” y no me altero cuando hay turbulencia.\n\nNo solo mantengo firme el barco, sino que lo preparo para su próximo viaje. Examino su organización desde cada perspectiva y preparo el terreno para que el próximo líder tenga éxito."
+    },
+    {
+      "title": "Al oído del CEO: La voz y el estilo de su líder para recaudar con el máximo impacto",
+      "availableNow": true,
+      "drawing": "whisper",
+      "body": "Ya no estamos en los años noventa. Vivimos en la era de la celebridad, y hoy se espera que la dirección ejecutiva o el CEO sea la marca en persona, el vocero principal y el primer recaudador de fondos.\n\nSu líder necesita un aliado de confianza que le ayude a pulir su estilo de recaudación, crear sistemas disciplinados y estar “donde todo se decide” para multiplicar los resultados."
+    },
+    {
+      "title": "Su impacto, a su manera: Asesoría filantrópica",
+      "availableNow": false,
+      "body": ""
+    },
+    {
+      "title": "Donde todo se decide: Los ingresos se encuentran con la marca",
+      "availableNow": false,
+      "body": ""
+    }
+  ]
+}

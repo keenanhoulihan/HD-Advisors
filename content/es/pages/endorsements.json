@@ -1,0 +1,13 @@
+{
+  "intro": {
+    "label": "Recomendaciones y clientes",
+    "title": "En sus palabras.",
+    "intro": "Lo que dicen colegas, aliados y clientes sobre trabajar con Kate."
+  },
+  "endorsementsLabel": "Recomendaciones",
+  "clientsLabel": "Clientes",
+  "comingSoon": {
+    "title": "Próximamente.",
+    "body": "Vuelva pronto o, mientras tanto, conversemos."
+  }
+}
