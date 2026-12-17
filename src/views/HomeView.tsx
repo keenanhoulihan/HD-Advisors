@@ -152,10 +152,10 @@ export function HomeView({ data, heroLogoArt }: { data: HomeData; heroLogoArt: R
                   <>
                     <Illustration className="mb-6 h-24 w-auto max-sm:hidden" />
                     <p className="eyebrow text-purple">{ui.lens} {String(i + 1).padStart(2, "0")}</p>
-                    <h3 className="mt-2 text-h3 text-charcoal sm:mt-3" {...edit(lens, "name")}>
+                    <h3 className="mt-2 text-h3 text-charcoal sm:mt-3 sm:text-motto" {...edit(lens, "name")}>
                       {lens.name}
                     </h3>
-                    <p className="mt-2 text-base text-slate sm:mt-3" {...edit(lens, "detail")}>
+                    <p className="mt-2 text-base text-charcoal sm:mt-4 sm:text-body" {...edit(lens, "detail")}>
                       {lens.detail}
                     </p>
                   </>

@@ -177,16 +177,17 @@ const ARCS = 8;
 const whisper: Scene = (p, s) => {
   const inward = smooth(part(p, 0, 0.42));
   const loud = part(p, 0.4, 1);
-  const x = 196;
+  // Clear air on both sides of the microphone: its frame is 52 either side of x, the whisper stops 24 short, the sound starts 30 past.
+  const x = 206;
   return [
     ...Array.from({ length: 5 }, (_, i) => ({
-      d: line(trim(sample(40, (u) => [18 + 132 * u, 150 + (i - 2) * 8 * (1 - u * 0.75) + 4 * Math.sin(u * 13 - s * 2.4 + i * 0.5) * Math.sin(Math.PI * u)]), inward)),
+      d: line(trim(sample(40, (u) => [4 + 126 * u, 150 + (i - 2) * 8 * (1 - u * 0.75) + 4 * Math.sin(u * 13 - s * 2.4 + i * 0.5) * Math.sin(Math.PI * u)]), inward)),
       thin: true,
     })),
     ...Array.from({ length: ARCS }, (_, i) => {
       const shown = smooth(part(loud, i / (ARCS + 3), (i + 3) / (ARCS + 3)));
-      const r = (58 + i * 37) * (0.82 + 0.18 * easeOut(shown)) + 3 * Math.sin(s * 1.8 - i * 0.75);
-      const spread = 0.5 + i * 0.045;
+      const r = (86 + i * 34) * (0.9 + 0.1 * easeOut(shown)) + 3 * Math.sin(s * 1.8 - i * 0.75);
+      const spread = 0.46 + i * 0.028;
       return {
         d: line(sample(26, (u) => [x + r * Math.cos((u * 2 - 1) * spread), 150 + r * Math.sin((u * 2 - 1) * spread)])),
         o: shown * (0.72 + 0.28 * Math.sin(s * 1.8 - i * 0.75)) * (1 - i * 0.05),

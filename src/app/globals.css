@@ -728,3 +728,81 @@
 ::view-transition-new(root) {
   animation: words-in 550ms cubic-bezier(0.4, 0, 0.2, 1) both;
 }
+
+/*
+ * Words on the zooming map (RouteMap). They float on a soft glow with no edge,
+ * and arrive one line after another once the camera is nearly there.
+ */
+.map-card {
+  visibility: hidden;
+  transition: visibility 400ms;
+
+  &[data-open] {
+    visibility: visible;
+    pointer-events: auto;
+    transition: visibility 0s var(--card-delay);
+  }
+
+  & > :not(.map-card-glow) {
+    opacity: 0;
+    translate: 0 14px;
+    transition:
+      opacity 300ms ease-out,
+      translate 300ms ease-out;
+  }
+
+  &[data-open] > :not(.map-card-glow) {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 800ms ease-out,
+      translate 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--card-delay) + 100ms);
+  }
+
+  &[data-open] > :nth-child(3) {
+    transition-delay: calc(var(--card-delay) + 200ms);
+  }
+
+  &[data-open] > :nth-child(4) {
+    transition-delay: calc(var(--card-delay) + 300ms);
+  }
+
+  &[data-open] > :nth-child(n + 5) {
+    transition-delay: calc(var(--card-delay) + 400ms);
+  }
+}
+
+.map-card-glow {
+  /* On phones it stops short of the map's bottom edge, which would cut it off in a line. */
+  inset: -1.5rem -2rem 0.75rem;
+  border-radius: 4rem;
+  background: rgb(251 249 252 / 0.94);
+  filter: blur(22px);
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+
+  @media (width >= 40rem) {
+    inset: -4.5rem -5rem;
+    border-radius: 50%;
+    filter: blur(46px);
+  }
+
+  /* At the integrated plan the light is green too, so it never reads as a white card. */
+  .lens-shell[data-plan] & {
+    background: rgb(241 249 245 / 0.92);
+  }
+
+  .map-card[data-open] & {
+    opacity: 1;
+    transition: opacity 1000ms ease-out var(--card-delay);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-card,
+  .map-card[data-open],
+  .map-card > * {
+    transition: none !important;
+  }
+}

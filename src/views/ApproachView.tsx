@@ -7,7 +7,6 @@ import { CtaBand } from "@/components/CtaBand";
 import { LensRow } from "@/components/LensRow";
 import { MottoStatement } from "@/components/MottoStatement";
 import { PageHeader } from "@/components/PageHeader";
-import { ResolutionLine } from "@/components/ResolutionLine";
 import { RevealGroup, RevealItem } from "@/components/Reveal";
 import { RouteMap } from "@/components/RouteMap";
 import { Section } from "@/components/Section";
@@ -53,22 +52,18 @@ export function ApproachView({ data }: { data: Localized<{ approach: typeof appr
         </div>
         <div className="mt-6">
           <RouteMap
-            stops={phases.map((phase, i) => ({
+            stops={phases.map((phase) => ({
               name: phase.title,
               card: (
                 <>
-                  {/* Calmer stop by stop: phase 01 ripples, phase 04 resolves. */}
-                  <div className="mb-6 max-sm:hidden">
-                    <ResolutionLine variant="partial" compact resolve={(i + 1) / phases.length} />
-                  </div>
                   <p className="eyebrow text-purple">
                     {ui.phase} <span {...edit(phase, "number")}>{phase.number}</span>
                     {phase.timeframe && <span {...edit(phase, "timeframe")}> · {phase.timeframe}</span>}
                   </p>
-                  <h3 className="mt-2 text-h3 text-charcoal sm:mt-3" {...edit(phase, "title")}>
+                  <h3 className="mt-2 text-h3 text-charcoal sm:mt-3 sm:text-motto" {...edit(phase, "title")}>
                     {phase.title}
                   </h3>
-                  <p className="mt-2 text-base text-slate sm:mt-3" {...edit(phase, "body")}>
+                  <p className="mt-2 text-base text-charcoal sm:mt-4 sm:text-body" {...edit(phase, "body")}>
                     {phase.body}
                   </p>
                 </>

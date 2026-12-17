@@ -216,10 +216,10 @@ export function RouteMap({ stops: allStops, plan, label, resetLabel, resetEdit }
               <p className="eyebrow text-purple" {...edit(plan, "label")}>
                 {plan.label}
               </p>
-              <h3 className="mt-2 text-h3 text-charcoal sm:mt-3" {...edit(plan, "title")}>
+              <h3 className="mt-2 text-h3 text-charcoal sm:mt-3 sm:text-motto" {...edit(plan, "title")}>
                 {plan.title}
               </h3>
-              <p className="mt-2 text-base text-slate sm:mt-3" {...edit(plan, "body")}>
+              <p className="mt-2 text-base text-charcoal sm:mt-4 sm:text-body" {...edit(plan, "body")}>
                 {plan.body}
               </p>
             </MapCard>
@@ -251,12 +251,12 @@ function MapCard({
   return (
     <div
       aria-hidden={!open}
-      style={{ transitionDelay: open ? `${delay}s` : "0s" }}
-      className={cn(
-        "col-start-1 row-start-1 bg-offwhite/90 p-6 backdrop-blur-sm transition-[opacity,translate,visibility] duration-600 ease-out motion-reduce:transition-none sm:p-9",
-        open ? "pointer-events-auto opacity-100" : "invisible translate-y-3 opacity-0",
-      )}
+      data-open={open || undefined}
+      style={{ "--card-delay": open ? `${delay}s` : "0s" } as React.CSSProperties}
+      className="map-card relative isolate col-start-1 row-start-1 p-2 sm:p-4"
     >
+      {/* No box: a pool of light that melts into the map, so the words read clearly. */}
+      <span aria-hidden="true" className="map-card-glow absolute -z-10" />
       {children}
       <button
         type="button"
